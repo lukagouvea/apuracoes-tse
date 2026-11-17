@@ -158,3 +158,5 @@ Os cálculos usam as larguras efetivas dos intervalos entre snapshots, recortada
 Precisão, permanência e estabilidade são apresentadas separadamente. Uma projeção constante pode ter variação e amplitude zero e erro elevado. A variação total depende da resolução da grade; os trechos têm comprimentos diferentes. Essas medidas não substituem a convergência sustentada nem constituem probabilidades ou intervalos de confiança.
 
 Os resultados ficam em `reports/convergencia/series.json`, em `elections.<ano>.trajectory_metrics.<metodo>`, e no HTML, com exportação CSV dos 27 registros (três trechos × três métodos × três anos). A implementação está em `projecao.results.trajectory_metrics`. Não há reajuste de modelos nesta etapa.
+
+O painel apresenta gráficos de barras do erro integrado médio, permanência, erro máximo, variação total, amplitude e convergência sustentada. As escalas são específicas de cada métrica. A tolerância selecionada atualiza os gráficos de permanência e convergência. Na visualização de erro absoluto, o sombreamento representa a área do erro por degraus, sem representar incerteza.

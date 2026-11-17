@@ -44,14 +44,14 @@
   },
   "source_code": {
     "/workspace/scripts/build_convergencia.py": "b3f1a9ff090a9930b1e74f5ef4d6e135e195d7bc72775538d2637de3d32c220c",
-    "templates/convergencia.html": "a67cb93e9366ab9d6377d4fcac68386428affe9ba2072278af404669c1d79539",
+    "templates/convergencia.html": "01887f3bfa785034eab5f1e939bbe8cedbdce07fd909d4c14ee33cf1a01c8f57",
     "src/projecao/results.py": "919b5aa28acdcfd6e2babb816b37536e77a0338b56c8f4142d68ee4f1e33955c",
     "src/projecao/models.py": "184cd9b0a369f04ef31559bfb0e5aeb098f0342486304b797e20e87996128b20",
     "src/projecao/study.py": "47739f6eed45fd12af2bcb1385246d7a4ded9841ad54e60c10939aa8d01e3c90",
     "configs/study.json": "630c1554865433d5002c3fbbe51fe5d399e82b1b504a25de92d980e1c68400bc"
   },
   "artifacts": {
-    "reports/convergencia.html": "6ec1d1afcfb890cdf28d1d97a8c2e82ea5252986151303f0f25ca1a3f07c1ce7",
+    "reports/convergencia.html": "dbd16f9182503a22e22107ea1f4f83427cb111c04226a0f9e46ce2c7792ccc68",
     "reports/convergencia/series.json": "4466746725b0f89627e5fad62e1bf6f3b157621283be46718091f3d8fd87a0b8",
     "reports/convergencia/marcos.csv": "4a328e9f86fe977767986351ba1fcaae6f78b2230e0e7b16892320e7c2f5c567",
     "reports/convergencia/marcos.parquet": "1f32ed1842c5c43f53e37cb7274eba77fe245bc1c8bc0af84cb9ca4e2acc1045",

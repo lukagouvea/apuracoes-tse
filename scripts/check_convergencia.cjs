@@ -84,6 +84,32 @@ const pct=v=>new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFract
  const lines=fs.readFileSync(target,'utf8').trim().split('\n');assert.equal(lines.length,28);
  assert.ok(lines[0].includes('error_area_pp_fraction'));assert.ok(lines[0].includes('total_variation_pp'));
  }
+ {
+ for(const year of [2018,2022,2026]){
+  await page.locator('#years [data-year="'+year+'"]').click();
+  assert.equal(await page.locator('#trajectory-charts svg').count(),6);
+  assert.equal(await page.locator('#trajectory-charts [data-metric-bar]').count(),48);
+  for(const epsilon of ['1.0','0.5','0.25']){
+   await page.locator('#epsilon').selectOption(epsilon);
+   assert.equal(await page.locator('#trajectory-charts [data-convergence]').count(),3);
+   const bars=page.locator('#trajectory-charts [data-convergence]');
+   const expected=JSON.parse(fs.readFileSync('reports/convergencia/series.json')).elections[year].convergence;
+   for(let i=0;i<3;i++)assert.ok(Math.abs(Number(await bars.nth(i).getAttribute('data-value'))-100*expected[['poststrat','swing','hierarchical'][i]][epsilon])<1e-10);
+   await bars.first().focus();assert.match(await page.locator('.metric-plot').last().locator('.metric-readout').textContent(),/Pós-estratificação/);
+  }
+  await page.locator('#metric').selectOption('error');
+  assert.ok(await page.locator('#detail-chart [data-error-area]').count()>0);
+  await page.locator('#range').selectOption('full');
+  const areas=await page.locator('#detail-chart [data-error-area]').evaluateAll(nodes=>nodes.map(n=>({method:n.dataset.errorArea,start:Number(n.dataset.start),end:Number(n.dataset.end),error:Number(n.dataset.errorPp)})));
+  const election=JSON.parse(fs.readFileSync('reports/convergencia/series.json')).elections[year];
+  for(const method of ['poststrat','swing','hierarchical']){
+   const area=areas.filter(a=>a.method===method).reduce((total,a)=>total+(a.end-a.start)*a.error,0);
+   const expectedArea=election.trajectory_metrics[method].reduce((total,r)=>total+r.error_area_pp_fraction,0);
+   assert.ok(Math.abs(area-expectedArea)<1e-10);
+  }
+  assert.ok(!/NaN|Infinity/.test(await page.locator('#trajectory-charts').innerHTML()));
+ }
+ }
  assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);
  console.log('Painel: 3 anos, 3 métricas, 3 recortes, 36 registros nos marcos, 27 métricas por trecho/CSV, limiares, baseline, slider/teclado, reprodução, CSV/SVG, recarga e telas 320–1440px; offline e sem erros JavaScript.');
  }finally{await browser.close();}

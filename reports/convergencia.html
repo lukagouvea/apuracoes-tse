@@ -9,7 +9,7 @@
 @media(max-width:720px){.table-hint{display:block}main{padding:20px}.topline{font-size:9px;letter-spacing:.08em}.lead{font-size:15px}h1{font-size:37px}h2{font-size:28px}.overview{grid-template-columns:1fr}.overview-card{padding:16px}.overview-head .final strong{font-size:24px}.section-head{align-items:start;flex-direction:column;gap:12px}.workspace{grid-template-columns:1fr}.sidebar{border-left:0;border-top:1px solid var(--rule);display:grid;grid-template-columns:1fr 1fr;gap:20px}.truth{margin-bottom:0}.truth strong{font-size:30px}.toolbar{display:grid;grid-template-columns:1fr 1fr;padding:16px}.toolbar .checkbox{grid-column:1/-1}.field{min-width:0}.field select{width:100%;min-width:0}.plot-heading{align-items:start}.plot-heading .small{text-align:right;max-width:120px}.plot-panel{padding:16px}.snapshot{flex-direction:column;gap:4px}.inspection{gap:10px}.inspection-item strong{font-size:24px}.inspection-item small{font-size:10px}.inspection-item .name{font-size:10px}.legend{gap:12px;font-size:11px}.notice{font-size:12px}.downloads{gap:12px}.section-head .downloads{font-size:11px}}
 @media(max-width:400px){main{padding-inline:16px}.sidebar{grid-template-columns:1fr;gap:24px}.truth{padding-bottom:16px;border-bottom:1px solid var(--rule)}.toolbar{grid-template-columns:1fr}.toolbar .checkbox{grid-column:auto}.inspection-item strong{font-size:20px}.cursor-tools{gap:8px}.cursor-tools button{padding:8px}.topline span{max-width:120px;text-align:right}}
 @media print{button,.toolbar,.cursor-tools,.years,.downloads,.skip{display:none!important}main{padding:0;max-width:none}.workspace{grid-template-columns:minmax(0,1fr) 220px}.overview{grid-template-columns:repeat(3,minmax(0,1fr))}.table-wrap{overflow:visible}table{min-width:0;font-size:9px}td,th{padding:6px}.section{break-inside:avoid}.sidebar{display:block}.inspection-item strong{font-size:20px}}
-</style></head>
+.metric-plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:20px 0}.metric-plot{min-width:0;padding:16px;border:1px solid var(--rule);border-radius:8px;background:var(--sheet)}.metric-plot h3{font-size:15px;margin:0 0 6px}.metric-plot p{font-size:12px;color:var(--muted);margin:0 0 8px}.metric-plot svg{display:block;width:100%;height:auto}@media(max-width:720px){.metric-plots{grid-template-columns:1fr}} </style></head>
 <body>
 <nav class="experiment-back" aria-label="Voltar ao experimento"><a href="../index.html" data-experiment-home>← Experimento</a></nav><a href="#detail" class="skip">Ir para a inspeção dos métodos</a><main>
 <div class="topline"><strong>INF425 · Projeção eleitoral</strong><span>Caderno de resultados · CPU</span></div>
@@ -28,7 +28,7 @@
 
 <section class="section" aria-labelledby="trajectory-title"><div class="section-head"><div><h2 id="trajectory-title">Avaliação da trajetória por trecho</h2><p class="small" id="trajectory-context"></p></div><button type="button" class="text-button" id="download-trajectory">Baixar métricas dos três anos · CSV</button></div>
 <p class="small">Trechos de 1–10%, 10–30% e 30–100% das seções. Erro e permanência são ponderados pelo avanço efetivo da apuração, mantendo a última projeção disponível até o próximo snapshot. Os intervalos incluem o início e excluem o fim; a correção automática em 100% não reduz o erro integrado nem entra na estabilidade.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Métricas por trecho, com rolagem horizontal"><table><caption>Precisão e estabilidade por método; permanência expressa em percentual do trecho de apuração.</caption><thead><tr><th scope="col">Trecho</th><th scope="col">Método</th><th scope="col">Erro integrado médio (p.p.)</th><th scope="col">Permanência ≤ 1 p.p. (%)</th><th scope="col">≤ 0,5 p.p. (%)</th><th scope="col">≤ 0,25 p.p. (%)</th><th scope="col">Erro máximo (p.p.)</th><th scope="col">Variação total (p.p.)</th><th scope="col">Amplitude (p.p.)</th></tr></thead><tbody id="trajectory-body"></tbody></table></div>
+<div class="legend" aria-label="Métodos nos gráficos de métricas"><span class="post"><i class="swatch"></i>Pós-estratificação</span><span class="swing"><i class="swatch"></i>Swing</span><span class="hier"><i class="swatch"></i>Hierárquico</span></div><div id="trajectory-charts" class="metric-plots"></div><p class="small">Cada gráfico tem sua própria escala vertical. Passe o cursor sobre as barras, toque ou use Tab para consultar os valores. A tabela abaixo contém os mesmos resultados.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Métricas por trecho, com rolagem horizontal"><table><caption>Precisão e estabilidade por método; permanência expressa em percentual do trecho de apuração.</caption><thead><tr><th scope="col">Trecho</th><th scope="col">Método</th><th scope="col">Erro integrado médio (p.p.)</th><th scope="col">Permanência ≤ 1 p.p. (%)</th><th scope="col">≤ 0,5 p.p. (%)</th><th scope="col">≤ 0,25 p.p. (%)</th><th scope="col">Erro máximo (p.p.)</th><th scope="col">Variação total (p.p.)</th><th scope="col">Amplitude (p.p.)</th></tr></thead><tbody id="trajectory-body"></tbody></table></div>
 <details><summary>Definições das métricas por trecho</summary><p><strong>Erro integrado médio:</strong> área do erro absoluto em função da fração apurada, dividida pela largura do trecho. O CSV também contém a área bruta, em p.p. × fração de apuração.</p><p><strong>Permanência:</strong> fração da extensão do trecho em que o erro fica dentro da tolerância. Não é a porcentagem dos snapshots nem uma probabilidade de acerto.</p><p><strong>Variação total:</strong> soma das mudanças absolutas das projeções estritamente dentro do trecho. <strong>Amplitude:</strong> maior projeção menos a menor no trecho. Ambas são expressas em p.p.; estabilidade não implica precisão. A variação total depende da resolução da grade e os trechos têm comprimentos diferentes.</p><p>O valor vigente no início pode vir de um snapshot anterior. O valor após uma atualização no limite final é a condição inicial do trecho seguinte; o salto nesse limite não entra na variação total de nenhum dos dois trechos. Sem projeção anterior ou igual ao início, o trecho é identificado como indisponível, sem extrapolação. As medidas descrevem o replay registrado e não estimam atualizações desconhecidas.</p></details></section>
 <section class="section" aria-labelledby="milestone-title"><div class="section-head"><div><h2 id="milestone-title">Projeções nos marcos iniciais da apuração</h2><p class="small">Marcos de 1%, 2%, 5% e 10%. Clique em um marco para inspecionar o snapshot no gráfico.</p></div><button class="text-button" type="button" id="download-csv">Baixar tabela dos três anos · CSV</button></div>
 <p class="small table-hint">Deslize a tabela para ver todas as projeções e os resultados finais.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Tabela de projeções nos marcos, com rolagem horizontal"><table><caption id="table-caption"></caption><thead><tr><th scope="col" rowspan="2">Marco pedido</th><th scope="col" rowspan="2">Seções efetivas</th><th scope="col" rowspan="2">Método</th><th scope="colgroup" colspan="2">Projeção (%)</th><th scope="colgroup" colspan="2">Resultado final real (%)</th><th scope="col" rowspan="2">Erro (p.p.)</th></tr><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">A</th><th scope="col">B</th></tr></thead><tbody id="milestone-body"></tbody></table></div><p class="small" style="margin-top:12px">Seções com o mesmo horário chegam juntas. O percentual efetivo pode superar o marco pedido. Os números vêm do snapshot registrado; não há interpolação. O erro absoluto é igual para os dois finalistas.</p></section>
@@ -51,10 +51,56 @@ function sv(parent,tag,attributes,text){const e=document.createElementNS(NS,tag)
 function current(){return DATA.elections[selectedYear];}
 function value(point,method,metric){if(method==='baseline')return metric==='share'?(point.baseline_share===null?null:point.baseline_share*100):metric==='error'?point.baseline_error_pp:point.baseline_change_pp;const d=point.estimates[method];return metric==='share'?d.share_a*100:metric==='error'?d.error_pp:d.change_pp;}
 function visible(e,range){return e.points.map((p,i)=>({p,i})).filter(({p})=>range==='full'?p.fraction>=.01:range==='early'?p.fraction<=.1:true);}
+function errorSegments(e,range){
+ const start=range==='full'?.01:e.points[0].fraction,end=range==='early'?.1:1,out=[];
+ for(let i=0;i<e.points.length-1;i++){
+  const l=Math.max(start,e.points[i].fraction),r=Math.min(end,e.points[i+1].fraction);
+  if(r>l)out.push({l,r,p:e.points[i]});
+ }
+ return out;
+}
+function drawTrajectoryCharts(){
+ const box=$('trajectory-charts'),e=current(),epsilon=$('epsilon').value;box.replaceChildren();
+ const specs=[
+ ['mean_absolute_error_pp','Erro integrado médio','p.p. · menor é melhor'],
+ ['within','Permanência na faixa','% do trecho · erro ≤ '+epsilon.replace('.',',')+' p.p. · maior é melhor'],
+ ['max_error_pp','Erro máximo','p.p. · menor é melhor'],
+ ['total_variation_pp','Variação total','p.p. · soma das mudanças dentro do trecho'],
+ ['amplitude_pp','Amplitude','p.p. · maior projeção menos a menor'],
+ ['convergence','Convergência sustentada','% de seções · erro ≤ '+epsilon.replace('.',',')+' p.p. até o fim']
+ ];
+ for(const [key,title,note]of specs){
+  const card=element('article','metric-plot');card.append(element('h3','',title),element('p','',note));
+  const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 540 260');svg.setAttribute('role','img');svg.setAttribute('aria-label',title+' · '+e.year);card.appendChild(svg);box.appendChild(card);
+  const readout=element('p','metric-readout','Selecione uma barra para consultar método e valor.');readout.setAttribute('role','status');card.appendChild(readout);
+  const records=[];
+  for(let i=0;i<(key==='convergence'?1:3);i++)for(let j=0;j<3;j++){
+   const m=METHODS[j],r=e.trajectory_metrics[m][i];
+   const v=key==='convergence'?(e.convergence[m][epsilon]===null?null:100*e.convergence[m][epsilon]):!r.available?null:key==='within'?100*r.within_fraction[epsilon]:r[key];
+   records.push({i,j,m,v});
+  }
+  const max=(key==='within'||key==='convergence')?100:Math.max(.01,...records.map(r=>r.v??0))*1.18;
+  const y=v=>218-v/max*180;
+  for(let t=0;t<=4;t++){const v=max*t/4;sv(svg,'line',{x1:48,y1:y(v),x2:528,y2:y(v),stroke:COLORS.rule});sv(svg,'text',{x:40,y:y(v)+4,'text-anchor':'end','font-size':11,fill:COLORS.muted},xf.format(v));}
+  for(const r of records){
+   const x=key==='convergence'?95+r.j*140:70+r.i*155+r.j*40,width=key==='convergence'?70:30;
+   const label=DATA.methods[r.m]+' · '+(key==='convergence'?'convergência':[['1–10%','10–30%','30–100%'][r.i]])+': '+(r.v===null?'indisponível':pf.format(r.v)+' '+(key==='within'||key==='convergence'?'%':'p.p.'));
+   if(r.v!==null){
+    const rect=sv(svg,'rect',{x,y:y(r.v),width,height:218-y(r.v),fill:COLORS[r.m],tabindex:0,role:'img','aria-label':label,'data-metric-bar':key,'data-value':r.v});
+    if(key==='convergence')rect.setAttribute('data-convergence',r.m);
+    sv(rect,'title',{},label);for(const event of ['pointerenter','focus','pointerdown'])rect.addEventListener(event,()=>{readout.textContent=label;});
+   }
+   sv(svg,'text',{x:x+width/2,y:(r.v===null?218:y(r.v))-6,'text-anchor':'middle','font-size':11,fill:COLORS.ink},r.v===null?'—':pf.format(r.v));
+   if(key==='convergence')sv(svg,'text',{x:x+width/2,y:240,'text-anchor':'middle','font-size':11,fill:COLORS.muted},['Pós-estrat.','Swing','Hierárquico'][r.j]);
+  }
+  if(key!=='convergence')for(let i=0;i<3;i++)sv(svg,'text',{x:125+i*155,y:240,'text-anchor':'middle','font-size':12,fill:COLORS.muted},['1–10%','10–30%','30–100%'][i]);
+ }
+}
 function drawChart(svg,e,metric,range,baseline,mini=false,widthOverride=null){
  const W=Math.max(mini?240:280,(widthOverride??Math.round(svg.parentElement.clientWidth))),H=mini?190:Math.min(360,W<500?300:360),m={l:mini?42:48,r:16,t:20,b:42};
  const points=visible(e,range),xmax=range==='early'?10:100,active=baseline?[...METHODS,'baseline']:METHODS;
  let ys=[];for(const {p}of points)for(const method of active){const v=value(p,method,metric);if(v!==null&&Number.isFinite(v))ys.push(v);}
+ if(metric==='error')for(const q of errorSegments(e,range))for(const method of active)ys.push(value(q.p,method,'error'));
  const epsilon=Number($('epsilon').value),target=metric==='share'?e.final_a*100:0;
  if(metric==='share')ys.push(target-epsilon,target+epsilon);else ys.push(0,metric==='error'?epsilon:0);
  let low=Math.min(...ys),high=Math.max(...ys),span=Math.max(high-low,.2),step=[.1,.2,.25,.5,1,2,5,10,20,25,50].find(s=>s>=span/4)||100;
@@ -72,7 +118,12 @@ function drawChart(svg,e,metric,range,baseline,mini=false,widthOverride=null){
  for(const tick of ticks){sv(svg,'text',{x:x(tick),y:H-m.b+19,'text-anchor':'middle',fill:COLORS.muted,'font-size':11},tick+'%');}
  sv(svg,'text',{x:m.l+(W-m.l-m.r)/2,y:H-3,'text-anchor':'middle',fill:COLORS.muted,'font-size':11},'Seções apuradas (%)');
  if(metric!=='change')sv(svg,'line',{x1:m.l,y1:y(metric==='share'?target:epsilon),x2:W-m.r,y2:y(metric==='share'?target:epsilon),stroke:COLORS.ink,'stroke-width':1.2,'stroke-dasharray':'5 4','data-reference':true});
- for(const method of active){let d='',open=false;for(const {p}of points){const v=value(p,method,metric);if(v===null||!Number.isFinite(v)){open=false;continue;}d+=(open?'L':'M')+x(p.fraction*100).toFixed(2)+' '+y(v).toFixed(2)+' ';open=true;}sv(svg,'path',{d,fill:'none',stroke:COLORS[method],'stroke-width':mini?1.65:2,'stroke-linejoin':'round','stroke-linecap':'round','stroke-dasharray':method==='baseline'?'5 4':'','data-series':method});}
+ if(metric==='error')for(const method of active)for(const q of errorSegments(e,range)){
+  const v=value(q.p,method,'error');
+  sv(svg,'rect',{x:x(q.l*100),y:y(v),width:x(q.r*100)-x(q.l*100),height:y(0)-y(v),fill:COLORS[method],opacity:.10,'data-error-area':method,'data-start':q.l,'data-end':q.r,'data-error-pp':v});
+ }
+ for(const method of active){let d='',open=false;for(const {p}of points){const v=value(p,method,metric);if(v===null||!Number.isFinite(v)){open=false;continue;}d+=(open?'L':'M')+x(p.fraction*100).toFixed(2)+' '+y(v).toFixed(2)+' ';open=true;}if(metric==='error')d=errorSegments(e,range).map((q,i)=>(i?'V'+y(value(q.p,method,'error')):'M'+x(q.l*100)+' '+y(value(q.p,method,'error')))+'H'+x(q.r*100)).join(' ');
+ sv(svg,'path',{d,fill:'none',stroke:COLORS[method],'stroke-width':mini?1.65:2,'stroke-linejoin':'round','stroke-linecap':'round','stroke-dasharray':method==='baseline'?'5 4':'','data-series':method});}
  if(!mini)sv(svg,'g',{id:'inspection-cursor','pointer-events':'none'});
  return {x,y,W,H,m,points,xmax,metric,active};
 }
@@ -118,8 +169,8 @@ $('download-trajectory').addEventListener('click',()=>{
 });
 function selectYear(year){stop();selectedYear=String(year);const e=current();$('year-title').textContent=e.year+' · inspeção das projeções';$('year-context').textContent='Referência: 1º turno de '+e.year+' · '+e.clock+' · '+e.points.length+' snapshots por método';$('final-a').textContent=percent(e.final_a);$('name-a').textContent='A · '+e.name_a;$('final-b').textContent='B · '+e.name_b+' · '+percent(e.final_b);
  $('clock-note').textContent=e.reconstructed?'2018: reconstrução com votos finais na primeira totalização por seção. Oito registros de fevereiro de 2019 permanecem incluídos. O gráfico não recupera correções intermediárias.':'Replay por recebimento de BUs. Este relógio não equivale à totalização ou à publicação das parciais ao público. Os métodos recebem apenas votos já revelados.';
- for(const b of $('years').children)b.setAttribute('aria-pressed',String(b.dataset.year===selectedYear));index=visible(e,$('range').value)[0].i;fillTable();fillTrajectory();updateConvergence();drawDetail();}
-function syncMetric(){const metric=$('metric').value;$('reference-note').textContent=metric==='share'?'Tracejado: resultado final real de A. Faixa: tolerância selecionada.':metric==='error'?'Tracejado e faixa: limite de erro selecionado, em pontos percentuais.':'Mudança absoluta desde o snapshot anterior; sem linha de resultado final.';$('plot-title').textContent=metric==='share'?'Projeção de A · votos válidos (%)':metric==='error'?'Erro absoluto · pontos percentuais':'Variação absoluta · pontos percentuais';$('metric-note').textContent=metric==='change'?'Variação = mudança absoluta desde o snapshot anterior. O passo de apuração varia; consulte o intervalo acima. Estabilidade não assegura proximidade do resultado final.':'Linhas conectam os snapshots calculados. Escala vertical ajustada aos valores visíveis; a faixa indica o limite selecionado. O resultado de 100% é uma checagem, pois já não há votos pendentes.';drawDetail();}
+ for(const b of $('years').children)b.setAttribute('aria-pressed',String(b.dataset.year===selectedYear));index=visible(e,$('range').value)[0].i;fillTable();fillTrajectory();drawTrajectoryCharts();updateConvergence();drawDetail();}
+function syncMetric(){const metric=$('metric').value;$('reference-note').textContent=metric==='share'?'Tracejado: resultado final real de A. Faixa: tolerância selecionada.':metric==='error'?'Tracejado: tolerância. Sombreamento: área sob o erro absoluto, com a última estimativa mantida entre snapshots.':'Mudança absoluta desde o snapshot anterior; sem linha de resultado final.';$('plot-title').textContent=metric==='share'?'Projeção de A · votos válidos (%)':metric==='error'?'Erro absoluto · pontos percentuais':'Variação absoluta · pontos percentuais';$('metric-note').textContent=metric==='change'?'Variação = mudança absoluta desde o snapshot anterior. O passo de apuração varia; consulte o intervalo acima. Estabilidade não assegura proximidade do resultado final.':(metric==='error'?'Área do erro em degraus, conforme a convenção usada nas integrais. Cores sobrepostas identificam os métodos; não são intervalos de incerteza. ':'Linhas conectam os snapshots calculados. ')+'Escala vertical ajustada aos valores visíveis. O resultado de 100% é uma checagem, pois já não há votos pendentes.';drawDetail();}
 function stop(){if(timer!==null)clearInterval(timer);timer=null;$('play').textContent='▶ Percorrer';$('play').setAttribute('aria-pressed','false');}
 function download(name,content,type){const url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 for(const e of Object.values(DATA.elections)){
@@ -127,7 +178,7 @@ for(const e of Object.values(DATA.elections)){
  const b=element('button','year-button',String(e.year));b.type='button';b.dataset.year=e.year;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>selectYear(e.year));$('years').appendChild(b);
 }
 $('projection-count').textContent=nf.format(DATA.model_projections)+' projeções reais · 3 métodos';
-$('metric').addEventListener('change',()=>{stop();syncMetric();});$('range').addEventListener('change',()=>{stop();drawDetail();});$('baseline').addEventListener('change',drawDetail);$('epsilon').addEventListener('change',()=>{updateConvergence();drawOverviews();drawDetail();});
+$('metric').addEventListener('change',()=>{stop();syncMetric();});$('range').addEventListener('change',()=>{stop();drawDetail();});$('baseline').addEventListener('change',drawDetail);$('epsilon').addEventListener('change',()=>{updateConvergence();drawTrajectoryCharts();drawOverviews();drawDetail();});
 $('snapshot-slider').addEventListener('input',e=>{stop();index=Number(e.target.value);updateInspection();});
 $('play').addEventListener('click',()=>{if(timer!==null){stop();return;}index=layout.points[0].i;updateInspection();$('play').textContent='Ⅱ Pausar';$('play').setAttribute('aria-pressed','true');timer=setInterval(()=>{if(index>=layout.points.at(-1).i){stop();return;}index++;updateInspection();},180);});
 $('detail-chart').addEventListener('click',event=>{if(!layout)return;stop();const rect=$('detail-chart').getBoundingClientRect(),px=(event.clientX-rect.left)*layout.W/rect.width;let best=layout.points[0];for(const p of layout.points)if(Math.abs(layout.x(p.p.fraction*100)-px)<Math.abs(layout.x(best.p.fraction*100)-px))best=p;index=best.i;updateInspection();});
@@ -151,7 +202,7 @@ $('download-svg').addEventListener('click',()=>{
  if(metric!=='change')items.push({label:metric==='share'?'Resultado final de A':'Limite '+pp(Number($('epsilon').value)),color:COLORS.ink,dashed:true});
  for(const item of items){const width=item.label.length*7+48;if(x+width>W-24){x=24;y+=24;}sv(root,'line',{x1:x,y1:y-4,x2:x+24,y2:y-4,stroke:item.color,'stroke-width':2,'stroke-dasharray':item.dashed?'5 4':''});sv(root,'text',{x:x+31,y,fill:COLORS.ink,'font-size':12},item.label);x+=width;}
  const note=metric==='change'?'Variação absoluta em p.p.; o intervalo de apuração entre snapshots varia. Não representa incerteza.':metric==='share'?'Faixa: ±'+pp(Number($('epsilon').value))+' em torno do resultado final.':'Faixa: erro entre zero e '+pp(Number($('epsilon').value))+'.';
- sv(root,'text',{x:24,y:y+24,fill:COLORS.muted,'font-size':11},note+' Linhas conectam snapshots registrados, sem interpolar resultados.');
+ sv(root,'text',{x:24,y:y+24,fill:COLORS.muted,'font-size':11},metric==='error'?'Faixa: tolerância de erro. Áreas coloridas: erro absoluto mantido entre snapshots; sem interpolação.':note+' Linhas conectam snapshots registrados, sem interpolar resultados.');
  const H=y+44;root.setAttribute('viewBox','0 0 '+W+' '+H);root.setAttribute('width',W);root.setAttribute('height',H);
  const bg=document.createElementNS(NS,'rect');bg.setAttribute('width',W);bg.setAttribute('height',H);bg.setAttribute('fill','#fff');root.insertBefore(bg,root.firstChild);
  download('projecoes-'+selectedYear+'-'+metric+'.svg',new XMLSerializer().serializeToString(root),'image/svg+xml;charset=utf-8');
