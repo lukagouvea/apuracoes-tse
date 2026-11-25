@@ -110,6 +110,21 @@ def make_history(reference,universe):
         raise ValueError('Invalid reference vote totals')
     if reference.duplicated(SECTION).any():raise ValueError('Duplicate reference section')
     ref=reference.groupby(KEY,as_index=False).agg(ref_a=('votes_a','sum'),ref_b=('votes_b','sum'),ref_size=('valid_votes','sum'),ref_n=('section','count'))
+    return history_from_municipal(ref,universe)
+
+
+def history_from_municipal(ref,universe,strata=None):
+    """History from a reference already aggregated by unit (KEY + ref_a, ref_b, ref_size, ref_n).
+
+    ``strata`` optionally adds ``upper``/``lower`` columns (e.g. IBGE regions inside a
+    state race); without it, the models use region/UF as in the presidential study.
+    """
+    if set(universe.columns)!=set(SECTION): raise ValueError('Universe must contain structural identifiers only')
+    if universe.duplicated(SECTION).any(): raise ValueError('Duplicate universe sections')
+    ref=ref[KEY+['ref_a','ref_b','ref_size','ref_n']].copy()
+    if ref.duplicated(KEY).any(): raise ValueError('Duplicate reference unit')
+    if (ref[['ref_a','ref_b','ref_size','ref_n']]<0).any().any() or ((ref.ref_a+ref.ref_b)>ref.ref_size).any():
+        raise ValueError('Invalid reference vote totals')
     ref['ref_pair']=ref.ref_a+ref.ref_b
     columns=['ref_a','ref_pair','ref_size','ref_n']
     national=ref[columns].sum()
@@ -125,7 +140,12 @@ def make_history(reference,universe):
         f.loc[i,'ref_share']=float(preference.ref_a/preference.ref_pair)
         f.loc[i,'ref_per_section']=float(volume.ref_size/volume.ref_n)
         f.loc[i,'ref_size']=float(volume.ref_size)
-    return History(f[[*KEY,'region','n_sections','ref_share','ref_per_section','ref_size','matched']])
+    columns=[*KEY,'region','n_sections','ref_share','ref_per_section','ref_size','matched']
+    if strata is not None:
+        f=f.merge(strata[KEY+['upper','lower']],on=KEY,how='left',validate='one_to_one')
+        if f[['upper','lower']].isna().any().any(): raise ValueError('Units without strata')
+        columns+=['upper','lower']
+    return History(f[columns])
 
 
 def build_snapshot(observed):

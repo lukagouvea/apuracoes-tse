@@ -10,7 +10,7 @@ O estudo compara pós-estratificação, regressão de swing e regressão hierár
 
 | Pleito avaliado | Referência municipal | Ordem do replay |
 |---|---|---|
-| 2018 | Primeiro turno de 2018 | Primeira totalização parcial registrada por seção, no detalhe oficial. |
+| 2018 | Primeiro turno de 2018 | Recebimento do BU registrado por seção, no detalhe oficial (`DT_RECEBIMENTO_BU_HOR_TSE`). |
 | 2022 | Primeiro turno de 2022 | Recebimento de BUs. |
 | 2026 | Primeiro turno de 2026 | Recebimento de BUs. |
 
@@ -100,7 +100,7 @@ A análise principal deve apresentar curvas de erro versus percentual efetivo po
 
 ## 6. O que a cronologia permite afirmar
 
-- **2018:** os votos finais são revelados na primeira totalização registrada por seção. Não são recuperadas correções intermediárias ou o instante exato de publicação das parciais nacionais. Oito seções com data de 25/02/2019, somando 1.712 válidos, continuam no replay e no endpoint; não são cortadas para encerrar a curva na noite eleitoral.
+- **2018:** os votos finais de cada seção são revelados no horário de recebimento do BU registrado no detalhe oficial, o mesmo significado de 2022/2026. Até 07/11/2026 o replay usava a primeira totalização parcial (`DT_PRIM_TOT_PARCIAL_HOR_TSE`); a mediana entre os dois relógios é de 3 minutos e, a partir de 5% das seções, os erros mudam em centésimos de ponto. Não são recuperadas correções intermediárias ou o instante de publicação: em 2018 o TSE só divulgou parciais a partir das 19h de Brasília, quando cerca de 88% das seções já estavam totalizadas. Como a votação terminava às 17h locais, AC, AM, MS, MT, RO e RR não têm nenhuma seção recebida até cerca de 50% da apuração; esse viés de ordem explica o erro maior de 2018 (com ordem aleatória, os erros de 2018 ficam próximos dos de 2022/2026). Oito seções com data de 25/02/2019, somando 1.712 válidos, continuam no replay e no endpoint; não são cortadas para encerrar a curva na noite eleitoral.
 - **2022/2026:** o replay usa recebimento de BUs. Recebimento não equivale a totalização nem a publicação ao público. Os resultados finais por seção não recompõem versões intermediárias dos votos.
 - **Mesma escala, relógios diferentes:** comparar por percentual remove a duração da noite do eixo X, mas não elimina diferenças entre esses processos. Relate os resultados por pleito e explicite essa limitação.
 - **Ordens simuladas:** servem para diagnóstico e sensibilidade, identificadas com modo e semente. Não substituem a comparação principal com ordem registrada.
@@ -130,13 +130,30 @@ A [primeira análise em CPU](../index.html#resultados) já executou os três ple
 
 ## 8. Faixas experimentais de reamostragem
 
-O [gráfico de parcial e projeção](../reports/projecoes.html), com 2018/2022/2026, acrescenta uma faixa aos estimadores existentes. Não altera as projeções pontuais, o primeiro turno de referência nem as métricas de convergência. A faixa difere da tolerância em torno do resultado final no painel de convergência: ela é calculada sem conhecer esse resultado. A fonte temporal de 2018 continua sendo a reconstrução com votos finais na primeira totalização por seção; 2022/2026 usam recebimento de BUs.
+O [gráfico de parcial e projeção](../reports/projecoes.html), com 2018/2022/2026, acrescenta uma faixa aos estimadores existentes. Não altera as projeções pontuais, o primeiro turno de referência nem as métricas de convergência. A faixa difere da tolerância em torno do resultado final no painel de convergência: ela é calculada sem conhecer esse resultado. Os três anos usam recebimento de BUs; em 2018 ele vem do arquivo de detalhe por seção.
 
 Para cada snapshot, 200 réplicas recebem pesos exponenciais por seção observada, normalizados dentro de cada município. O número de seções recebido por município fica fixo. Reajustam-se os mesmos modelos com os totais reponderados; os votos pendentes estimados variam, e os votos efetivamente observados são somados como constantes. Os quantis 5% e 95% formam intervalos pontuais condicionais; em 100% não restam votos pendentes.
 
 A [base estatística](https://ngreifer.github.io/fwb/reference/fwb.html) é o bootstrap ponderado; a estratificação municipal e a separação entre ajuste e votos conhecidos são escolhas desta implementação. Não se trata de uma reprodução do modelo de incerteza do Mattecca.
 
 **A cobertura eleitoral não está calibrada e foi baixa na avaliação retrospectiva.** As seções observadas não são uma amostra aleatória da eleição; a reamostragem não representa o erro sistemático dessa seleção nem perfis inteiramente ausentes. Municípios com uma única seção observada têm distribuição empírica local degenerada. Não se interpreta a massa de 90% entre quantis como 90% de chance de conter o resultado real, nem os intervalos como banda simultânea ou probabilidade de vitória. A cobertura retrospectiva por ano/método fica registrada sem alterar os limites; os snapshots dependentes não equivalem a eleições independentes.
+
+## 9. Extensão: segundos turnos de governador
+
+O protocolo é o mesmo: referência no 1º turno do próprio ano, só seções reveladas em cada snapshot, resultado final apenas no avaliador. São 32 disputas (14 em 2018, 12 em 2022, 6 em 2026), listadas em [`configs/governors.json`](../configs/governors.json).
+
+| Elemento | Presidente | Governador |
+|---|---|---|
+| Unidade | Município | Município (DF: zona eleitoral) |
+| Referência | 1º turno por seção, agregado por município | 1º turno por município e zona (`munzona`); seções do 1º turno pelo roster presidencial |
+| Pós-estratificação | UF | Região geográfica imediata (IBGE 2017) |
+| Hierárquico | Brasil → região → UF | Estado → região intermediária → região imediata |
+| Penalidades | 300 mil, 150 mil, 200 mil votos | Mesmos valores × (válidos de governador no 1º turno ÷ válidos de presidente no 1º turno do ano) |
+| Ordem | Recebimento do BU | A mesma ordem de recebimento do ano, restrita às seções da UF |
+
+Dentro de um estado todas as seções fecham no mesmo fuso, então o problema de 2018 (UFs inteiras ausentes até metade da apuração) não se repete nas disputas estaduais. Em contrapartida, estados pequenos têm poucos municípios (RR 15, AP 16, AC 22): no início da apuração há pouquíssimos dados de treino, e a regressão do nível estadual, sem penalização, pode extrapolar muito (em RR 2018, o swing erra cerca de 25 p.p. com 1–5% das seções). As disputas do mesmo ano compartilham a ordem de chegada com a presidencial; para testes estatísticos, cada disputa é um bloco e o ano é um fator, não uma amostra independente.
+
+A ordem aleatória (`--mode simulated`) é o controle: sem viés de ordem, a parcial simples já fica próxima do resultado e o ganho dos modelos vem da correção do viés.
 
 ## Avaliação complementar da trajetória
 

@@ -23,7 +23,7 @@ def compute(root, draws, seed):
     started = time.perf_counter(); elections = {}; rows = []; samples = []; sources = {}; coverages = []
     computed_intervals = 0; reused_intervals = 0
     for year in evaluation_years():
-        run = Path(f'reports/cpu-study-20261107/grid-{year}')
+        run = Path(f'reports/cpu-study-20261125/grid-{year}')
         metadata = json.loads((run / 'run.json').read_text())
         election = prepare_election(pd.read_parquet(run / 'projections.parquet'), metadata)
         cfg = metadata['elections_config'][str(year)]

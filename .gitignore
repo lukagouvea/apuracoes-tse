@@ -71,6 +71,23 @@
 !/reports/cpu-study-20261107/grid-2026/projections.parquet
 !/reports/cpu-study-20261107/grid-2026/run.json
 
+!/reports/cpu-study-20261125/
+!/reports/cpu-study-20261125/grid-2018/
+!/reports/cpu-study-20261125/grid-2018/projections.parquet
+!/reports/cpu-study-20261125/grid-2018/run.json
+!/reports/cpu-study-20261125/grid-2022/
+!/reports/cpu-study-20261125/grid-2022/projections.parquet
+!/reports/cpu-study-20261125/grid-2022/run.json
+!/reports/cpu-study-20261125/grid-2026/
+!/reports/cpu-study-20261125/grid-2026/projections.parquet
+!/reports/cpu-study-20261125/grid-2026/run.json
+!/reports/governadores-20261125/
+!/reports/governadores-20261125/*/
+!/reports/governadores-20261125/*/projections.parquet
+!/reports/governadores-20261125/*/run.json
+!/reports/governadores-20261125/*/marcos.csv
+!/reports/governadores-20261125/*/convergencia.csv
+
 __pycache__/
 *.py[cod]
 *.egg-info/

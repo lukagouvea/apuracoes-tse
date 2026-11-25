@@ -132,7 +132,7 @@ A grade contém **0,1%, 0,2%, 0,5% e 1%–100%**, passo de 1 ponto percentual: 1
 # Escolha uma saída ainda inexistente; os resultados registrados são preservados.
 ./scripts/cpu.sh --read-only scripts/reproduce.py \
   --output reports/runs/reproducao-01 \
-  --compare-to reports/cpu-study-20261107
+  --compare-to reports/cpu-study-20261125
 ```
 
 O script executa os três pleitos em CPU, exige os mesmos snapshots e compara as projeções com tolerância de `1e-10` na proporção de A. `reproduction.json` registra Torch, dispositivo, tempo, memória e diferenças. Tempos e metadados variam por máquina; a comparação é numérica.
@@ -164,9 +164,39 @@ Para executar um ano pela CLI:
 | `run.json` | Anos/turnos, parâmetros, fontes, hashes, versões, dispositivo e cronologia. |
 | `convergence.json` | Primeiro ponto após o qual o erro permanece abaixo de 1,0/0,5/0,25 p.p. |
 
-**Cronologia:** 2018 revela votos finais na primeira totalização registrada por seção, incluindo oito registros tardios de fevereiro de 2019. 2022/2026 usam recebimento de BUs. Esses relógios diferem do instante de publicação das parciais ao público. A convergência vale na resolução da grade calculada.
+**Cronologia:** os três anos usam recebimento de BUs; em 2018 ele vem do detalhe oficial por seção, incluindo oito registros tardios de fevereiro de 2019. A grade de 07/11 (`reports/cpu-study-20261107`), que usava a primeira totalização em 2018, fica preservada. Esses relógios diferem do instante de publicação das parciais ao público. A convergência vale na resolução da grade calculada.
 
-## 5. Como usar e entender os modelos
+## 5. Extensão: segundo turno de governador
+
+Para aumentar o número de disputas avaliadas, o mesmo protocolo é aplicado aos **32 segundos turnos estaduais** de 2018 (14), 2022 (12) e 2026 (6). A lista, com os finalistas, está em [`configs/governors.json`](configs/governors.json). O finalista A é o de menor número de urna; o erro é simétrico.
+
+| Ano | UFs |
+|---|---|
+| 2018 | AM, AP, DF, MG, MS, PA, RJ, RN, RO, RR, RS, SC, SE, SP |
+| 2022 | AL, AM, BA, ES, MS, PB, PE, RO, RS, SC, SE, SP |
+| 2026 | AC, AM, DF, ES, RN, TO |
+
+Não há download novo: os votos do 2º turno vêm dos BUs (`bweb_2t_<UF>`), o 1º turno municipal vem de `votacao_candidato_munzona_<ano>`, e a ordem é a de recebimento do ano, porque um único BU por urna traz os dois cargos.
+
+```bash
+# Lista as disputas nos BUs (gera configs/governors.json, já versionado)
+./scripts/cpu.sh -m projecao discover-governors
+# Prepara as 32 disputas em processed/<ano>/governador/<UF>/ (~2 min)
+./scripts/cpu.sh -m projecao prepare-governors
+# Replay dos três métodos na grade de 1% (~3,5 min); --mode simulated usa ordem aleatória
+./scripts/cpu.sh --read-only -m projecao experiment-governors --output reports/runs/governadores-01
+python scripts/summarize_governors.py reports/runs/governadores-01
+```
+
+Cada preparação confere (1) os votos de presidente no mesmo arquivo de BU contra `sections.parquet` nacional e (2) os totais de governador contra o resumo oficial `munzona`. As 32 disputas conferem nas duas checagens. Diferenças em relação ao estudo presidencial:
+
+- **Estratos:** pós-estratificação por região geográfica imediata do IBGE; hierárquico com estado → região intermediária → região imediata ([`configs/geografia_municipios.csv`](configs/geografia_municipios.csv), gerado por [`scripts/build_geografia.py`](scripts/build_geografia.py)).
+- **DF:** tem um só município, então a unidade de estimação é a zona eleitoral.
+- **Penalidades:** os valores padrão estão em votos; em cada disputa são multiplicados pela razão entre os válidos de governador no 1º turno e os válidos de presidente no 1º turno do ano. São valores iniciais, ainda não ajustados.
+
+Resultados registrados: [`reports/governadores-20261125/historical`](reports/governadores-20261125/historical) (ordem real) e [`simulated-seed42`](reports/governadores-20261125/simulated-seed42) (ordem aleatória, controle), com `projections.parquet`, `run.json`, `marcos.csv` e `convergencia.csv`.
+
+## 6. Como usar e entender os modelos
 
 Todos reajustam a projeção a cada snapshot. Os votos conhecidos ficam fixos; o modelo estima os votos pendentes e soma as parcelas.
 
@@ -182,7 +212,7 @@ A API é `predict(snapshot, history, Config(...))`, em [models.py](src/projecao/
 
 O [guia interativo](reports/metodos.html) explica os mecanismos com 858 estados fictícios. A [especificação](docs/especificacao.md) traz diagramas e equações; os exemplos didáticos não medem desempenho eleitoral.
 
-## 6. Regenerar as páginas
+## 7. Regenerar as páginas
 
 A página central usa apenas arquivos do repositório: `python3 scripts/build_index.py`. Regere-a depois de atualizar resultados, configuração ou código dos modelos.
 
@@ -199,9 +229,9 @@ Os comandos usam dados auditados ou resultados registrados. Sobrescrevem as pág
   --runs-root reports/runs/reproducao-01
 ```
 
-O painel com faixas usa `reports/cpu-study-20261107`. Sem `--render-only`, o gerador utiliza/prepara o cache de 200 refits por snapshot; protocolo e hashes precisam coincidir. A [descrição dos intervalos](reports/projecoes/README.md) explica a reamostragem e a cobertura baixa. O final entra somente na avaliação retrospectiva das faixas.
+O painel com faixas usa `reports/cpu-study-20261125`. Sem `--render-only`, o gerador utiliza/prepara o cache de 200 refits por snapshot; protocolo e hashes precisam coincidir. A [descrição dos intervalos](reports/projecoes/README.md) explica a reamostragem e a cobertura baixa. O final entra somente na avaliação retrospectiva das faixas.
 
-## 7. Imagem GPU original
+## 8. Imagem GPU original
 
 [compose.yaml](compose.yaml) e [scripts/container.sh](scripts/container.sh) preservam a imagem local do TCC:
 
@@ -223,7 +253,7 @@ docker image inspect sha256:bddd3bf9b9e44eee13044ba2afe85a757c1e5009e94bfba5701f
 
 `setup` instala dependências em `TSE_DATA_ROOT/runtime/python`, sem substituir Torch. O serviço `experiment` monta o dataset somente para leitura. Para CPU com a GPU ocupada, use `scripts/cpu.sh`.
 
-## 8. Conferências e referências
+## 9. Conferências e referências
 
 ```bash
 ./scripts/cpu.sh --read-only -m unittest discover -s tests -v

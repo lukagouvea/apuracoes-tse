@@ -30,33 +30,33 @@
   },
   "source_runs": {
     "2018": {
-      "reports/cpu-study-20261107/grid-2018/run.json": "cb7fc03afd8420bf3e0f36caf147bafa9ab816c23697f0e93c924bd1e040f69a",
-      "reports/cpu-study-20261107/grid-2018/projections.parquet": "bc622570fbd893c26ba7b46a0fde3b015aa16d6bcd2eb8389b375923e79c05fa"
+      "reports/cpu-study-20261125/grid-2018/run.json": "69af5d5cf195a97932f1de5fd97f04d3d38013932cbd2471058c0f910dcdc035",
+      "reports/cpu-study-20261125/grid-2018/projections.parquet": "c4d6d89cbdbff382afdf771ff99bb378d074a42c2cc317fc5f01d163d931b12c"
     },
     "2022": {
-      "reports/cpu-study-20261107/grid-2022/run.json": "2f47ef52bcbb0b0c4f65d3cf4044b30802409a9c574f044d16fb969d21efd7e7",
-      "reports/cpu-study-20261107/grid-2022/projections.parquet": "4308d3b612c1f5d6354ec815776ad0e5873b5ab929c23eaaac8c216d3bc0a1fa"
+      "reports/cpu-study-20261125/grid-2022/run.json": "c3697456621f2b78a89c9e6b7328a89a863a90c5691139c9ebce8fa87ae57249",
+      "reports/cpu-study-20261125/grid-2022/projections.parquet": "d0e573682e1d92d159a95d25255962737c0deb3d3cf08917b3de0e8eaa4f13b2"
     },
     "2026": {
-      "reports/cpu-study-20261107/grid-2026/run.json": "47d68f1ddbea1fc0f369ad46785f4ff76a368d701a0574f5a9b2c0020ce1c3a6",
-      "reports/cpu-study-20261107/grid-2026/projections.parquet": "3b51af4f2df5f005e8c3c6d95707121faae915f0aaaad8d303efbfc2db2b7e9e"
+      "reports/cpu-study-20261125/grid-2026/run.json": "a7e19ef3a6aa41704a045ee0f24428bca353e908d8cf2302ac6c8dc592c8aef8",
+      "reports/cpu-study-20261125/grid-2026/projections.parquet": "be2f3bac96333a8fd01ee616594e6c2264386f9bc81b02ea3d36d84d5f9d3bf3"
     }
   },
   "source_code": {
-    "/workspace/scripts/build_convergencia.py": "b3f1a9ff090a9930b1e74f5ef4d6e135e195d7bc72775538d2637de3d32c220c",
-    "templates/convergencia.html": "cd84086024894c0c8e1129eba34788146f62ca6245e8f97b61beb3d527f8c5f9",
-    "src/projecao/results.py": "919b5aa28acdcfd6e2babb816b37536e77a0338b56c8f4142d68ee4f1e33955c",
-    "src/projecao/models.py": "184cd9b0a369f04ef31559bfb0e5aeb098f0342486304b797e20e87996128b20",
+    "/home/luka-gouvea/Área de trabalho/INF425/trabalho_final/scripts/build_convergencia.py": "6f150c9a2b5696a105e40ac814c14a1a85e8fd17cff23df36f1fe9dfc912053d",
+    "templates/convergencia.html": "11bf7cb43ea846d778ff9a695e3070c21e74f099a65e69d85768cfda33fd83aa",
+    "src/projecao/results.py": "194f4c8c7fe34d24e2c53e47e1fbc2342b578b5617855a2e001eb07c003666d1",
+    "src/projecao/models.py": "669cb1e548e6970bd1a8b2b7cb788092b7d6f38e31d3524625a03ef05ec288e1",
     "src/projecao/study.py": "47739f6eed45fd12af2bcb1385246d7a4ded9841ad54e60c10939aa8d01e3c90",
     "configs/study.json": "630c1554865433d5002c3fbbe51fe5d399e82b1b504a25de92d980e1c68400bc"
   },
   "artifacts": {
-    "reports/convergencia.html": "d506d5a01a11911eb17e0095752fcbd5a8fa721ffbfd9703f000506c7437b5df",
-    "reports/convergencia/series.json": "4466746725b0f89627e5fad62e1bf6f3b157621283be46718091f3d8fd87a0b8",
-    "reports/convergencia/marcos.csv": "4a328e9f86fe977767986351ba1fcaae6f78b2230e0e7b16892320e7c2f5c567",
-    "reports/convergencia/marcos.parquet": "1f32ed1842c5c43f53e37cb7274eba77fe245bc1c8bc0af84cb9ca4e2acc1045",
-    "reports/convergencia/trajetorias.png": "0ba19435ca06e10dd81704e8f631f6dfa6a4a64d48e43705f96c0cf2433250a4",
-    "reports/convergencia/trajetorias.svg": "09420ccd3e18dc3af6a4737409aa43d60ef28092bc218052d307cf3f3afba10e"
+    "reports/convergencia.html": "93b95af79416fe4f0c4aeb1b19c5aa2ff36398f5c309d01a078e2b15960d57d2",
+    "reports/convergencia/series.json": "519cac05088decca31c3b0313bb2ba1cc3f1d8d8984cc884dfc64653dd9c6be7",
+    "reports/convergencia/marcos.csv": "316708b96999347d9e8da49db7babf6ac46e628b028ce5c254e58ef50b0a6149",
+    "reports/convergencia/marcos.parquet": "7d4253a68aa267b508a36d52dcfafbd399ce5d08bcdff48c9d198658d35c21ed",
+    "reports/convergencia/trajetorias.png": "8ff2fd7a3347f652ca27847dfbf7a59d929300c62f43053c4d128d2af85d2c41",
+    "reports/convergencia/trajetorias.svg": "343be74550cbcfe6a95b5e9be6c29b6ee167b444964657b3b0b7634b27baa693"
   },
   "table_rows": 36,
   "model_projections": 927,

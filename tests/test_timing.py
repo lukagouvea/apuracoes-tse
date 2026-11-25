@@ -16,17 +16,25 @@ class DetailTimingTests(unittest.TestCase):
         atomic_json(root/'manifests/2018-detail-detail.zip.json',{'status':'complete','path':'raw/2018/detail/detail.zip','sha256':sha256(z),'url':'https://cdn.tse.jus.br/detail.zip'})
         return out
 
-    def test_first_totalization_keeps_late_dates_and_exposes_semantics(self):
+    def test_default_clock_is_bu_reception(self):
         with tempfile.TemporaryDirectory()as d:
             root=Path(d);out=self.fixture(root);r=extract_detail_order(root,2018)
-            self.assertTrue(r['usable']);self.assertEqual(r['coverage'],1.)
+            self.assertTrue(r['usable']);self.assertEqual(r['timestamp_meaning'],'reception')
+            self.assertEqual(r['source_time_field'],'DT_RECEBIMENTO_BU_HOR_TSE')
+            order=pd.read_parquet(out/'order.parquet')
+            self.assertEqual(str(order.timestamp.min()),'2018-10-28 17:01:00')
+
+    def test_first_totalization_keeps_late_dates_and_exposes_semantics(self):
+        with tempfile.TemporaryDirectory()as d:
+            root=Path(d);out=self.fixture(root);r=extract_detail_order(root,2018,clock='first_totalized_at')
+            self.assertTrue(r['usable']);self.assertEqual(r['coverage'],1.);self.assertEqual(r['timestamp_meaning'],'totalization')
             self.assertTrue(r['reconstructed_from_final_votes']);self.assertEqual(r['late_sections'],1)
             order=pd.read_parquet(out/'order.parquet');self.assertEqual(order.timestamp.max().year,2019)
             self.assertTrue((out/'section_timing.parquet').exists())
 
     def test_missing_timestamp_is_not_imputed(self):
         with tempfile.TemporaryDirectory()as d:
-            root=Path(d);self.fixture(root,missing=True);r=extract_detail_order(root,2018)
+            root=Path(d);self.fixture(root,missing=True);r=extract_detail_order(root,2018,clock='first_totalized_at')
             self.assertFalse(r['usable']);self.assertEqual(r['invalid_timestamps'],1)
 
     def test_reconstruction_rejects_votes_changed_after_nominal_audit(self):

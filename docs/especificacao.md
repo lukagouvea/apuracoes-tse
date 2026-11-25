@@ -52,11 +52,11 @@ O downloader consulta o catálogo oficial do TSE, preserva os ZIPs originais e r
 |---|---|---|
 | Votação presidencial por seção | Votos dos candidatos, histórico e resultado final de comparação. | Apenas histórico e votos atuais já revelados. |
 | Votação nominal por município/zona | Conferência independente dos totais por finalista. | Não. |
-| Detalhe da apuração por seção | Em 2018, horários de recebimento e de primeira totalização por seção. | Define a ordem da reconstrução, com votos finais. |
+| Detalhe da apuração por seção | Em 2018, horários de recebimento e de primeira totalização por seção. | O recebimento define a ordem de 2018, com votos finais. |
 | Boletim de urna — BU | Buscar horários de recebimento e reconstruir a sequência das seções. | Apenas define a ordem de chegada. |
 | Histórico de totalização | Registro agregado da evolução da totalização. | Não entra no replay atual por seção. |
 
-> **Recebimento e totalização são eventos diferentes.** Em **2022/2026**, o replay usa **recebimento dos BUs**. Em **2018**, usa **primeira totalização parcial por seção**, com votos finais e limitações explícitas. Ela não é apresentada como uma reprodução exata das parciais oficiais publicadas durante a totalização.
+> **Recebimento e totalização são eventos diferentes.** Em **2022/2026**, o replay usa **recebimento dos BUs**. Em **2018**, também usa o **recebimento do BU por seção**, lido do arquivo de detalhe, com votos finais e limitações explícitas; a primeira totalização fica como análise de sensibilidade. Ela não é apresentada como uma reprodução exata das parciais oficiais publicadas durante a totalização.
 
 ### Da origem ao Parquet
 
@@ -123,7 +123,7 @@ flowchart TB
 
 | Modo | Origem da sequência | Interpretação |
 |---|---|---|
-| `historical` | Recebimento de BU em 2022/2026; primeira totalização por seção em 2018. | Reconstrução com relógio e limitações identificados. |
+| `historical` | Recebimento de BU nos três anos (em 2018, do detalhe por seção). | Reconstrução com relógio e limitações identificados. |
 | `simulated` | Permutação aleatória com semente, padrão `42`. | Cenário sintético reproduzível. Não é a noite eleitoral real. |
 
 Uma ordem histórica exige cobertura de **100% do universo**, chaves únicas, timestamps válidos e proveniência auditada. Seu checksum deve coincidir com o registrado na auditoria. Se isso falhar, o programa interrompe o replay histórico.
@@ -384,7 +384,7 @@ A GPU executa os cálculos dos estimadores. Leitura de CSV, preparação em Pand
 | 2006 | Acervo | 361.406 | Conferidos. | BU não encontrado no catálogo consultado. |
 | 2010 | Acervo | 399.962 | Conferidos. | BU não encontrado no catálogo consultado. |
 | 2014 | Acervo | 428.852 | Conferidos. | Sem ordem por seção; há 333 parciais nacionais em PDF, fora do replay. |
-| 2018 | Avaliação | 454.448 | Conferidos. | Primeira totalização por seção, cobertura integral; oito datas de 2019 preservadas. |
+| 2018 | Avaliação | 454.448 | Conferidos. | Recebimento do BU por seção, cobertura integral; oito datas de 2019 preservadas. |
 | 2022 | Avaliação | 472.028 | Conferidos. | Sim, cobertura de 100% do universo baixado. |
 | 2026 | Avaliação | 499.205 | Conferidos. | Sim, cobertura de 100% do universo baixado. |
 
@@ -398,8 +398,8 @@ A situação acima descreve os recursos já consultados. Ela não prova inexist�
 | CPU × CUDA sobre snapshot oficial de 2026 | Diferença zero na proporção de A dos três métodos no snapshot validado; referência no primeiro turno de 2026. Manifesto em `reports/runtime.json`. |
 | Execuções antigas | Configuração com segundo turno de eleições anteriores descartada; arquivos preservados no acervo local fora do Git. |
 | Validações da referência correta | `reports/first-turn-reference-2018`, `-2022` e `-2026`: três métodos, cinco marcos, referência 1º turno → alvo 2º turno do mesmo ano. |
-| Primeira grade completa em CPU | 103 snapshots por método/ano, 927 projeções; cerca de 63 s e pico de 878 MiB de RSS, sem CUDA. Resultados em `reports/cpu-study-20261107`. |
-| Cronologia de 2018 | Primeira totalização por seção, preservando oito datas de 2019; os votos finais são revelados nesse relógio. |
+| Primeira grade completa em CPU | 103 snapshots por método/ano, 927 projeções; cerca de 63 s e pico de 878 MiB de RSS, sem CUDA. Resultados em `reports/cpu-study-20261107`; refeita em `reports/cpu-study-20261125` com 2018 por recebimento (2022/2026 idênticos). |
+| Cronologia de 2018 | Recebimento do BU por seção (desde 25/11/2026; antes, primeira totalização), preservando oito datas de 2019; os votos finais são revelados nesse relógio. |
 | Armazenamento medido | Ver inventário atualizado no relatório de validação; novos detalhes e documentos ficam no SSD. |
 
 Essas verificações demonstram funcionamento e consistência. Ainda não demonstram que algum método converge mais cedo ou generaliza melhor.
@@ -429,7 +429,7 @@ O [HTML de apuração](../reports/apuracao.html) permite explorar apenas a vota�
 
 O eixo horizontal é sempre o **percentual de urnas/seções apuradas** e permanece fixo ao trocar de eleição. A seleção contém somente 2018/2022/2026. Em 2018, a contagem usa as seções do acervo reconstruído. O eixo vertical mostra o percentual de votos válidos de cada candidato. Um controle permite percorrer as atualizações e baixar a série selecionada em CSV.
 
-**As duas sequências têm usos diferentes:** o replay usa recebimento em 2022/2026 e primeira totalização em 2018. O HTML distingue os históricos oficiais agregados da reconstrução por seção. Na série de 2026, o último registro contém 499.205 de 499.248 seções previstas, ou aproximadamente 99,9914%. Os votos finais dos candidatos coincidem com os resultados auditados. A página preserva esse denominador e não estende a série artificialmente a 100%.
+**As duas sequências têm usos diferentes:** o replay usa recebimento nos três anos; a curva de apuração de 2018 continua desenhada pela primeira totalização. O HTML distingue os históricos oficiais agregados da reconstrução por seção. Na série de 2026, o último registro contém 499.205 de 499.248 seções previstas, ou aproximadamente 99,9914%. Os votos finais dos candidatos coincidem com os resultados auditados. A página preserva esse denominador e não estende a série artificialmente a 100%.
 
 As curvas também estão em [`reports/apuracao/curves.parquet`](../reports/apuracao/curves.parquet). O [dicionário](dados.md#9-curvas-oficiais-curvesparquet) descreve seu esquema. O comando para regenerar a página está no [README](../README.md#6-regenerar-as-páginas).
 

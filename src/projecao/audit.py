@@ -103,7 +103,7 @@ def audit_all(root,years):
         if list((root/'raw'/str(year)/'detail').glob('*.zip')):
             from .timing import extract_detail_order
             candidate=extract_detail_order(root,year)
-            if candidate.get('status')=='audited_first_totalization':chronology=candidate
+            if str(candidate.get('status','')).startswith('audited'):chronology=candidate
         if chronology is None:chronology=extract_bu_order(root,year)
         r={'year':year,'totals':totals,'chronology':chronology}
         rows.append(r)

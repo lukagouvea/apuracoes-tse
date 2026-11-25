@@ -1,6 +1,6 @@
 # Faixas condicionais de incerteza
 
-O HTML `../projecoes.html` mostra as parciais e os três estimadores de segundo turno de 2018, 2022 e 2026. A referência continua sendo o primeiro turno do próprio ano. Os pontos são os mesmos da grade CPU original. Em 2018, os finalistas são Fernando Haddad e Jair Bolsonaro; a reconstrução revela votos finais na primeira totalização por seção, incluindo oito registros de fevereiro de 2019. Em 2022/2026, o relógio é o recebimento de BUs.
+O HTML `../projecoes.html` mostra as parciais e os três estimadores de segundo turno de 2018, 2022 e 2026. A referência continua sendo o primeiro turno do próprio ano. Os pontos são os mesmos da grade CPU original. Em 2018, os finalistas são Fernando Haddad e Jair Bolsonaro; os votos finais são revelados no recebimento do BU registrado no detalhe por seção, incluindo oito registros de fevereiro de 2019. Em 2022/2026, o relógio também é o recebimento de BUs.
 
 As linhas de projeção têm tooltip por hover/toque: candidato, modelo/ano, projeção, parcial, faixa experimental e percentual efetivo do snapshot. Os valores são os do snapshot calculado mais próximo. A tooltip acompanha a cor do candidato, ajusta sua posição à tela e fecha ao sair, trocar o contexto ou pressionar Escape. O gráfico também aceita foco e setas para consultar snapshots/candidatos pelo teclado. Isso não altera os dados ou intervalos.
 

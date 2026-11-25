@@ -62,6 +62,6 @@ def build(runs_root,output):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--runs-root',type=Path,default=Path('reports/cpu-study-20261107'))
+    parser.add_argument('--runs-root',type=Path,default=Path('reports/cpu-study-20261125'))
     parser.add_argument('--output',type=Path,default=Path('reports/convergencia.html'))
     args=parser.parse_args();build(args.runs_root,args.output)

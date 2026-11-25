@@ -79,9 +79,12 @@ def predict(snapshot: Snapshot, history: History, config: Config) -> Projection:
     shares=prior.clone()
     current=valid.clamp_min(1)
     national=a.sum()/valid.sum() if valid.sum()>0 else (prior*per*n).sum()/(per*n).sum().clamp_min(1)
+    # Strata: region -> UF in the presidential study; optional upper -> lower
+    # (e.g. IBGE intermediate -> immediate regions) inside a state race.
+    high,low=('upper','lower') if {'upper','lower'}.issubset(f.columns) else ('region','uf')
     if config.method=='poststrat':
-        for uf in f.uf.unique():
-            m=torch.tensor(f.uf.eq(uf).to_numpy(),device=config.device)
+        for uf in f[low].unique():
+            m=torch.tensor(f[low].eq(uf).to_numpy(),device=config.device)
             fallback=a[m].sum()/valid[m].sum() if valid[m].sum()>0 else national
             shares[m]=torch.where(observed[m], a[m]/current[m], fallback)
     else:
@@ -106,11 +109,11 @@ def predict(snapshot: Snapshot, history: History, config: Config) -> Projection:
         beta=fit(train,zero,0.)
         shares=prior+X@beta
         if config.method=='hierarchical':
-            for region in f.region.unique():
-                rm=torch.tensor(f.region.eq(region).to_numpy(),device=config.device)
+            for region in f[high].unique():
+                rm=torch.tensor(f[high].eq(region).to_numpy(),device=config.device)
                 br=fit(train & rm,beta,config.lambda_region)
-                for uf in f.loc[f.region.eq(region),'uf'].unique():
-                    um=torch.tensor(f.uf.eq(uf).to_numpy(),device=config.device)
+                for uf in f.loc[f[high].eq(region),low].unique():
+                    um=torch.tensor(f[low].eq(uf).to_numpy(),device=config.device)
                     bu=fit(train & um,br,config.lambda_uf)
                     shares[um]=prior[um]+X[um]@bu
     shares=shares.clamp(0,1)
