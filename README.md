@@ -18,7 +18,7 @@ As 32 disputas de governador estão em [`configs/governors.json`](configs/govern
 # No contêiner (serviço tools: 6 GiB de RAM); TSE_DATA_ROOT definido no .env
 ./scripts/cpu.sh -m jupyter nbconvert --to notebook --execute --inplace notebooks/experimento.ipynb
 
-# Ou num Python 3.11 com as dependências fixadas
+# Ou num Python 3.12 com as dependências fixadas
 pip install -r requirements-reproduce.txt -r requirements-torch-cpu.txt -r notebooks/requirements.txt
 TSE_DATA_ROOT=/caminho/dos/dados MODO_EXECUCAO=resultados jupyter nbconvert --to notebook --execute --inplace notebooks/experimento.ipynb
 ```
@@ -30,6 +30,22 @@ TSE_DATA_ROOT=/caminho/dos/dados MODO_EXECUCAO=resultados jupyter nbconvert --to
 | `completo` | Também refaz a busca em grade dos hiperparâmetros (`WORKERS` processos). | +1 h com 11 processos |
 
 `PREPARAR_DADOS=1` baixa e prepara tudo a partir do TSE (cerca de 3,6 GB). As figuras do artigo são gravadas em `reports/figuras/`, e os recálculos em `reports/runs/notebook/` (ignorado pelo Git).
+
+### Pacote de entrega (.zip)
+
+```bash
+python3 scripts/empacotar_entrega.py --artigo caminho/do/artigo.pdf --link-dados URL_DOS_BRUTOS
+```
+
+O comando gera `entrega/INF425_projecao_eleitoral.zip`, que fica fora do Git. Dentro dele vão:
+
+- `codigo/`: o `git archive` do commit atual;
+- `dados/processed/`: os dados preparados de 2018, 2022 e 2026 (cerca de 23 MB), acompanhados de `MANIFESTO.json` com os hashes;
+- `dados/manifests/`: a procedência de cada arquivo do TSE (URL e SHA-256);
+- `artigo.pdf`;
+- `LEIAME.md`, com as instruções de execução.
+
+Os brutos do TSE e os `votes.parquet` intermediários ficam de fora. O notebook roda nos modos `resultados` e `replays` só com `dados/processed/`: entre em `codigo/` e passe `TSE_DATA_ROOT=../dados`. Sem os zips brutos, a referência do 1º turno é conferida apenas pelo hash do Parquet.
 
 ## Abrir as páginas prontas
 
@@ -66,7 +82,7 @@ Os **ZIPs e Parquets de entrada do TSE**, imagens Docker, ambientes Python, `.en
 
 ## 1. Preparar o ambiente CPU
 
-Requisitos: Docker Engine com Compose v2 e execução de imagens **Linux x86_64** (`linux/amd64`). A imagem usa Python **3.11.15**, Torch **2.12.0+cpu**, NumPy **2.4.4**, Pandas **3.0.3**, PyArrow **23.0.0** e Matplotlib **3.10.9**.
+Requisitos: Docker Engine com Compose v2 e execução de imagens **Linux x86_64** (`linux/amd64`). A imagem usa Python **3.12.16**, Torch **2.12.0+cpu**, NumPy **2.4.4**, Pandas **3.0.3**, PyArrow **23.0.0** e Matplotlib **3.10.9**.
 
 ```bash
 cp .env.example .env

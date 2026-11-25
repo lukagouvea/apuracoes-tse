@@ -377,7 +377,7 @@ A imagem local do TCC é reutilizada pelo ID imutável, sem alterá-la. O ambien
 
 A GPU executa os cálculos dos estimadores. Leitura de CSV, preparação em Pandas e organização dos snapshots continuam em CPU. A validação demonstrou equivalência numérica; não foi feito um estudo de ganho de desempenho da GPU.
 
-**Experimento completo em CPU.** Todo o experimento descrito na seção 13 roda em CPU, sem GPU: imagem pública `Dockerfile.cpu` (Python 3.11, Torch 2.12.0+cpu, scikit-learn 1.8.0) ou um Python com as dependências fixadas em `requirements-reproduce.txt`, `requirements-torch-cpu.txt` e `notebooks/requirements.txt`. A execução registrada no notebook usou um AMD Ryzen 5 5600G (12 núcleos lógicos, 15 GiB de RAM).
+**Experimento completo em CPU.** Todo o experimento descrito na seção 13 roda em CPU, sem GPU: imagem pública `Dockerfile.cpu` (Python 3.12, Torch 2.12.0+cpu, scikit-learn 1.8.0) ou um Python com as dependências fixadas em `requirements-reproduce.txt`, `requirements-torch-cpu.txt` e `notebooks/requirements.txt`. A execução registrada no notebook usou um AMD Ryzen 5 5600G (12 núcleos lógicos, 15 GiB de RAM).
 
 ## 7. O que já está pronto
 

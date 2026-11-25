@@ -107,4 +107,15 @@ class FirstTurnReferenceTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'checksum'):
                 run_experiment(root,2018,cfg,root/'tampered-result',device='cpu',milestones=[1])
 
+    def test_reference_loads_without_raw_zip_but_rejects_a_changed_one(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);self.prepare_reference(root)
+            source=root/'raw/2018/votes/votacao_secao_2018_BR.zip'
+            with zipfile.ZipFile(source,'a') as z:z.writestr('extra.txt','x')
+            with self.assertRaisesRegex(ValueError,'checksum'):
+                data.load_first_turn_reference(root,2018,('13','17'))
+            source.unlink()   # package with processed data only
+            ref,meta=data.load_first_turn_reference(root,2018,('13','17'))
+            self.assertEqual(int(ref.valid_votes.sum()),meta['valid_votes'])
+
 if __name__=='__main__':unittest.main()

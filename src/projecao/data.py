@@ -218,7 +218,9 @@ def load_first_turn_reference(root,year,finalists):
     if (meta.get('status'),meta.get('year'),meta.get('turn'),meta.get('candidate_a'),meta.get('candidate_b'))!=('complete',year,1,*finalists):
         raise ValueError('First-turn reference metadata does not match the target election')
     source=root/'raw'/str(year)/'votes'/f'votacao_secao_{year}_BR.zip'
-    if sha256(path)!=meta.get('reference_sha256') or sha256(source)!=meta.get('source_sha256'):
+    # The raw TSE zip is only checked when present: a package with processed data alone
+    # (no 3.6 GB of raw files) still verifies the Parquet against the recorded hash.
+    if sha256(path)!=meta.get('reference_sha256') or (source.exists() and sha256(source)!=meta.get('source_sha256')):
         raise ValueError('First-turn reference checksum mismatch; prepare the reference again')
     reference=pd.read_parquet(path)
     if not set(SECTION+['votes_a','votes_b','votes_other','valid_votes']).issubset(reference.columns):
