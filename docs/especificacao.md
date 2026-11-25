@@ -1,39 +1,41 @@
 # Projeção eleitoral: do boletim à comparação dos métodos
 
-> **Estado documentado:** 7 de novembro de 2026; recorte vigente em 2018, 2022 e 2026, conforme a [metodologia](metodologia.md).  
-> **Pergunta do trabalho:** quanto da apuração precisamos observar para que uma projeção se aproxime do resultado final e permaneça próxima dele?
+> **Estado documentado:** 25 de novembro de 2026. São 35 disputas de 2º turno: presidente em 2018, 2022 e 2026 e 32 disputas de governador nesses anos, conforme a [metodologia](metodologia.md).  
+> **Pergunta do trabalho:** quanto da apuração precisamos observar para que uma projeção se aproxime do resultado final e permaneça próxima dele, e qual abordagem faz isso melhor?  
+> **Experimento completo:** [`notebooks/experimento.ipynb`](../notebooks/experimento.ipynb). Inclui análise exploratória, ajuste de hiperparâmetros, gradient boosting, testes estatísticos e interpretabilidade.
 
-**Leitura rápida:** [visão geral](#1-visão-geral) · [dados](#2-de-onde-vêm-os-dados) · [métodos](#4-os-três-métodos) · [avaliação](#5-como-comparamos-os-resultados) · [estado atual](#7-o-que-já-está-pronto)  
+**Leitura rápida:** [visão geral](#1-visão-geral) · [dados](#2-de-onde-vêm-os-dados) · [métodos](#4-os-três-métodos) · [avaliação](#5-como-comparamos-os-resultados) · [estado atual](#7-o-que-já-está-pronto) · [experimento completo](#13-experimento-completo-governadores-ajuste-boosting-e-testes)  
 **Consulta técnica:** [metodologia vigente](metodologia.md) · [guia interativo dos métodos](../reports/metodos.html) · [dicionário dos dados e Parquets](dados.md) · [comandos de execução](../README.md) · [reprodução do experimento](../index.html#reproduzir)
 
 ## 1. Visão geral
 
-As primeiras seções recebidas podem representar mais algumas localidades do que outras. A parcial nacional, portanto, pode refletir a **ordem de chegada** dos votos. O projeto compara três formas de usar histórico e geografia para estimar os votos que ainda faltam.
+As primeiras seções recebidas podem representar mais algumas localidades do que outras. A parcial nacional, portanto, pode refletir a **ordem de chegada** dos votos. O projeto compara três formas de usar histórico e geografia para estimar os votos que ainda faltam: pós-estratificação, regressão de swing e regressão hierárquica regularizada. Um competidor não linear (gradient boosting) e a parcial simples, como linha de base, completam a comparação (seção 13).
 
 ```mermaid
 flowchart LR
     T["TSE<br/>Votos e boletins oficiais"] --> P["Preparação<br/>Parquets padronizados"]
     P --> R["Replay<br/>Revelar seções aos poucos"]
-    R --> M["Três métodos<br/>Mesmas seções observadas"]
-    M --> A["Avaliação<br/>Erro e convergência"]
+    R --> M["Métodos<br/>Mesmas seções observadas"]
+    M --> J["Ajuste<br/>Um ano de fora"]
+    J --> A["Avaliação<br/>Erro, testes e interpretação"]
     classDef data fill:#dbeafe,stroke:#2563eb,color:#172554
     classDef process fill:#ede9fe,stroke:#7c3aed,color:#2e1065
     classDef result fill:#ccfbf1,stroke:#0d9488,color:#134e4a
     class T,P data
-    class R,M process
+    class R,M,J process
     class A result
 ```
 
 | Conceito | O que significa aqui |
 |---|---|
 | **Seção** | Unidade cujos votos são revelados em cada atualização. Sua chave inclui UF, município, zona e número da seção. |
-| **Município** | Unidade de estimação dos três métodos. Os votos das seções observadas são somados por município. |
+| **Município** | Unidade de estimação dos métodos. Os votos das seções observadas são somados por município. No governador do DF, que tem um só município, a unidade é a zona eleitoral. |
 | **Histórico** | Resultado do primeiro turno do próprio ano, agregado por município. |
 | **Snapshot** | Fotografia da apuração naquele instante, contendo apenas seções já reveladas. |
 | **Projeção** | Votos já observados somados à estimativa dos votos restantes. |
 | **Parcial simples** | Percentual de um candidato somente entre os votos válidos já observados. É a referência sem correção. |
 
-O estudo avalia **2018, 2022 e 2026**. Cada segundo turno usa exclusivamente o **primeiro turno do mesmo ano** como referência. 2006/2010/2014 ficam somente no acervo. As execuções com referência em eleições anteriores estão descartadas da análise vigente. O escopo executável está em [`configs/study.json`](../configs/study.json).
+O estudo avalia o 2º turno presidencial de **2018, 2022 e 2026** e os **32 segundos turnos de governador** desses anos (14, 12 e 6). Cada segundo turno usa exclusivamente o **primeiro turno do mesmo ano** como referência. 2006/2010/2014 ficam somente no acervo. As execuções com referência em eleições anteriores estão descartadas da análise vigente. O escopo executável está em [`configs/study.json`](../configs/study.json).
 
 ```mermaid
 flowchart LR
@@ -56,7 +58,7 @@ O downloader consulta o catálogo oficial do TSE, preserva os ZIPs originais e r
 | Boletim de urna — BU | Buscar horários de recebimento e reconstruir a sequência das seções. | Apenas define a ordem de chegada. |
 | Histórico de totalização | Registro agregado da evolução da totalização. | Não entra no replay atual por seção. |
 
-> **Recebimento e totalização são eventos diferentes.** Em **2022/2026**, o replay usa **recebimento dos BUs**. Em **2018**, também usa o **recebimento do BU por seção**, lido do arquivo de detalhe, com votos finais e limitações explícitas; a primeira totalização fica como análise de sensibilidade. Ela não é apresentada como uma reprodução exata das parciais oficiais publicadas durante a totalização.
+> **Recebimento e totalização são eventos diferentes.** Em **2022/2026**, o replay usa **recebimento dos BUs**. Em **2018**, também usa o **recebimento do BU por seção**, lido do arquivo de detalhe, com votos finais e limitações explícitas; a primeira totalização fica como análise de sensibilidade. Ela não é apresentada como uma reprodução exata das parciais oficiais publicadas durante a totalização. **Em 2026**, a votação foi prorrogada até as 19h por decisão do STF, e o TSE pausou o recebimento dos boletins entre 17h06 e 19h. Os dados reproduzem essa pausa: a ordem continua sendo a real, mas depois das 19h reflete a liberação de boletins acumulados.
 
 ### Da origem ao Parquet
 
@@ -303,7 +305,7 @@ $$
 | `lambda_uf` | 150.000 | UF → região. |
 | `lambda_turnout` | 200.000 | Ajuste compartilhado de comparecimento → 1. |
 
-Os valores são votos-equivalentes, pois os pesos do ajuste são contagens de votos. São valores iniciais fixos, ainda sem calibração para a comparação científica completa.
+Os valores são votos-equivalentes, pois os pesos do ajuste são contagens de votos. São os valores **iniciais**, usados nos painéis interativos. O experimento completo acrescenta `lambda_national` (Ridge do ajuste nacional em direção a swing zero, inicial 0) e escolhe multiplicadores das quatro penalidades deixando um ano de fora (seção 13 e [metodologia](metodologia.md#10-ajuste-dos-hiperparâmetros-e-testes-estatísticos)). Nas disputas de governador, as penalidades são reescaladas pelo tamanho do eleitorado, e os estratos são as regiões geográficas intermediárias e imediatas do IBGE.
 
 </details>
 
@@ -375,6 +377,8 @@ A imagem local do TCC é reutilizada pelo ID imutável, sem alterá-la. O ambien
 
 A GPU executa os cálculos dos estimadores. Leitura de CSV, preparação em Pandas e organização dos snapshots continuam em CPU. A validação demonstrou equivalência numérica; não foi feito um estudo de ganho de desempenho da GPU.
 
+**Experimento completo em CPU.** Todo o experimento descrito na seção 13 roda em CPU, sem GPU: imagem pública `Dockerfile.cpu` (Python 3.11, Torch 2.12.0+cpu, scikit-learn 1.8.0) ou um Python com as dependências fixadas em `requirements-reproduce.txt`, `requirements-torch-cpu.txt` e `notebooks/requirements.txt`. A execução registrada no notebook usou um AMD Ryzen 5 5600G (12 núcleos lógicos, 15 GiB de RAM).
+
 ## 7. O que já está pronto
 
 ### Dados e cronologia
@@ -386,7 +390,8 @@ A GPU executa os cálculos dos estimadores. Leitura de CSV, preparação em Pand
 | 2014 | Acervo | 428.852 | Conferidos. | Sem ordem por seção; há 333 parciais nacionais em PDF, fora do replay. |
 | 2018 | Avaliação | 454.448 | Conferidos. | Recebimento do BU por seção, cobertura integral; oito datas de 2019 preservadas. |
 | 2022 | Avaliação | 472.028 | Conferidos. | Sim, cobertura de 100% do universo baixado. |
-| 2026 | Avaliação | 499.205 | Conferidos. | Sim, cobertura de 100% do universo baixado. |
+| 2026 | Avaliação | 499.205 | Conferidos. | Sim, cobertura de 100% do universo baixado; pausa de recebimento entre 17h06 e 19h. |
+| Governadores 2018/2022/2026 | Avaliação | 567.085 (32 disputas) | Conferidos com o resumo `munzona` e com os votos de presidente nos mesmos BUs. | Ordem de recebimento do ano, restrita às seções da UF. |
 
 A situação acima descreve os recursos já consultados. Ela não prova inexistência de outras séries históricas em outras fontes.
 
@@ -401,18 +406,20 @@ A situação acima descreve os recursos já consultados. Ela não prova inexist�
 | Primeira grade completa em CPU | 103 snapshots por método/ano, 927 projeções; cerca de 63 s e pico de 878 MiB de RSS, sem CUDA. Resultados em `reports/cpu-study-20261107`; refeita em `reports/cpu-study-20261125` com 2018 por recebimento (2022/2026 idênticos). |
 | Cronologia de 2018 | Recebimento do BU por seção (desde 25/11/2026; antes, primeira totalização), preservando oito datas de 2019; os votos finais são revelados nesse relógio. |
 | Armazenamento medido | Ver inventário atualizado no relatório de validação; novos detalhes e documentos ficam no SSD. |
+| Notebook do experimento (modo `replays`) | 17 verificações aprovadas: auditoria de presidente e governadores, comparecimento, todos os replays (λ iniciais e ajustados, ordem real e aleatória), seleção deixando um ano de fora, boosting e interpretação idênticos aos resultados versionados; cerca de 14 min em CPU. |
 
-Essas verificações demonstram funcionamento e consistência. Ainda não demonstram que algum método converge mais cedo ou generaliza melhor.
+Os testes estatísticos da comparação entre os métodos estão na seção 13.
 
-## 8. Próximos passos do estudo
+## 8. Etapas do estudo
 
-| Etapa | O que falta investigar |
+| Etapa | Situação |
 |---|---|
-| Curvas mais densas | Grade de 1% já executada. Avaliar maior resolução com um protocolo igual para os três métodos, respeitando os empates de horário. |
-| Calibração histórica | Separar calibração e avaliação, sem acessar o resultado final do segundo turno alvo. A referência dos modelos é o primeiro turno do mesmo ano. |
-| Sensibilidade | Medir o efeito das penalizações, pesos, pareamento e hipóteses de comparecimento. |
-| Comparação científica | Comparar erro, convergência e estabilidade, separando histórico e simulado. |
-| Cobertura temporal | Descrever as diferenças entre os relógios de 2018 e 2022/2026; buscar outros anos apenas se o recorte for ampliado. |
+| Curvas densas | Feita: grade de 1% a 100%, mais 0,1%, 0,2% e 0,5%, respeitando os empates de horário. |
+| Calibração | Feita: busca em grade das penalidades nas disputas de governador, deixando um ano de fora; nenhuma disputa é avaliada com valores escolhidos a partir do próprio resultado. |
+| Sensibilidade | Feita: a penalidade de comparecimento é praticamente irrelevante; a penalidade nacional/estadual reduz falhas em estados pequenos. |
+| Comparação científica | Feita: erro médio de 1% a 50% por disputa, Friedman e Wilcoxon com Holm, ordem real × aleatória. |
+| Cobertura temporal | Descrita: relógio de recebimento nos três anos, fuso de 2018 e pausa de 2026. |
+| Trabalhos futuros | Covariáveis com os votos dos eliminados, modelos de transferência de votos, calibração das faixas de incerteza e mais eleições (municipais ou anteriores a 2018, com cronologia verificável). |
 
 Para rodar o projeto, siga o [README](../README.md). Para consultar campos e abrir os Parquets, use o [dicionário dos dados](dados.md). A [página central](../index.html#reproduzir) reúne o recorte, as fontes e o caminho para repetir os experimentos.
 
@@ -464,3 +471,25 @@ As faixas vêm de 200 refits por snapshot, com pesos exponenciais normalizados n
 
 
 A avaliação por trechos de 1–10%, 10–30% e 30–100% inclui erro integrado médio, permanência nas tolerâncias e estabilidade (variação total e amplitude). As definições e a convenção por degraus estão na [metodologia](metodologia.md#avaliação-complementar-da-trajetória). Os 27 registros ficam em `reports/convergencia/series.json`, na chave `elections.<ano>.trajectory_metrics.<metodo>`, com exportação CSV no painel.
+
+## 13. Experimento completo: governadores, ajuste, boosting e testes
+
+O [notebook do experimento](../notebooks/experimento.ipynb) reúne todas as etapas, e a [página central](../index.html#achados) resume os resultados.
+
+| Etapa | O que foi feito |
+|---|---|
+| Disputas | 3 presidenciais e 32 de governador (2018: 14; 2022: 12; 2026: 6), todas com referência no 1º turno do mesmo ano. |
+| Análise exploratória | Tabela descritiva com comparecimento, distribuição da mudança entre os turnos, concentração do 1º turno nos finalistas e perfil da ordem de chegada. |
+| Métodos | Parcial simples (linha de base), pós-estratificação, swing, hierárquico e gradient boosting (scikit-learn, mesmas covariáveis). |
+| Ajuste | Penalidades e configuração do boosting escolhidas deixando um ano de fora, nas disputas de governador. |
+| Métrica | Erro absoluto médio nos snapshots de 1% a 50% das seções, um valor por disputa. |
+| Testes | Presidente (n = 3): Friedman exato. Governadores (n = 32): Friedman e Wilcoxon pareado com correção de Holm, com quebra por ano e análise conservadora por médias anuais. |
+| Interpretabilidade | Coeficientes do swing e do hierárquico ao longo da apuração, decomposição exata da correção da parcial por região pendente e explicação do boosting por dependência parcial e importância por permutação. |
+
+**Resultados principais.**
+- **Os modelos reduzem muito o erro da parcial simples.** Na mediana das disputas de governador, o erro cai de cerca de 2,2 p.p. para cerca de 0,65 p.p. Com ordem de chegada aleatória, a parcial já seria quase exata: o ganho vem de corrigir o viés da ordem.
+- **Swing e hierárquico empatam e superam a pós-estratificação.** O boosting não traz ganho. Em presidente, o swing teve o menor erro nos três anos.
+- **2018 é a eleição mais difícil:** menor concentração do 1º turno nos finalistas, mudança entre turnos mais heterogênea e o fuso horário.
+- **A convergência é regular:** o coeficiente da preferência no 1º turno é negativo em todas as eleições presidenciais e em 31 das 32 estaduais.
+
+Números e testes completos em [`reports/ajuste-20261125/testes/resumo.md`](../reports/ajuste-20261125/testes/resumo.md); arquivos descritos no [dicionário dos dados](dados.md#16-resultados-do-experimento-completo).

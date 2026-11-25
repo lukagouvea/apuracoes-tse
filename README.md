@@ -1,14 +1,35 @@
 # Projeção eleitoral — INF425
 
-Três estimadores em Python/Torch para investigar a convergência da projeção do **segundo turno presidencial**, conforme aumenta o **percentual de urnas/seções apuradas**. Cada pleito usa exclusivamente o **primeiro turno do mesmo ano** como referência.
+Projeção do **segundo turno** a partir de apurações parciais, conforme aumenta o **percentual de urnas/seções apuradas**. Compara a parcial simples com pós-estratificação, regressão de swing, regressão hierárquica regularizada e gradient boosting em **35 disputas**: presidente em 2018, 2022 e 2026 e os 32 segundos turnos de governador desses anos. Cada disputa usa exclusivamente o **primeiro turno do mesmo ano** como referência. O experimento completo está em [`notebooks/experimento.ipynb`](notebooks/experimento.ipynb).
 
-| Avaliação | Referência | Finalistas |
+| Presidente | Referência | Finalistas |
 |---|---|---|
 | 2018 · 2º turno | 2018 · 1º turno | Fernando Haddad / Jair Bolsonaro |
 | 2022 · 2º turno | 2022 · 1º turno | Lula / Jair Bolsonaro |
 | 2026 · 2º turno | 2026 · 1º turno | Lula / Flávio Bolsonaro |
 
-O modelo recebe somente os votos revelados até cada snapshot. O final fica no avaliador, para calcular erro e convergência. Consulte a [metodologia](docs/metodologia.md) e a [especificação visual com Mermaid](docs/especificacao.md).
+As 32 disputas de governador estão em [`configs/governors.json`](configs/governors.json) (seção 5). O modelo recebe somente os votos revelados até cada snapshot. O final fica no avaliador, para calcular erro e convergência. Consulte a [metodologia](docs/metodologia.md) e a [especificação visual com Mermaid](docs/especificacao.md).
+
+## Notebook do experimento
+
+**[`notebooks/experimento.ipynb`](notebooks/experimento.ipynb) reúne o experimento completo:** dados, pré-processamento, análise exploratória, métodos, ajuste de hiperparâmetros, gradient boosting, avaliação, testes estatísticos, interpretabilidade, discussão e verificações de reprodutibilidade. O arquivo versionado já traz as saídas da última execução. Para executar de novo:
+
+```bash
+# No contêiner (serviço tools: 6 GiB de RAM); TSE_DATA_ROOT definido no .env
+./scripts/cpu.sh -m jupyter nbconvert --to notebook --execute --inplace notebooks/experimento.ipynb
+
+# Ou num Python 3.11 com as dependências fixadas
+pip install -r requirements-reproduce.txt -r requirements-torch-cpu.txt -r notebooks/requirements.txt
+TSE_DATA_ROOT=/caminho/dos/dados MODO_EXECUCAO=resultados jupyter nbconvert --to notebook --execute --inplace notebooks/experimento.ipynb
+```
+
+| `MODO_EXECUCAO` | O que faz | Tempo aproximado |
+|---|---|---|
+| `resultados` (padrão) | Lê os resultados versionados em `reports/`, recalcula a análise exploratória, o boosting e as figuras, e confere o boosting com o versionado. | 1–5 min |
+| `replays` | Refaz todos os replays (λ iniciais e ajustados, ordem real e aleatória, interpretação) e confere cada projeção com os resultados versionados (tolerância de 1e-10). | 15–30 min |
+| `completo` | Também refaz a busca em grade dos hiperparâmetros (`WORKERS` processos). | +1 h com 11 processos |
+
+`PREPARAR_DADOS=1` baixa e prepara tudo a partir do TSE (cerca de 3,6 GB). As figuras do artigo são gravadas em `reports/figuras/`, e os recálculos em `reports/runs/notebook/` (ignorado pelo Git).
 
 ## Abrir as páginas prontas
 
@@ -28,6 +49,7 @@ Mantenha as pastas de apoio de `reports/` junto dos HTMLs: elas contêm CSV/Parq
 ## O que está no Git
 
 ```text
+notebooks/               # Notebook único do experimento (experimento.ipynb)
 configs/                 # Anos, finalistas e protocolo
 src/projecao/            # Download, preparação, auditoria e modelos
 scripts/                 # Ambiente, reprodução e geradores dos HTMLs
@@ -211,7 +233,7 @@ Resultados registrados em [`reports/ajuste-20261125`](reports/ajuste-20261125): 
 
 Principais resultados (erro absoluto médio de 1% a 50%, λ ajustados):
 
-O competidor não linear (gradient boosting do scikit-learn, mesmas covariáveis, profundidade e número de árvores escolhidos deixando um ano de fora) está em [`notebooks/boosting.ipynb`](notebooks/boosting.ipynb), que exporta `reports/boosting-20261125/projections.parquet`; o script de testes o inclui automaticamente.
+O competidor não linear (gradient boosting do scikit-learn, mesmas covariáveis, profundidade e número de árvores escolhidos deixando um ano de fora) está na seção 6 de [`notebooks/experimento.ipynb`](notebooks/experimento.ipynb). As projeções registradas ficam em `reports/boosting-20261125/projections.parquet`, que o notebook recalcula e confere a cada execução; o script de testes as inclui automaticamente.
 
 - **Governadores (n = 32):** medianas de 2,16 p.p. (parcial), 1,12 (pós-estratificação), 0,65 (swing), 0,66 (hierárquico) e 0,77 (boosting). Friedman: p < 0,001 (W = 0,27). Com correção de Holm nos dez pares, a parcial é pior que os quatro modelos (p ≤ 0,007) e a pós-estratificação é pior que swing e hierárquico (p = 0,018 e 0,009). Swing, hierárquico e boosting não diferem entre si (p de Holm entre 0,08 e 0,30); o boosting tem mediana 0,12 a 0,17 p.p. maior que os lineares.
 - **Nível conservador (médias anuais de governador, n = 3):** Friedman exato p < 0,001; o ranking global se repete nos três anos.
@@ -227,7 +249,7 @@ O competidor não linear (gradient boosting do scikit-learn, mesmas covariáveis
 python scripts/build_interpretabilidade.py --root /data/tse
 ```
 
-Saída em [`reports/interpretabilidade-20261125`](reports/interpretabilidade-20261125): Parquets com os coeficientes de cada nível em todos os snapshots e com a contribuição de cada estrato pendente, além de quatro figuras. A explicação do boosting (dependência parcial comparada com a reta do swing, importância por permutação e dependência parcial conjunta) está no fim de [`notebooks/boosting.ipynb`](notebooks/boosting.ipynb).
+Saída em [`reports/interpretabilidade-20261125`](reports/interpretabilidade-20261125): Parquets com os coeficientes de cada nível em todos os snapshots e com a contribuição de cada estrato pendente, além de quatro figuras. A explicação do boosting (dependência parcial comparada com a reta do swing, importância por permutação e dependência parcial conjunta) está na seção 9 de [`notebooks/experimento.ipynb`](notebooks/experimento.ipynb).
 
 - **Swing (coeficientes nacionais, p.p. por desvio-padrão):** b1 é negativo nos três anos de presidente e em 31 das 32 disputas de governador aos 50%. A converge: cresce onde era fraco e cai onde era forte. Em 2018, b0 ≈ +6,6 (Haddad ganha em relação à sua fatia entre os finalistas no 1º turno) e b2 ≈ +2,4 (mais ganho em municípios grandes). Em 2022 e 2026, b2 fica perto de zero.
 - **Hierárquico:** o desvio regional mais forte é o do Nordeste em 2018, +3,4 p.p. aos 50%, com peso 0,94 nos dados próprios. Em 2022 e 2026, os desvios ficam abaixo de 0,5 p.p.

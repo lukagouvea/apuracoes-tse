@@ -4,16 +4,21 @@
 
 Este documento descreve os arquivos produzidos pelo projeto. Os tipos foram conferidos nos Parquets gerados; `string` corresponde ao tipo Arrow `large_string`, `float64` a `double` e os inteiros a `int64`.
 
+O experimento completo está em [`notebooks/experimento.ipynb`](../notebooks/experimento.ipynb). As seções 14 a 17 descrevem os arquivos das disputas de governador, do comparecimento, dos resultados do experimento completo e os módulos de código.
+
 ## 1. Organização e chaves
 
 ```text
 /mnt/ssd1tb/inf425-tse/             # No host; /data/tse no container
 ├── raw/<ano>/
 │   ├── votes/                    # ZIP presidencial por seção
-│   ├── summary/                  # Resumo independente para conferir totais
+│   ├── summary/                  # Votação por município e zona (totais e 1º turno de governador)
 │   ├── totals/                   # Histórico oficial de totalização
-│   └── bu/                       # Boletins de segundo turno
+│   ├── detail/                   # 2018: detalhe por seção (horário de recebimento do BU)
+│   └── bu/                       # Boletins de segundo turno (votos de governador, aptos, comparecimento)
 ├── processed/<ano>/              # Parquets e auditorias daquele ano
+│   ├── comparecimento_2t.parquet # Aptos, comparecimento, brancos e nulos (seção 15)
+│   └── governador/<UF>/          # Uma pasta por disputa de governador (seção 14)
 ├── manifests/                    # Catálogos, URLs, hashes e inventários
 └── runtime/python/               # Dependências adicionais do container
 ```
@@ -179,6 +184,7 @@ Uma linha por município do universo atual:
 | `ref_per_section` | real | Todos os válidos do primeiro turno / seções do próprio primeiro turno, ou fallback. |
 | `ref_size` | número | Total de válidos do primeiro turno, incluindo eliminados; no fallback, total do grupo. |
 | `matched` | booleano | Se o município tem votos dos finalistas no primeiro turno, permitindo calcular a preferência local. |
+| `upper`, `lower` | string, opcionais | Só nas disputas de governador: região geográfica intermediária e imediata do IBGE (no DF, a própria UF). Quando presentes, substituem `region` e `uf` como estratos do hierárquico e da pós-estratificação. |
 
 Uma correspondência por código é a regra atual. Mudanças territoriais que mantenham códigos não são corrigidas por uma harmonização geográfica adicional.
 
@@ -191,8 +197,9 @@ Uma correspondência por código é a regra atual. Mudanças territoriais que ma
 | `lambda_region` | `300000.0` | Penalização região → nacional. |
 | `lambda_uf` | `150000.0` | Penalização UF → região. |
 | `lambda_turnout` | `200000.0` | Suavização do comparecimento. |
+| `lambda_national` | `0.0` | Ridge do ajuste de topo (nacional ou estadual) em direção a swing zero. `0` reproduz o ajuste original sem penalização. |
 
-Os lambdas podem ser alterados pela API Python. A CLI atual não expõe argumentos para mudá-los. `Projection` retorna os oito primeiros campos do dicionário de resultados: de `share_a` até `method`.
+Os lambdas podem ser alterados pela API Python. O comando `tune` escolhe multiplicadores desses valores deixando um ano de fora (seção 16), e `projecao.tuning.make_config` os converte em um `Config`. Com `predict(..., details={})`, o dicionário recebe coeficientes, grupos e volumes usados na interpretação, sem alterar a projeção. `Projection` retorna os oito primeiros campos do dicionário de resultados: de `share_a` até `method`.
 
 ## 7. Manifestos e arquivos JSON
 
@@ -247,7 +254,15 @@ ordered = sections.merge(
 ).sort_values('timestamp')
 ```
 
-Essa união é útil para inspeção. Para executar experimentos, use o replay do projeto, que também verifica auditoria, hashes e empates.
+Essa união é útil para inspeção. Para executar experimentos, use o replay do projeto, que também verifica auditoria, hashes e empates. A forma mais simples é carregar uma disputa já auditada:
+
+```python
+from projecao.races import load_race, races
+
+race = load_race('/data/tse', 2018, 'BR')     # presidente; use a UF para governador, ex.: (2022, 'SP')
+race.sections, race.history.frame, race.ordered, race.final_share_a
+[key for key in races()]                       # as 35 disputas: (ano, 'BR') e (ano, UF)
+```
 
 
 ## 9. Curvas oficiais: `curves.parquet`
@@ -364,3 +379,50 @@ Geradas por `prepare-governors` a partir de arquivos brutos já catalogados no s
 `load_contest` exige `status == "complete"` e confere os três hashes. [`configs/geografia_municipios.csv`](../configs/geografia_municipios.csv) liga o código TSE do município ao código IBGE e às regiões imediata/intermediária (5.571 municípios; Boa Esperança do Norte/MT incluído manualmente); fontes e hashes em `geografia_municipios.json`.
 
 Em `reports/governadores-20261125/<modo>/`, `projections.parquet` tem as colunas de `projections.parquet` do estudo presidencial mais `uf`, `office`, `unit` e `penalty_scale`. `marcos.csv` traz erro com sinal e absoluto por disputa/método/marco (último snapshot com fração ≤ marco), e também a parcial simples. `convergencia.csv` traz a primeira fração após a qual o erro fica abaixo de 1,0/0,5/0,25 p.p. (vazio quando isso não acontece).
+
+## 15. Comparecimento do 2º turno: `processed/<ano>/comparecimento_2t.parquet`
+
+Gerado por `projecao.eda.prepare_turnout` a partir dos boletins de urna do 2º turno (`bweb_2t_<UF>`), que trazem por seção e cargo os eleitores aptos, o comparecimento e os votos por tipo. Usado apenas na análise exploratória.
+
+**Granularidade:** uma linha por cargo e município (soma das seções).
+
+| Coluna | Tipo | Descrição |
+|---|---|---|
+| `office` | string | `Presidente` ou `Governador`. Governador aparece só nas UFs com 2º turno. |
+| `uf`, `municipality` | string | Chave do município (código TSE). `ZZ` = exterior. |
+| `secoes` | int64 | Seções com BU daquele cargo. |
+| `aptos` | int64 | Eleitores aptos. |
+| `comparecimento` | int64 | Eleitores que compareceram. |
+| `nominais`, `brancos`, `nulos` | int64 | Votos por tipo (`CD_TIPO_VOTAVEL` 1, 2 e 3). |
+
+`comparecimento_2t.json` registra o SHA-256 do Parquet e dos BUs de origem; `load_turnout` confere o hash na leitura. Os votos nominais de presidente coincidem exatamente com `sections.parquet` nos três anos. Em 2018, os BUs têm 42 seções a mais que o arquivo de votação por seção, todas sem votos nominais.
+
+## 16. Resultados do experimento completo
+
+| Pasta | Conteúdo |
+|---|---|
+| `reports/cpu-study-20261125/grid-<ano>/` | Presidente com as penalidades iniciais (seção 5). |
+| `reports/governadores-20261125/{historical,simulated-seed42}/` | 32 disputas de governador com penalidades iniciais, na ordem real e numa ordem aleatória. Também `marcos.csv` e `convergencia.csv`. |
+| `reports/ajuste-20261125/grid.parquet` | Busca em grade: uma linha por disputa × método × combinação. Colunas `year`, `uf`, `method`, `m_turnout`, `m_national`, `m_upper`, `m_lower` (multiplicadores), `criterion` (erro absoluto médio de 1% a 50%, p.p.), `snapshots`, `error_first10`. |
+| `reports/ajuste-20261125/selection.json` | Grade, valores-base e, por método e ano deixado de fora, os multiplicadores escolhidos e o critério no treino e no teste (escolhido × inicial). |
+| `reports/ajuste-20261125/{governadores,presidente}/projections.parquet` | Replays com as penalidades escolhidas sem o ano da disputa. Mesmas colunas de `projections.parquet`, mais `m_*` e, em governador, `uf`, `office`, `unit` e `penalty_scale`. |
+| `reports/ajuste-20261125/testes/` | `testes.json` (todos os testes), `resumo.md` (tabelas), `metricas_*` (MAE de 1% a 50%, erro aos 5% e 10% por disputa e método) e `pares_governadores_*` (Wilcoxon com Holm). |
+| `reports/boosting-20261125/` | `projections.parquet`: boosting nos snapshots de 1% a 50% (`year`, `uf` = `BR` para presidente, `pct`, `observed_sections`, `depth`, `trees`, `share_a`, `error_pp`, `final_share_a`, `office`). `selection.json`: profundidade e árvores por ano deixado de fora. |
+| `reports/interpretabilidade-20261125/` | `coeficientes_*.parquet`: `b0`, `b1`, `b2` (p.p. por desvio-padrão) por snapshot e nível (`national`, `upper`, `lower`), com `train_units`, `train_votes`, `penalty` e `data_weight` = votos/(votos+λ). `contribuicoes_*.parquet`: contribuição de cada estrato pendente para projeção − parcial (`contribution_pp`), com `partial`, `projection`, `correction` e `final`. |
+| `reports/figuras/` | Figuras e `tabela_disputas.csv` gerados pelo notebook para o artigo. |
+
+## 17. Módulos de código (`src/projecao`)
+
+| Módulo | Responsabilidade |
+|---|---|
+| `download.py`, `data.py`, `audit.py`, `timing.py` | Download com hashes, normalização, universo, referência do 1º turno, auditoria de totais e ordem de recebimento. |
+| `governor.py` | Descoberta e preparação das 32 disputas de governador, estratos do IBGE. |
+| `models.py` | Os três estimadores (`predict`) e a convergência sustentada. |
+| `experiment.py`, `state_experiment.py` | Replay sem vazamento e avaliação (presidente e governador). |
+| `tuning.py` | Busca em grade das penalidades e seleção deixando um ano de fora. |
+| `stats.py` | Métricas por disputa, Friedman (exato e assintótico), Wilcoxon com Holm, análise por médias anuais. |
+| `explain.py` | Coeficientes ao longo da apuração e decomposição exata projeção − parcial. |
+| `races.py`, `eda.py` | Acesso uniforme às 35 disputas, estatísticas descritivas, comparecimento e perfil da ordem de chegada. |
+| `uncertainty.py`, `results.py`, `totalization.py`, `didactic.py` | Faixas por bootstrap, dados dos painéis HTML, curvas oficiais e exemplos didáticos. |
+
+Os testes ficam em `tests/` (`python -m unittest discover -s tests`).
