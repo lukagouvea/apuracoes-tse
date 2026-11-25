@@ -211,8 +211,11 @@ Resultados registrados em [`reports/ajuste-20261125`](reports/ajuste-20261125): 
 
 Principais resultados (erro absoluto médio de 1% a 50%, λ ajustados):
 
-- **Governadores (n = 32):** medianas de 2,16 p.p. (parcial), 1,12 (pós-estratificação), 0,65 (swing) e 0,66 (hierárquico). O teste de Friedman dá p < 0,001 (W = 0,33). Com correção de Holm, a parcial é pior que os três métodos (p ≤ 0,004) e a pós-estratificação é pior que swing e hierárquico (p = 0,007 e 0,004). Swing e hierárquico não diferem (p = 0,30).
-- **Presidente (n = 3):** o swing tem o menor erro nos três anos, e o Friedman exato dá p = 0,002, o menor valor possível com n = 3. Comparações dois a dois são só descritivas.
+O competidor não linear (gradient boosting do scikit-learn, mesmas covariáveis, profundidade e número de árvores escolhidos deixando um ano de fora) está em [`notebooks/boosting.ipynb`](notebooks/boosting.ipynb), que exporta `reports/boosting-20261125/projections.parquet`; o script de testes o inclui automaticamente.
+
+- **Governadores (n = 32):** medianas de 2,16 p.p. (parcial), 1,12 (pós-estratificação), 0,65 (swing), 0,66 (hierárquico) e 0,77 (boosting). Friedman: p < 0,001 (W = 0,27). Com correção de Holm nos dez pares, a parcial é pior que os quatro modelos (p ≤ 0,007) e a pós-estratificação é pior que swing e hierárquico (p = 0,018 e 0,009). Swing, hierárquico e boosting não diferem entre si (p de Holm entre 0,08 e 0,30); o boosting tem mediana 0,12 a 0,17 p.p. maior que os lineares.
+- **Nível conservador (médias anuais de governador, n = 3):** Friedman exato p < 0,001; o ranking global se repete nos três anos.
+- **Presidente (n = 3):** o swing tem o menor erro nos três anos; Friedman exato com cinco abordagens p = 0,004. Comparações dois a dois são só descritivas.
 - **Sensibilidade:** a penalidade de comparecimento quase não altera o erro (cerca de 10⁻⁴ p.p.). A penalidade nacional/estadual nova é a que importa: em RR 2018, com 1% das seções, o erro do swing cai de 26,1 para 0,8 p.p. Fora da amostra, o ajuste reduz o critério nos três anos para swing e hierárquico, mas a melhora por disputa não é significativa (Wilcoxon p = 0,64 e 0,40).
 
 ## 7. Como usar e entender os modelos

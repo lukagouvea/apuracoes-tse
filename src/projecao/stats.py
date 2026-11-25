@@ -12,6 +12,10 @@ same criterion used for tuning; errors at 5% and 10% are secondary metrics.
   Wilcoxon signed-rank tests for every pair with Holm correction, matched-pairs
   rank-biserial correlation and median paired difference; per-year Friedman as a
   robustness check (contests of the same year share the counting night).
+- Conservative year level: governor MAE averaged per year (3 blocks) and exact
+  Friedman; it answers whether the ranking generalizes across counting nights.
+
+The method set is whatever the projections contain (boosting is optional).
 """
 import itertools
 import math
@@ -19,20 +23,25 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-METHODS = ['parcial', 'poststrat', 'swing', 'hierarchical']
-LABELS = {'parcial': 'Parcial', 'poststrat': 'Pós-estratificação', 'swing': 'Swing', 'hierarchical': 'Hierárquico'}
+ORDER = ['parcial', 'poststrat', 'swing', 'hierarchical', 'boosting']
+METHODS = ORDER[:4]
+LABELS = {'parcial': 'Parcial', 'poststrat': 'Pós-estratificação', 'swing': 'Swing', 'hierarchical': 'Hierárquico',
+          'boosting': 'Boosting'}
 
 
 def contest_metrics(projections, keys):
     """One row per contest: mae_1_50, err_05 and err_10 for each method and the partial."""
     p = projections.copy()
     p['req'] = p.requested_fraction.round(4)
+    present = [m for m in ORDER[1:] if m in set(p.method)]
+    # The simple partial comes from a linear method's rows (boosting exports carry no baseline).
+    source = next(m for m in ['swing', 'poststrat', 'hierarchical'] if m in present)
     rows = []
     for key, g in p.groupby(keys):
         key = key if isinstance(key, tuple) else (key,)
         row = dict(zip(keys, key))
-        first = g[g.method.eq(g.method.iloc[0])]
-        series = {m: g[g.method.eq(m)].set_index('req').error_pp for m in METHODS[1:]}
+        first = g[g.method.eq(source)]
+        series = {m: g[g.method.eq(m)].set_index('req').error_pp for m in present}
         series['parcial'] = first.set_index('req').baseline_error_pp
         for m, s in series.items():
             s = s.sort_index()
@@ -44,28 +53,32 @@ def contest_metrics(projections, keys):
     return pd.DataFrame(rows)
 
 
+def methods_in(metrics):
+    return [m for m in ORDER if f'{m}__mae_1_50' in metrics]
+
+
 def wide(metrics, metric):
-    return metrics[[f'{m}__{metric}' for m in METHODS]].set_axis(METHODS, axis=1)
+    methods = methods_in(metrics)
+    return metrics[[f'{m}__{metric}' for m in methods]].set_axis(methods, axis=1)
 
 
 def friedman_exact(table):
     """Exact Friedman p-value (lower ranks = smaller error) by enumerating all rankings."""
     n, k = table.shape
-    if math.factorial(k) ** n > 5_000_000:
+    if math.factorial(k) ** (n - 1) > 5_000_000:
         raise ValueError('Exact enumeration too large; use the asymptotic test')
     ranks = table.rank(axis=1).to_numpy()
-
-    def q(r):
-        s = r.sum(0)
-        return 12 / (n * k * (k + 1)) * (s ** 2).sum() - 3 * n * (k + 1)
-    observed = q(ranks)
+    c1, c2 = 12 / (n * k * (k + 1)), 3 * n * (k + 1)
+    observed = c1 * (ranks.sum(0) ** 2).sum() - c2
     perms = np.array(list(itertools.permutations(range(1, k + 1))), dtype=float)
-    count = 0; total = 0
-    for combo in itertools.product(range(len(perms)), repeat=n):
-        total += 1
-        count += q(perms[list(combo)]) >= observed - 1e-9
-    return {'statistic': float(observed), 'p_exact': count / total, 'n': n, 'k': k,
-            'min_possible_p': math.factorial(k) / math.factorial(k) ** n}
+    # Q is invariant to relabelling the methods, so the first block can be fixed:
+    # enumerate the other n-1 blocks (k!^(n-1) equally likely configurations).
+    sums = np.tile(perms[0], (1, 1))
+    for _ in range(n - 1):
+        sums = (sums[:, None, :] + perms[None, :, :]).reshape(-1, k)
+    q = c1 * (sums ** 2).sum(1) - c2
+    return {'statistic': float(observed), 'p_exact': float(np.mean(q >= observed - 1e-9)), 'n': n, 'k': k,
+            'min_possible_p': 1 / math.factorial(k) ** (n - 1)}
 
 
 def holm(pvalues):
@@ -78,7 +91,7 @@ def holm(pvalues):
 
 def pairwise(table):
     rows = []
-    for a, b in itertools.combinations(METHODS, 2):
+    for a, b in itertools.combinations(list(table.columns), 2):
         d = table[a] - table[b]
         w = stats.wilcoxon(table[a], table[b], zero_method='wilcox', alternative='two-sided')
         nz = d[d != 0]; r = nz.abs().rank()
@@ -111,7 +124,7 @@ def presidential_report(metrics, metric='mae_1_50'):
             'note': 'n = 3: pairwise paired tests cannot reach p < 0.25; pairwise results are descriptive.',
             'pairwise_descriptive': [{'a': a, 'b': b, 'diff_by_year': (t[a] - t[b]).round(4).to_dict(),
                                       'a_better_years': int((t[a] < t[b]).sum())}
-                                     for a, b in itertools.combinations(METHODS, 2)]}
+                                     for a, b in itertools.combinations(list(t.columns), 2)]}
 
 
 def governor_report(metrics, metric='mae_1_50'):
@@ -123,6 +136,13 @@ def governor_report(metrics, metric='mae_1_50'):
         report['by_year'][str(year)] = {'n': len(ty), 'medians_pp': ty.median().round(4).to_dict(),
                                         'friedman': friedman(ty)}
     return report
+
+
+def year_level_report(metrics, metric='mae_1_50'):
+    """Conservative analysis: governor contests averaged per year (n = 3 blocks)."""
+    t = wide(metrics, metric).groupby(metrics.year.to_numpy()).mean()
+    return {'metric': metric, 'aggregation': 'mean of contests per year', 'values_pp': t.round(4).to_dict(orient='index'),
+            'ranks': t.rank(axis=1).to_dict(orient='index'), 'friedman_exact': friedman_exact(t)}
 
 
 def tuning_effect(default, tuned, keys, metric='mae_1_50'):

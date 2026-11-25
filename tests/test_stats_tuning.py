@@ -2,7 +2,7 @@ import unittest
 import numpy as np
 import pandas as pd
 from projecao.models import Config, History, Snapshot, predict
-from projecao.stats import friedman_exact, holm, contest_metrics, pairwise
+from projecao.stats import friedman_exact, holm, contest_metrics, pairwise, year_level_report
 from projecao.tuning import make_config, select, configs_for, DEFAULT
 
 
@@ -19,6 +19,17 @@ class StatsTests(unittest.TestCase):
         r2 = friedman_exact(t2)
         self.assertAlmostEqual(r2['statistic'], 8.2)
         self.assertAlmostEqual(r2['p_exact'], 10 / 576)
+
+    def test_exact_friedman_five_methods_and_year_level(self):
+        t = pd.DataFrame([[5, 4, 1, 2, 3]] * 3, columns=list('abcde'), dtype=float)
+        r = friedman_exact(t)
+        self.assertAlmostEqual(r['p_exact'], 1 / 120 ** 2)
+        m = pd.DataFrame({'year': [2018, 2018, 2022, 2026], 'uf': list('WXYZ')})
+        for i, name in enumerate(['parcial', 'poststrat', 'swing', 'hierarchical', 'boosting']):
+            m[f'{name}__mae_1_50'] = [5. - i, 3. - i, 5. - i, 5. - i]
+        y = year_level_report(m)
+        self.assertEqual(y['values_pp'][2018]['parcial'], 4.)
+        self.assertAlmostEqual(y['friedman_exact']['p_exact'], 1 / 120 ** 2)
 
     def test_holm(self):
         np.testing.assert_allclose(holm(np.array([.01, .04, .03])), [.03, .06, .06])
