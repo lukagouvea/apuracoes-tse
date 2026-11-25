@@ -61,7 +61,9 @@ class Projection:
         return asdict(self)
 
 
-def predict(snapshot: Snapshot, history: History, config: Config) -&gt; Projection:
+def predict(snapshot: Snapshot, history: History, config: Config, details=None) -&gt; Projection:
+    &quot;&quot;&quot;Projection from observed-only votes. If ``details`` is a dict, it is filled with the
+    fitted quantities used for interpretation (does not change the projection).&quot;&quot;&quot;
     if config.method not in {&#x27;poststrat&#x27;, &#x27;swing&#x27;, &#x27;hierarchical&#x27;}:
         raise ValueError(f&#x27;Unknown method: {config.method}&#x27;)
     if config.device not in {&#x27;cpu&#x27;, &#x27;cuda&#x27;}:
@@ -127,15 +129,28 @@ def predict(snapshot: Snapshot, history: History, config: Config) -&gt; Projecti
             return torch.linalg.solve(A,rhs)
         beta=fit(train,zero,config.lambda_national)
         shares=prior+X@beta
+        groups=[]
         if config.method==&#x27;hierarchical&#x27;:
             for region in f[high].unique():
                 rm=torch.tensor(f[high].eq(region).to_numpy(),device=config.device)
                 br=fit(train &amp; rm,beta,config.lambda_region)
+                groups.append({&#x27;level&#x27;:&#x27;upper&#x27;,&#x27;group&#x27;:region,&#x27;parent&#x27;:None,&#x27;beta&#x27;:br.tolist(),
+                    &#x27;train_units&#x27;:int((train &amp; rm).sum()),&#x27;train_votes&#x27;:float(valid[train &amp; rm].sum()),&#x27;penalty&#x27;:config.lambda_region})
                 for uf in f.loc[f[high].eq(region),low].unique():
                     um=torch.tensor(f[low].eq(uf).to_numpy(),device=config.device)
                     bu=fit(train &amp; um,br,config.lambda_uf)
+                    groups.append({&#x27;level&#x27;:&#x27;lower&#x27;,&#x27;group&#x27;:uf,&#x27;parent&#x27;:region,&#x27;beta&#x27;:bu.tolist(),
+                        &#x27;train_units&#x27;:int((train &amp; um).sum()),&#x27;train_votes&#x27;:float(valid[train &amp; um].sum()),&#x27;penalty&#x27;:config.lambda_uf})
                     shares[um]=prior[um]+X[um]@bu
     shares=shares.clamp(0,1)
+    if details is not None:
+        details.update(method=config.method,ratio=float(ratio.item()),observed_a=float(a.sum().item()),
+            observed_valid=float(valid.sum().item()),high=high,low=low,
+            units=f[list(dict.fromkeys(KEY+[high,low]))].assign(share=shares.cpu().numpy(),remaining=remaining.cpu().numpy(),
+                observed_valid=valid.cpu().numpy(),prior=prior.cpu().numpy()))
+        if config.method!=&#x27;poststrat&#x27;:
+            details.update(beta=beta.tolist(),train_units=int(train.sum()),train_votes=float(valid[train].sum()),
+                covariate_mean=mean.tolist(),covariate_scale=scale.tolist(),groups=groups)
     va=float((a.sum()+(shares*remaining).sum()).item())
     vb=float((b.sum()+((1-shares)*remaining).sum()).item())
     total=va+vb
@@ -153,7 +168,7 @@ def convergence(fractions, errors_pp, epsilon):
     for i,e in enumerate(errors_pp):
         if not math.isfinite(e) or e&gt;epsilon: last_bad=i
     return fractions[last_bad+1] if last_bad+1&lt;len(fractions) else None
-</code></pre><div class="source-meta"><a href="src/projecao/models.py" download>Baixar models.py</a><span class="hash">SHA-256: <span id="model-sha">aba6e90fd1f4facbc763a9d7fd6e1d2f1758f088eca633d8f2e252aba79b2d2d</span></span></div></div></details><div class="reading"><a href="src/projecao/data.py" download>Preparação dos dados · Python</a><a href="src/projecao/experiment.py" download>Replay e avaliação · Python</a><a href="src/projecao/uncertainty.py" download>Faixas experimentais · Python</a></div></section>
+</code></pre><div class="source-meta"><a href="src/projecao/models.py" download>Baixar models.py</a><span class="hash">SHA-256: <span id="model-sha">3c18e8a9c6a4d82ec6e8a610875f0703f56b867ce169a7567f0515c7bbeb66be</span></span></div></div></details><div class="reading"><a href="src/projecao/data.py" download>Preparação dos dados · Python</a><a href="src/projecao/experiment.py" download>Replay e avaliação · Python</a><a href="src/projecao/uncertainty.py" download>Faixas experimentais · Python</a></div></section>
 <details class="comparison"><summary>Comparação externa com Mattecca · 2022 e 2026</summary><p>Resultado descritivo preservado como complemento. As fontes usam grades e conjuntos de urnas diferentes. Na API de 2026 consultada, 371 de 375 registros tinham o mesmo horário posterior à eleição; a curva não comprova o desempenho de cada projeção ao vivo.</p><img src="reports/mattecca-comparison-20261107/comparison.png" alt="Curvas de projeção e erro dos nossos três modelos e da série publicada pelo Mattecca, em 2022 e 2026" loading="lazy"><div class="reading"><a href="reports/mattecca-comparison-20261107/comparison.md">Notas da comparação</a><a href="reports/mattecca-comparison-20261107/comparison.csv" download>Projeções comparadas · CSV</a></div></details>
 <footer class="footer"><span>INF425 · Experimento de projeção eleitoral · Funciona offline</span><span><a href="guia_tecnico.pdf">Guia técnico</a> · <a href="proposta_projeto.pdf">Proposta original</a> · <a href="README.md">Reproduzir o projeto</a></span></footer>
 </main><script>for(const link of document.querySelectorAll('[data-source-link]'))link.addEventListener('click',()=>{document.getElementById('implementacao').open=true;});</script></body></html>

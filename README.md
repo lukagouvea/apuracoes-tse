@@ -218,7 +218,23 @@ O competidor não linear (gradient boosting do scikit-learn, mesmas covariáveis
 - **Presidente (n = 3):** o swing tem o menor erro nos três anos; Friedman exato com cinco abordagens p = 0,004. Comparações dois a dois são só descritivas.
 - **Sensibilidade:** a penalidade de comparecimento quase não altera o erro (cerca de 10⁻⁴ p.p.). A penalidade nacional/estadual nova é a que importa: em RR 2018, com 1% das seções, o erro do swing cai de 26,1 para 0,8 p.p. Fora da amostra, o ajuste reduz o critério nos três anos para swing e hierárquico, mas a melhora por disputa não é significativa (Wilcoxon p = 0,64 e 0,40).
 
-## 7. Como usar e entender os modelos
+## 7. Interpretabilidade e explicabilidade
+
+**Interpretabilidade** é intrínseca: o próprio modelo é legível. **Explicabilidade** é aplicada depois do ajuste, a um modelo opaco. Pós-estratificação, swing e hierárquico são interpretáveis. O boosting precisa de explicação post-hoc.
+
+```bash
+# Coeficientes, encolhimento e decomposição exata projeção − parcial (λ ajustados), ~4 min
+python scripts/build_interpretabilidade.py --root /data/tse
+```
+
+Saída em [`reports/interpretabilidade-20261125`](reports/interpretabilidade-20261125): Parquets com os coeficientes de cada nível em todos os snapshots e com a contribuição de cada estrato pendente, além de quatro figuras. A explicação do boosting (dependência parcial comparada com a reta do swing, importância por permutação e dependência parcial conjunta) está no fim de [`notebooks/boosting.ipynb`](notebooks/boosting.ipynb).
+
+- **Swing (coeficientes nacionais, p.p. por desvio-padrão):** b1 é negativo nos três anos de presidente e em 31 das 32 disputas de governador aos 50%. A converge: cresce onde era fraco e cai onde era forte. Em 2018, b0 ≈ +6,6 (Haddad ganha em relação à sua fatia entre os finalistas no 1º turno) e b2 ≈ +2,4 (mais ganho em municípios grandes). Em 2022 e 2026, b2 fica perto de zero.
+- **Hierárquico:** o desvio regional mais forte é o do Nordeste em 2018, +3,4 p.p. aos 50%, com peso 0,94 nos dados próprios. Em 2022 e 2026, os desvios ficam abaixo de 0,5 p.p.
+- **Decomposição local:** aos 10% das seções, a correção sobre a parcial vem sobretudo do Nordeste ainda pendente: +6,8 p.p. em 2018, +5,2 em 2022 e +5,1 em 2026, parcialmente compensados por Sudeste e Sul.
+- **Boosting:** aprende a mesma convergência do b1, em degraus. Em 2018 ignora o porte, que o swing usa.
+
+## 8. Como usar e entender os modelos
 
 Todos reajustam a projeção a cada snapshot. Os votos conhecidos ficam fixos; o modelo estima os votos pendentes e soma as parcelas.
 
@@ -234,7 +250,7 @@ A API é `predict(snapshot, history, Config(...))`, em [models.py](src/projecao/
 
 O [guia interativo](reports/metodos.html) explica os mecanismos com 858 estados fictícios. A [especificação](docs/especificacao.md) traz diagramas e equações; os exemplos didáticos não medem desempenho eleitoral.
 
-## 8. Regenerar as páginas
+## 9. Regenerar as páginas
 
 A página central usa apenas arquivos do repositório: `python3 scripts/build_index.py`. Regere-a depois de atualizar resultados, configuração ou código dos modelos.
 
@@ -253,7 +269,7 @@ Os comandos usam dados auditados ou resultados registrados. Sobrescrevem as pág
 
 O painel com faixas usa `reports/cpu-study-20261125`. Sem `--render-only`, o gerador utiliza/prepara o cache de 200 refits por snapshot; protocolo e hashes precisam coincidir. A [descrição dos intervalos](reports/projecoes/README.md) explica a reamostragem e a cobertura baixa. O final entra somente na avaliação retrospectiva das faixas.
 
-## 9. Imagem GPU original
+## 10. Imagem GPU original
 
 [compose.yaml](compose.yaml) e [scripts/container.sh](scripts/container.sh) preservam a imagem local do TCC:
 
@@ -275,7 +291,7 @@ docker image inspect sha256:bddd3bf9b9e44eee13044ba2afe85a757c1e5009e94bfba5701f
 
 `setup` instala dependências em `TSE_DATA_ROOT/runtime/python`, sem substituir Torch. O serviço `experiment` monta o dataset somente para leitura. Para CPU com a GPU ocupada, use `scripts/cpu.sh`.
 
-## 10. Conferências e referências
+## 11. Conferências e referências
 
 ```bash
 ./scripts/cpu.sh --read-only -m unittest discover -s tests -v

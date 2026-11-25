@@ -172,6 +172,21 @@ A penalidade nacional é um Ridge do ajuste de topo em direção a swing zero (o
 
 **Testes.** A unidade é a disputa. Presidente (n = 3): Friedman exato por enumeração das (4!)³ configurações de postos; com n = 3 nenhum teste pareado de dois métodos fica abaixo de p = 0,25, então as comparações dois a dois são descritivas. Governadores (n = 32): Friedman com W de Kendall; depois Wilcoxon pareado bilateral para os seis pares, com correção de Holm, correlação rank-biserial e mediana da diferença; Friedman por ano como checagem de robustez, porque disputas do mesmo ano não são independentes; e, como análise conservadora, Friedman exato sobre as médias anuais das disputas estaduais (n = 3 blocos), que mede se o ranking se repete entre noites de apuração. O boosting do [notebook](../notebooks/boosting.ipynb) entra como quinta abordagem, com profundidade e número de árvores escolhidos pelo mesmo protocolo de um ano de fora. Comandos e resultados no README e em `reports/ajuste-20261125/`.
 
+## 11. Interpretabilidade e explicabilidade
+
+Seguimos a distinção de Lipton (2018) e Rudin (2019). **Interpretabilidade** é a transparência do próprio modelo. **Explicabilidade** são técnicas aplicadas depois do ajuste para descrever um modelo opaco (Molnar, *Interpretable Machine Learning*).
+
+| Modelo | Tipo | O que se lê |
+|---|---|---|
+| Parcial e pós-estratificação | Interpretável | A projeção é a soma dos votos apurados com proporção × volume pendente de cada estrato. |
+| Swing | Interpretável | b0 (swing uniforme), b1 (efeito da preferência no 1º turno) e b2 (efeito do porte), em p.p. por desvio-padrão das covariáveis padronizadas. |
+| Hierárquico | Interpretável | Os mesmos coeficientes por grupo, mais o peso dos dados próprios votos/(votos+λ). |
+| Boosting | Explicação post-hoc | Dependência parcial por covariável (exata com profundidade 1), importância por permutação e dependência parcial conjunta. |
+
+**Explicação local, independente do modelo.** Com votos observados A e V, parcial p = A/V, votos pendentes Rᵢ e proporção prevista sᵢ, vale exatamente P − p = Σᵢ Rᵢ(sᵢ − p)/(V + Σᵢ Rᵢ). Somando por estrato, obtém-se quanto cada região ou UF pendente contribui para a correção da parcial (`src/projecao/explain.py`).
+
+O sinal de b0 e de b2 depende de qual finalista é A; b1 não depende. Nas disputas de governador, A é o finalista de menor número, então as figuras mostram |b0| e |b2|.
+
 ## Avaliação complementar da trajetória
 
 A convergência sustentada permanece como critério de entrada definitiva nas tolerâncias de 1,0, 0,5 e 0,25 p.p. A avaliação complementar considera os trechos [1%,10%), [10%,30%) e [30%,100%) do percentual efetivo de seções apuradas.

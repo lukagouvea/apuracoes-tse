@@ -45,7 +45,9 @@ class Projection:
         return asdict(self)
 
 
-def predict(snapshot: Snapshot, history: History, config: Config) -> Projection:
+def predict(snapshot: Snapshot, history: History, config: Config, details=None) -> Projection:
+    """Projection from observed-only votes. If ``details`` is a dict, it is filled with the
+    fitted quantities used for interpretation (does not change the projection)."""
     if config.method not in {'poststrat', 'swing', 'hierarchical'}:
         raise ValueError(f'Unknown method: {config.method}')
     if config.device not in {'cpu', 'cuda'}:
@@ -111,15 +113,28 @@ def predict(snapshot: Snapshot, history: History, config: Config) -> Projection:
             return torch.linalg.solve(A,rhs)
         beta=fit(train,zero,config.lambda_national)
         shares=prior+X@beta
+        groups=[]
         if config.method=='hierarchical':
             for region in f[high].unique():
                 rm=torch.tensor(f[high].eq(region).to_numpy(),device=config.device)
                 br=fit(train & rm,beta,config.lambda_region)
+                groups.append({'level':'upper','group':region,'parent':None,'beta':br.tolist(),
+                    'train_units':int((train & rm).sum()),'train_votes':float(valid[train & rm].sum()),'penalty':config.lambda_region})
                 for uf in f.loc[f[high].eq(region),low].unique():
                     um=torch.tensor(f[low].eq(uf).to_numpy(),device=config.device)
                     bu=fit(train & um,br,config.lambda_uf)
+                    groups.append({'level':'lower','group':uf,'parent':region,'beta':bu.tolist(),
+                        'train_units':int((train & um).sum()),'train_votes':float(valid[train & um].sum()),'penalty':config.lambda_uf})
                     shares[um]=prior[um]+X[um]@bu
     shares=shares.clamp(0,1)
+    if details is not None:
+        details.update(method=config.method,ratio=float(ratio.item()),observed_a=float(a.sum().item()),
+            observed_valid=float(valid.sum().item()),high=high,low=low,
+            units=f[list(dict.fromkeys(KEY+[high,low]))].assign(share=shares.cpu().numpy(),remaining=remaining.cpu().numpy(),
+                observed_valid=valid.cpu().numpy(),prior=prior.cpu().numpy()))
+        if config.method!='poststrat':
+            details.update(beta=beta.tolist(),train_units=int(train.sum()),train_votes=float(valid[train].sum()),
+                covariate_mean=mean.tolist(),covariate_scale=scale.tolist(),groups=groups)
     va=float((a.sum()+(shares*remaining).sum()).item())
     vb=float((b.sum()+((1-shares)*remaining).sum()).item())
     total=va+vb

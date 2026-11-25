@@ -103,6 +103,10 @@
 !/reports/boosting-20261125/projections.parquet
 !/reports/boosting-20261125/selection.json
 
+!/reports/interpretabilidade-20261125/
+!/reports/interpretabilidade-20261125/*.parquet
+!/reports/interpretabilidade-20261125/*.png
+
 __pycache__/
 *.py[cod]
 *.egg-info/

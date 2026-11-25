@@ -30,23 +30,23 @@
   },
   "source_runs": {
     "2018": {
-      "reports/cpu-study-20261125/grid-2018/run.json": "39bf96cc402159df0319acb0d7d29d84623aaff9d26bc56647943e3966230a61",
-      "reports/cpu-study-20261125/grid-2018/projections.parquet": "c9694ee754b798667b9fe6a5b4a1d4818a50f0d1057cad1b63beb1cc510a44a6"
+      "reports/cpu-study-20261125/grid-2018/run.json": "f622eb670ddd0a905aa9e69637f49b6fbdb79965230771fd1942ff10a34f0069",
+      "reports/cpu-study-20261125/grid-2018/projections.parquet": "d864959f6acd53e56141dbe10464c8739576e66265cb690cc861e659d54b7a43"
     },
     "2022": {
-      "reports/cpu-study-20261125/grid-2022/run.json": "f4d0f3ff5964b441aac02a9d6b4fa2c572988939c31eb4c59e6dff6b9e65e32a",
-      "reports/cpu-study-20261125/grid-2022/projections.parquet": "6793929fb70ad13337e8f39cfc42ad09a31960966dc856c7a1895fb67fa6c433"
+      "reports/cpu-study-20261125/grid-2022/run.json": "e219718994033f0b555397d9c91fadaf6573adb592bb8144cb83f298627d142a",
+      "reports/cpu-study-20261125/grid-2022/projections.parquet": "606a84ddfd167d37df27dc062ce49c63d07c3225f0affdf4c40d761413bac193"
     },
     "2026": {
-      "reports/cpu-study-20261125/grid-2026/run.json": "080bd89a27345c6bb2b8a9fbb37f6def7fab0d64b986623d7d0f0fef68d89036",
-      "reports/cpu-study-20261125/grid-2026/projections.parquet": "f4a09499670702daf8485b2b41d0bd70c162c4a16360787dd5a4c6652cd1e48e"
+      "reports/cpu-study-20261125/grid-2026/run.json": "41970c77d9fe37cbee64439a87c66c109a350a0b69b4bdd5078ff82113c5df87",
+      "reports/cpu-study-20261125/grid-2026/projections.parquet": "3afe46a642e547d2a3397bef776692f8990c5013d88cd90feba7899d81685832"
     }
   },
   "source_code": {
     "/home/luka-gouvea/Área de trabalho/INF425/trabalho_final/scripts/build_convergencia.py": "6f150c9a2b5696a105e40ac814c14a1a85e8fd17cff23df36f1fe9dfc912053d",
     "templates/convergencia.html": "11bf7cb43ea846d778ff9a695e3070c21e74f099a65e69d85768cfda33fd83aa",
     "src/projecao/results.py": "194f4c8c7fe34d24e2c53e47e1fbc2342b578b5617855a2e001eb07c003666d1",
-    "src/projecao/models.py": "aba6e90fd1f4facbc763a9d7fd6e1d2f1758f088eca633d8f2e252aba79b2d2d",
+    "src/projecao/models.py": "3c18e8a9c6a4d82ec6e8a610875f0703f56b867ce169a7567f0515c7bbeb66be",
     "src/projecao/study.py": "47739f6eed45fd12af2bcb1385246d7a4ded9841ad54e60c10939aa8d01e3c90",
     "configs/study.json": "630c1554865433d5002c3fbbe51fe5d399e82b1b504a25de92d980e1c68400bc"
   },
@@ -56,7 +56,7 @@
     "reports/convergencia/marcos.csv": "316708b96999347d9e8da49db7babf6ac46e628b028ce5c254e58ef50b0a6149",
     "reports/convergencia/marcos.parquet": "7d4253a68aa267b508a36d52dcfafbd399ce5d08bcdff48c9d198658d35c21ed",
     "reports/convergencia/trajetorias.png": "8ff2fd7a3347f652ca27847dfbf7a59d929300c62f43053c4d128d2af85d2c41",
-    "reports/convergencia/trajetorias.svg": "a9fd3c405952aa1e43d468ea3449d05fe937dcd1e84aadf4e6170d81b7876700"
+    "reports/convergencia/trajetorias.svg": "6b7f941dcf1e8b0e4f58909143bfcbdd831ade1a1b41a2b96ecd61dbdf716525"
   },
   "table_rows": 36,
   "model_projections": 927,
