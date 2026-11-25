@@ -1,5 +1,6 @@
 # Analysis/runtime dependencies. Torch is selected separately for CPU or GPU.
 numpy==2.4.4
+scipy==1.18.1
 pandas==3.0.3
 pyarrow==23.0.0
 requests==2.32.5

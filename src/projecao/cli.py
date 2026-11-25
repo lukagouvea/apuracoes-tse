@@ -35,6 +35,12 @@ def parser():
     s.add_argument('--seed',type=int,default=42)
     s.add_argument('--output',type=Path,required=True)
     s.add_argument('--grid-step',type=float,default=.01)
+    s=sub.add_parser('tune',help='Grid search of the penalty multipliers on governor races, leave-one-year-out selection and tuned replays')
+    s.add_argument('--contests',type=Path,default=Path('configs/governors.json'))
+    s.add_argument('--output',type=Path,required=True)
+    s.add_argument('--workers',type=int)
+    s.add_argument('--reuse-grid',action='store_true',help='Reuse <output>/grid.parquet instead of recomputing it')
+    s.add_argument('--grid-step',type=float,default=.01)
     for name in ['smoke','experiment']:
         s=sub.add_parser(name)
         s.add_argument('--year',type=int,default=2026,choices=evaluation_years())
@@ -59,6 +65,8 @@ def main():
         if a.command=='audit':
             rows=audit_all(a.root,a.years)
             return 1 if any(r.get('totals',{}).get('status')=='mismatch' for r in rows) else 0
+        if a.command=='tune':
+            return tune(a)
         if a.command in {'discover-governors','prepare-governors','experiment-governors'}:
             return governors(a)
         elections=json.loads(a.config.read_text())
@@ -78,6 +86,28 @@ def main():
         return 0
     except (ValueError,OSError,RuntimeError,KeyError) as e:
         print(f'Error: {e}',file=sys.stderr); return 1
+
+def tune(a):
+    import pandas as pd
+    from .governor import load_contests
+    from .download import atomic_json
+    from . import tuning
+    contests=load_contests(a.contests); out=a.output
+    if a.reuse_grid: grid=pd.read_parquet(out/'grid.parquet')
+    else:
+        if out.exists(): raise ValueError(f'Output already exists: {out}; use --reuse-grid or a new path')
+        grid=tuning.grid_search(a.root,contests,out,a.workers)
+    folds=tuning.select(grid)
+    atomic_json(out/'selection.json',{'criterion':'mean absolute error (pp) at 1%..50% of sections',
+        'selection':'leave-one-year-out over governor contests; each contest weighs the same',
+        'base':tuning.BASE,'grid':tuning.GRID,'default':tuning.DEFAULT,'folds':folds})
+    for f in folds:
+        print(f"{f['method']:>12} sem {f['held_out_year']}: {f['multipliers']} | teste {f['test_criterion_selected']:.3f} (padrão {f['test_criterion_default']:.3f})",flush=True)
+    marks=sorted(set([.001,.002,.005]+np.arange(a.grid_step,1.,a.grid_step).round(10).tolist()+[1.]))
+    tuning.run_tuned_governors(a.root,contests,folds,out/'governadores',[m for m in marks if m>=.01])
+    tuning.run_tuned_presidential(a.root,evaluation_years(),folds,out/'presidente',marks)
+    return 0
+
 
 def governors(a):
     from .governor import discover, load_contests, prepare_contest

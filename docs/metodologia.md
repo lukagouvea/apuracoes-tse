@@ -72,7 +72,7 @@ O porte histórico e a média de válidos por seção usam **todos os votos vál
 
 Todos estimam o volume pendente com seções restantes do segundo turno × média de válidos por seção do primeiro turno × fator nacional de comparecimento. Somam os votos observados sem alterá-los. A parcial simples é a proporção de A entre os válidos revelados no mesmo snapshot.
 
-Os parâmetros iniciais são fixos: λ região = 300.000, λ UF = 150.000 e λ comparecimento = 200.000 votos-equivalentes. A CLI usa esses padrões; a API aceita `Config`. As covariáveis são padronizadas com informação histórica e estrutural. Os valores não foram calibrados e não devem ser escolhidos usando o resultado futuro do próprio pleito. Eventual calibração deve ser separada da avaliação e registrar protocolo e parâmetros, sem consultar o resultado final ou os votos ocultos do segundo turno alvo. A fonte da referência continua sendo exclusivamente o primeiro turno do próprio ano.
+Os parâmetros iniciais são fixos: λ região = 300.000, λ UF = 150.000 e λ comparecimento = 200.000 votos-equivalentes; λ nacional = 0 (ajuste nacional sem penalização, como na versão original). O ajuste desses valores está na seção 10. A CLI usa esses padrões; a API aceita `Config`. As covariáveis são padronizadas com informação histórica e estrutural. Os valores não foram calibrados e não devem ser escolhidos usando o resultado futuro do próprio pleito. Eventual calibração deve ser separada da avaliação e registrar protocolo e parâmetros, sem consultar o resultado final ou os votos ocultos do segundo turno alvo. A fonte da referência continua sendo exclusivamente o primeiro turno do próprio ano.
 
 ## 5. Erro e convergência sustentada
 
@@ -154,6 +154,23 @@ O protocolo é o mesmo: referência no 1º turno do próprio ano, só seções r
 Dentro de um estado todas as seções fecham no mesmo fuso, então o problema de 2018 (UFs inteiras ausentes até metade da apuração) não se repete nas disputas estaduais. Em contrapartida, estados pequenos têm poucos municípios (RR 15, AP 16, AC 22): no início da apuração há pouquíssimos dados de treino, e a regressão do nível estadual, sem penalização, pode extrapolar muito (em RR 2018, o swing erra cerca de 25 p.p. com 1–5% das seções). As disputas do mesmo ano compartilham a ordem de chegada com a presidencial; para testes estatísticos, cada disputa é um bloco e o ano é um fator, não uma amostra independente.
 
 A ordem aleatória (`--mode simulated`) é o controle: sem viés de ordem, a parcial simples já fica próxima do resultado e o ganho dos modelos vem da correção do viés.
+
+## 10. Ajuste dos hiperparâmetros e testes estatísticos
+
+**Hiperparâmetros.** As quatro penalidades são escritas como multiplicadores dos valores padrão, escalados pelo tamanho da disputa (válidos de governador no 1º turno ÷ válidos de presidente no 1º turno do ano; 1 para presidente):
+
+| Penalidade | Valor | Grade de multiplicadores | Métodos |
+|---|---|---|---|
+| Comparecimento | m × 200 mil × escala | 0; 0,3; 1; 3; 10 | os três |
+| Nacional/estadual (nova) | m × 150 mil × escala | 0; 0,1; 0,3; 1; 3; 10 | swing, hierárquico |
+| Nível superior (região / região intermediária) | m × 300 mil × escala | 0,1; 0,3; 1; 3; 10 | hierárquico |
+| Nível inferior (UF / região imediata) | m × 150 mil × escala | 0,1; 0,3; 1; 3; 10 | hierárquico |
+
+A penalidade nacional é um Ridge do ajuste de topo em direção a swing zero (o resultado do 1º turno). Sem ela, com poucas unidades observadas, o ajuste de três coeficientes fica indeterminado e extrapola (RR 2018).
+
+**Critério e seleção.** O critério é o erro absoluto médio nos snapshots de 1% a 50% das seções. Busca em grade completa (5 + 30 + 750 combinações) nas 32 disputas de governador, só na ordem real. A seleção deixa um ano de fora: para cada ano Y, escolhe a combinação com menor critério médio nas disputas dos outros dois anos (peso igual por disputa) e a aplica às disputas de Y, inclusive à eleição presidencial de Y, que nunca participa do ajuste. Assim nenhuma disputa é avaliada com parâmetros escolhidos usando o seu próprio resultado ou o de disputas da mesma noite de apuração.
+
+**Testes.** A unidade é a disputa. Presidente (n = 3): Friedman exato por enumeração das (4!)³ configurações de postos; com n = 3 nenhum teste pareado de dois métodos fica abaixo de p = 0,25, então as comparações dois a dois são descritivas. Governadores (n = 32): Friedman com W de Kendall; depois Wilcoxon pareado bilateral para os seis pares, com correção de Holm, correlação rank-biserial e mediana da diferença; Friedman por ano como checagem de robustez, porque disputas do mesmo ano não são independentes. Comandos e resultados no README e em `reports/ajuste-20261125/`.
 
 ## Avaliação complementar da trajetória
 

@@ -45,7 +45,7 @@ class ReplicateProjector:
     def predict(self, a, b, config: Config):
         if config.device != 'cpu' or config.method not in METHODS:
             raise ValueError('Bootstrap supports the three methods on CPU only')
-        if min(config.lambda_region, config.lambda_uf, config.lambda_turnout) < 0:
+        if min(config.lambda_region, config.lambda_uf, config.lambda_turnout, config.lambda_national) < 0:
             raise ValueError('Penalties must be nonnegative')
         a = np.asarray(a, dtype=float); b = np.asarray(b, dtype=float)
         if a.ndim != 2 or a.shape != b.shape or a.shape[1] != len(self.n):
@@ -82,7 +82,7 @@ class ReplicateProjector:
                 rhs = np.einsum('mi,bm->bi', x, w * target) + penalty * parent
                 return np.linalg.solve(matrix, rhs[..., None])[..., 0]
 
-            beta = fit(self.train, np.zeros((draws, 3)), 0.)
+            beta = fit(self.train, np.zeros((draws, 3)), config.lambda_national)
             shares = self.prior + beta @ self.X.T
             if config.method == 'hierarchical':
                 for region, states in self.regions:

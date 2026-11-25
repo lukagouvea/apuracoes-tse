@@ -1,0 +1,193 @@
+{
+  "criterion": "mean absolute error (pp) at 1%..50% of sections",
+  "selection": "leave-one-year-out over governor contests; each contest weighs the same",
+  "base": {
+    "turnout": 200000.0,
+    "national": 150000.0,
+    "upper": 300000.0,
+    "lower": 150000.0
+  },
+  "grid": {
+    "turnout": [
+      0.0,
+      0.3,
+      1.0,
+      3.0,
+      10.0
+    ],
+    "national": [
+      0.0,
+      0.1,
+      0.3,
+      1.0,
+      3.0,
+      10.0
+    ],
+    "upper": [
+      0.1,
+      0.3,
+      1.0,
+      3.0,
+      10.0
+    ],
+    "lower": [
+      0.1,
+      0.3,
+      1.0,
+      3.0,
+      10.0
+    ]
+  },
+  "default": {
+    "turnout": 1.0,
+    "national": 0.0,
+    "upper": 1.0,
+    "lower": 1.0
+  },
+  "folds": [
+    {
+      "method": "hierarchical",
+      "held_out_year": 2018,
+      "multipliers": {
+        "turnout": 10.0,
+        "national": 1.0,
+        "upper": 3.0,
+        "lower": 10.0
+      },
+      "train_contests": 18,
+      "train_criterion_selected": 0.6287092574049827,
+      "train_criterion_default": 0.7061868895476648,
+      "test_contests": 14,
+      "test_criterion_selected": 1.3116927050868272,
+      "test_criterion_default": 1.4215955315435382
+    },
+    {
+      "method": "hierarchical",
+      "held_out_year": 2022,
+      "multipliers": {
+        "turnout": 0.0,
+        "national": 1.0,
+        "upper": 10.0,
+        "lower": 3.0
+      },
+      "train_contests": 20,
+      "train_criterion_selected": 1.1370322547496492,
+      "train_criterion_default": 1.2509106015446279,
+      "test_contests": 12,
+      "test_criterion_selected": 0.5844845307958062,
+      "test_criterion_default": 0.6329574518812455
+    },
+    {
+      "method": "hierarchical",
+      "held_out_year": 2026,
+      "multipliers": {
+        "turnout": 10.0,
+        "national": 1.0,
+        "upper": 10.0,
+        "lower": 3.0
+      },
+      "train_contests": 26,
+      "train_criterion_selected": 0.9671062619196581,
+      "train_criterion_default": 1.057608725545557,
+      "test_contests": 6,
+      "test_criterion_selected": 0.7682047880455914,
+      "test_criterion_default": 0.8526457648805034
+    },
+    {
+      "method": "poststrat",
+      "held_out_year": 2018,
+      "multipliers": {
+        "turnout": 0.0,
+        "national": 0.0,
+        "upper": 1.0,
+        "lower": 1.0
+      },
+      "train_contests": 18,
+      "train_criterion_selected": 0.9379549533033358,
+      "train_criterion_default": 0.938035328328509,
+      "test_contests": 14,
+      "test_criterion_selected": 1.7499232972365664,
+      "test_criterion_default": 1.7499444671320892
+    },
+    {
+      "method": "poststrat",
+      "held_out_year": 2022,
+      "multipliers": {
+        "turnout": 0.0,
+        "national": 0.0,
+        "upper": 1.0,
+        "lower": 1.0
+      },
+      "train_contests": 20,
+      "train_criterion_selected": 1.529274389299532,
+      "train_criterion_default": 1.529296416293581,
+      "test_contests": 12,
+      "test_criterion_selected": 0.8997189612317777,
+      "test_criterion_default": 0.8998275103242325
+    },
+    {
+      "method": "poststrat",
+      "held_out_year": 2026,
+      "multipliers": {
+        "turnout": 0.0,
+        "national": 0.0,
+        "upper": 1.0,
+        "lower": 1.0
+      },
+      "train_contests": 26,
+      "train_criterion_selected": 1.3575212960035867,
+      "train_criterion_default": 1.3575827947592325,
+      "test_contests": 6,
+      "test_criterion_selected": 1.0144269374464523,
+      "test_criterion_default": 1.0144509643370616
+    },
+    {
+      "method": "swing",
+      "held_out_year": 2018,
+      "multipliers": {
+        "turnout": 10.0,
+        "national": 1.0,
+        "upper": 1.0,
+        "lower": 1.0
+      },
+      "train_contests": 18,
+      "train_criterion_selected": 0.6608702391806373,
+      "train_criterion_default": 0.6995627634216235,
+      "test_contests": 14,
+      "test_criterion_selected": 1.354448456022368,
+      "test_criterion_default": 1.4340139472365405
+    },
+    {
+      "method": "swing",
+      "held_out_year": 2022,
+      "multipliers": {
+        "turnout": 0.0,
+        "national": 1.0,
+        "upper": 1.0,
+        "lower": 1.0
+      },
+      "train_contests": 20,
+      "train_criterion_selected": 1.1629496897635623,
+      "train_criterion_default": 1.236082155369783,
+      "test_contests": 12,
+      "test_criterion_selected": 0.6329762619607926,
+      "test_criterion_default": 0.6622234912920942
+    },
+    {
+      "method": "swing",
+      "held_out_year": 2026,
+      "multipliers": {
+        "turnout": 0.0,
+        "national": 0.3,
+        "upper": 1.0,
+        "lower": 1.0
+      },
+      "train_contests": 26,
+      "train_criterion_selected": 1.0169171684512686,
+      "train_criterion_default": 1.077802967569873,
+      "test_contests": 6,
+      "test_criterion_selected": 0.7482021679474392,
+      "test_criterion_default": 0.7742413076806819
+    }
+  ]
+}

@@ -196,7 +196,26 @@ Cada preparação confere (1) os votos de presidente no mesmo arquivo de BU cont
 
 Resultados registrados: [`reports/governadores-20261125/historical`](reports/governadores-20261125/historical) (ordem real) e [`simulated-seed42`](reports/governadores-20261125/simulated-seed42) (ordem aleatória, controle), com `projections.parquet`, `run.json`, `marcos.csv` e `convergencia.csv`.
 
-## 6. Como usar e entender os modelos
+## 6. Ajuste dos hiperparâmetros e testes estatísticos
+
+As penalidades (comparecimento, nacional/estadual, nível superior e inferior) são ajustadas por busca em grade nas 32 disputas de governador, com o critério de erro absoluto médio de 1% a 50% das seções, e escolhidas **deixando um ano de fora**: cada disputa, inclusive a eleição presidencial do ano, é avaliada com valores escolhidos sem usar nenhuma disputa daquele ano. Protocolo completo na [metodologia](docs/metodologia.md#10-ajuste-dos-hiperparâmetros-e-testes-estatísticos).
+
+```bash
+# Grade (785 combinações × 32 disputas; ~1h com 11 processos), seleção e replays ajustados
+./scripts/cpu.sh --read-only -m projecao tune --output reports/runs/ajuste-01 --workers 11
+# Testes: Friedman exato (presidente, n = 3); Friedman + Wilcoxon com Holm (governadores, n = 32)
+python scripts/testes_estatisticos.py --tuned reports/runs/ajuste-01 --output reports/runs/ajuste-01/testes
+```
+
+Resultados registrados em [`reports/ajuste-20261125`](reports/ajuste-20261125): `grid.parquet` (critério por disputa/método/combinação), `selection.json` (escolha por ano deixado de fora), `governadores/` e `presidente/` (replays com os valores escolhidos) e [`testes/resumo.md`](reports/ajuste-20261125/testes/resumo.md).
+
+Principais resultados (erro absoluto médio de 1% a 50%, λ ajustados):
+
+- **Governadores (n = 32):** medianas de 2,16 p.p. (parcial), 1,12 (pós-estratificação), 0,65 (swing) e 0,66 (hierárquico). O teste de Friedman dá p < 0,001 (W = 0,33). Com correção de Holm, a parcial é pior que os três métodos (p ≤ 0,004) e a pós-estratificação é pior que swing e hierárquico (p = 0,007 e 0,004). Swing e hierárquico não diferem (p = 0,30).
+- **Presidente (n = 3):** o swing tem o menor erro nos três anos, e o Friedman exato dá p = 0,002, o menor valor possível com n = 3. Comparações dois a dois são só descritivas.
+- **Sensibilidade:** a penalidade de comparecimento quase não altera o erro (cerca de 10⁻⁴ p.p.). A penalidade nacional/estadual nova é a que importa: em RR 2018, com 1% das seções, o erro do swing cai de 26,1 para 0,8 p.p. Fora da amostra, o ajuste reduz o critério nos três anos para swing e hierárquico, mas a melhora por disputa não é significativa (Wilcoxon p = 0,64 e 0,40).
+
+## 7. Como usar e entender os modelos
 
 Todos reajustam a projeção a cada snapshot. Os votos conhecidos ficam fixos; o modelo estima os votos pendentes e soma as parcelas.
 
@@ -212,7 +231,7 @@ A API é `predict(snapshot, history, Config(...))`, em [models.py](src/projecao/
 
 O [guia interativo](reports/metodos.html) explica os mecanismos com 858 estados fictícios. A [especificação](docs/especificacao.md) traz diagramas e equações; os exemplos didáticos não medem desempenho eleitoral.
 
-## 7. Regenerar as páginas
+## 8. Regenerar as páginas
 
 A página central usa apenas arquivos do repositório: `python3 scripts/build_index.py`. Regere-a depois de atualizar resultados, configuração ou código dos modelos.
 
@@ -231,7 +250,7 @@ Os comandos usam dados auditados ou resultados registrados. Sobrescrevem as pág
 
 O painel com faixas usa `reports/cpu-study-20261125`. Sem `--render-only`, o gerador utiliza/prepara o cache de 200 refits por snapshot; protocolo e hashes precisam coincidir. A [descrição dos intervalos](reports/projecoes/README.md) explica a reamostragem e a cobertura baixa. O final entra somente na avaliação retrospectiva das faixas.
 
-## 8. Imagem GPU original
+## 9. Imagem GPU original
 
 [compose.yaml](compose.yaml) e [scripts/container.sh](scripts/container.sh) preservam a imagem local do TCC:
 
@@ -253,7 +272,7 @@ docker image inspect sha256:bddd3bf9b9e44eee13044ba2afe85a757c1e5009e94bfba5701f
 
 `setup` instala dependências em `TSE_DATA_ROOT/runtime/python`, sem substituir Torch. O serviço `experiment` monta o dataset somente para leitura. Para CPU com a GPU ocupada, use `scripts/cpu.sh`.
 
-## 9. Conferências e referências
+## 10. Conferências e referências
 
 ```bash
 ./scripts/cpu.sh --read-only -m unittest discover -s tests -v

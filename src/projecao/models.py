@@ -14,6 +14,9 @@ class Config:
     lambda_region: float = 300_000.
     lambda_uf: float = 150_000.
     lambda_turnout: float = 200_000.
+    # Ridge penalty of the top-level swing fit toward zero swing (same as the first round).
+    # 0 keeps the original unpenalized fit; useful in small contests with few observed units.
+    lambda_national: float = 0.
 
 @dataclass
 class History:
@@ -49,7 +52,7 @@ def predict(snapshot: Snapshot, history: History, config: Config) -> Projection:
         raise ValueError('device must be cpu or cuda')
     if config.device == 'cuda' and not torch.cuda.is_available():
         raise RuntimeError('CUDA requested but unavailable; check Docker --gpus all')
-    if min(config.lambda_region, config.lambda_uf, config.lambda_turnout) < 0:
+    if min(config.lambda_region, config.lambda_uf, config.lambda_turnout, config.lambda_national) < 0:
         raise ValueError('Penalties must be nonnegative')
     f=history.frame
     if f.empty or f.duplicated(KEY).any() or snapshot.frame.duplicated(KEY).any():
@@ -106,7 +109,7 @@ def predict(snapshot: Snapshot, history: History, config: Config) -> Projection:
             A=x.T@(w[:,None]*x)+penalty*torch.eye(3,device=config.device,dtype=torch.float64)
             rhs=x.T@(w*target)+penalty*parent
             return torch.linalg.solve(A,rhs)
-        beta=fit(train,zero,0.)
+        beta=fit(train,zero,config.lambda_national)
         shares=prior+X@beta
         if config.method=='hierarchical':
             for region in f[high].unique():

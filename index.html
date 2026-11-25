@@ -30,6 +30,9 @@ class Config:
     lambda_region: float = 300_000.
     lambda_uf: float = 150_000.
     lambda_turnout: float = 200_000.
+    # Ridge penalty of the top-level swing fit toward zero swing (same as the first round).
+    # 0 keeps the original unpenalized fit; useful in small contests with few observed units.
+    lambda_national: float = 0.
 
 @dataclass
 class History:
@@ -65,7 +68,7 @@ def predict(snapshot: Snapshot, history: History, config: Config) -&gt; Projecti
         raise ValueError(&#x27;device must be cpu or cuda&#x27;)
     if config.device == &#x27;cuda&#x27; and not torch.cuda.is_available():
         raise RuntimeError(&#x27;CUDA requested but unavailable; check Docker --gpus all&#x27;)
-    if min(config.lambda_region, config.lambda_uf, config.lambda_turnout) &lt; 0:
+    if min(config.lambda_region, config.lambda_uf, config.lambda_turnout, config.lambda_national) &lt; 0:
         raise ValueError(&#x27;Penalties must be nonnegative&#x27;)
     f=history.frame
     if f.empty or f.duplicated(KEY).any() or snapshot.frame.duplicated(KEY).any():
@@ -122,7 +125,7 @@ def predict(snapshot: Snapshot, history: History, config: Config) -&gt; Projecti
             A=x.T@(w[:,None]*x)+penalty*torch.eye(3,device=config.device,dtype=torch.float64)
             rhs=x.T@(w*target)+penalty*parent
             return torch.linalg.solve(A,rhs)
-        beta=fit(train,zero,0.)
+        beta=fit(train,zero,config.lambda_national)
         shares=prior+X@beta
         if config.method==&#x27;hierarchical&#x27;:
             for region in f[high].unique():
@@ -150,7 +153,7 @@ def convergence(fractions, errors_pp, epsilon):
     for i,e in enumerate(errors_pp):
         if not math.isfinite(e) or e&gt;epsilon: last_bad=i
     return fractions[last_bad+1] if last_bad+1&lt;len(fractions) else None
-</code></pre><div class="source-meta"><a href="src/projecao/models.py" download>Baixar models.py</a><span class="hash">SHA-256: <span id="model-sha">669cb1e548e6970bd1a8b2b7cb788092b7d6f38e31d3524625a03ef05ec288e1</span></span></div></div></details><div class="reading"><a href="src/projecao/data.py" download>Preparação dos dados · Python</a><a href="src/projecao/experiment.py" download>Replay e avaliação · Python</a><a href="src/projecao/uncertainty.py" download>Faixas experimentais · Python</a></div></section>
+</code></pre><div class="source-meta"><a href="src/projecao/models.py" download>Baixar models.py</a><span class="hash">SHA-256: <span id="model-sha">aba6e90fd1f4facbc763a9d7fd6e1d2f1758f088eca633d8f2e252aba79b2d2d</span></span></div></div></details><div class="reading"><a href="src/projecao/data.py" download>Preparação dos dados · Python</a><a href="src/projecao/experiment.py" download>Replay e avaliação · Python</a><a href="src/projecao/uncertainty.py" download>Faixas experimentais · Python</a></div></section>
 <details class="comparison"><summary>Comparação externa com Mattecca · 2022 e 2026</summary><p>Resultado descritivo preservado como complemento. As fontes usam grades e conjuntos de urnas diferentes. Na API de 2026 consultada, 371 de 375 registros tinham o mesmo horário posterior à eleição; a curva não comprova o desempenho de cada projeção ao vivo.</p><img src="reports/mattecca-comparison-20261107/comparison.png" alt="Curvas de projeção e erro dos nossos três modelos e da série publicada pelo Mattecca, em 2022 e 2026" loading="lazy"><div class="reading"><a href="reports/mattecca-comparison-20261107/comparison.md">Notas da comparação</a><a href="reports/mattecca-comparison-20261107/comparison.csv" download>Projeções comparadas · CSV</a></div></details>
 <footer class="footer"><span>INF425 · Experimento de projeção eleitoral · Funciona offline</span><span><a href="guia_tecnico.pdf">Guia técnico</a> · <a href="proposta_projeto.pdf">Proposta original</a> · <a href="README.md">Reproduzir o projeto</a></span></footer>
 </main><script>for(const link of document.querySelectorAll('[data-source-link]'))link.addEventListener('click',()=>{document.getElementById('implementacao').open=true;});</script></body></html>

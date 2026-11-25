@@ -279,7 +279,7 @@
         },
         {
           "fraction": 0.06000466500017604,
-          "requested_fraction": 0.060000000000000005,
+          "requested_fraction": 0.06,
           "observed_sections": 27269,
           "baseline_share": 0.38421205382424783,
           "baseline_error_pp": 6.448563337544632,
@@ -309,7 +309,7 @@
         },
         {
           "fraction": 0.07004981868112524,
-          "requested_fraction": 0.06999999999999999,
+          "requested_fraction": 0.07,
           "observed_sections": 31834,
           "baseline_share": 0.3876945935082514,
           "baseline_error_pp": 6.1003093691442745,
@@ -399,7 +399,7 @@
         },
         {
           "fraction": 0.10008405802203993,
-          "requested_fraction": 0.09999999999999999,
+          "requested_fraction": 0.1,
           "observed_sections": 45483,
           "baseline_share": 0.40047577642533766,
           "baseline_error_pp": 4.82219107743565,
@@ -549,7 +549,7 @@
         },
         {
           "fraction": 0.15012938774073162,
-          "requested_fraction": 0.15000000000000002,
+          "requested_fraction": 0.15,
           "observed_sections": 68226,
           "baseline_share": 0.41231849030958223,
           "baseline_error_pp": 3.637919689011193,
@@ -639,7 +639,7 @@
         },
         {
           "fraction": 0.18001619547230926,
-          "requested_fraction": 0.18000000000000002,
+          "requested_fraction": 0.18,
           "observed_sections": 81808,
           "baseline_share": 0.4174553221391881,
           "baseline_error_pp": 3.124236506050604,
@@ -729,7 +729,7 @@
         },
         {
           "fraction": 0.2101010456641904,
-          "requested_fraction": 0.21000000000000002,
+          "requested_fraction": 0.21,
           "observed_sections": 95480,
           "baseline_share": 0.4220513102736068,
           "baseline_error_pp": 2.6646376926087347,
@@ -819,7 +819,7 @@
         },
         {
           "fraction": 0.24002306094426645,
-          "requested_fraction": 0.24000000000000002,
+          "requested_fraction": 0.24,
           "observed_sections": 109078,
           "baseline_share": 0.42428748643739034,
           "baseline_error_pp": 2.4410200762303824,
@@ -969,7 +969,7 @@
         },
         {
           "fraction": 0.2901322043446115,
-          "requested_fraction": 0.29000000000000004,
+          "requested_fraction": 0.29,
           "observed_sections": 131850,
           "baseline_share": 0.42756055256670555,
           "baseline_error_pp": 2.113713463298861,
@@ -1149,7 +1149,7 @@
         },
         {
           "fraction": 0.3500642537760096,
-          "requested_fraction": 0.35000000000000003,
+          "requested_fraction": 0.35,
           "observed_sections": 159086,
           "baseline_share": 0.4319454005516887,
           "baseline_error_pp": 1.6752286648005488,
@@ -1179,7 +1179,7 @@
         },
         {
           "fraction": 0.36001038622680703,
-          "requested_fraction": 0.36000000000000004,
+          "requested_fraction": 0.36,
           "observed_sections": 163606,
           "baseline_share": 0.43275672689632805,
           "baseline_error_pp": 1.5940960303366114,
@@ -1329,7 +1329,7 @@
         },
         {
           "fraction": 0.4101305319860578,
-          "requested_fraction": 0.41000000000000003,
+          "requested_fraction": 0.41,
           "observed_sections": 186383,
           "baseline_share": 0.43551939104666654,
           "baseline_error_pp": 1.3178296153027624,
@@ -1359,7 +1359,7 @@
         },
         {
           "fraction": 0.4201888884976939,
-          "requested_fraction": 0.42000000000000004,
+          "requested_fraction": 0.42,
           "observed_sections": 190954,
           "baseline_share": 0.43638746528929995,
           "baseline_error_pp": 1.2310221910394215,
@@ -1509,7 +1509,7 @@
         },
         {
           "fraction": 0.4700845861352674,
-          "requested_fraction": 0.47000000000000003,
+          "requested_fraction": 0.47,
           "observed_sections": 213629,
           "baseline_share": 0.43796266149072166,
           "baseline_error_pp": 1.07350257089725,
@@ -1539,7 +1539,7 @@
         },
         {
           "fraction": 0.4800021124529099,
-          "requested_fraction": 0.48000000000000004,
+          "requested_fraction": 0.48,
           "observed_sections": 218136,
           "baseline_share": 0.43837111874741486,
           "baseline_error_pp": 1.0326568452279306,
@@ -1809,7 +1809,7 @@
         },
         {
           "fraction": 0.5700828257578425,
-          "requested_fraction": 0.5700000000000001,
+          "requested_fraction": 0.57,
           "observed_sections": 259073,
           "baseline_share": 0.44036174559345237,
           "baseline_error_pp": 0.8335941606241792,
@@ -1839,7 +1839,7 @@
         },
         {
           "fraction": 0.5801125761363236,
-          "requested_fraction": 0.5800000000000001,
+          "requested_fraction": 0.58,
           "observed_sections": 263631,
           "baseline_share": 0.44060230026066316,
           "baseline_error_pp": 0.8095386939031002,
@@ -2169,7 +2169,7 @@
         },
         {
           "fraction": 0.6901075590606626,
-          "requested_fraction": 0.6900000000000001,
+          "requested_fraction": 0.69,
           "observed_sections": 313618,
           "baseline_share": 0.44079128648749916,
           "baseline_error_pp": 0.7906400712195005,
@@ -2199,7 +2199,7 @@
         },
         {
           "fraction": 0.7000888990599584,
-          "requested_fraction": 0.7000000000000001,
+          "requested_fraction": 0.7,
           "observed_sections": 318154,
           "baseline_share": 0.4409618073216732,
           "baseline_error_pp": 0.7735879878020935,
@@ -2229,7 +2229,7 @@
         },
         {
           "fraction": 0.7100614371721297,
-          "requested_fraction": 0.7100000000000001,
+          "requested_fraction": 0.71,
           "observed_sections": 322686,
           "baseline_share": 0.44091680211303663,
           "baseline_error_pp": 0.778088508665753,
@@ -2559,7 +2559,7 @@
         },
         {
           "fraction": 0.8201268351934655,
-          "requested_fraction": 0.8200000000000001,
+          "requested_fraction": 0.82,
           "observed_sections": 372705,
           "baseline_share": 0.4416474558409171,
           "baseline_error_pp": 0.7050231358777082,
@@ -2589,7 +2589,7 @@
         },
         {
           "fraction": 0.8300047530190473,
-          "requested_fraction": 0.8300000000000001,
+          "requested_fraction": 0.83,
           "observed_sections": 377194,
           "baseline_share": 0.4417154263813478,
           "baseline_error_pp": 0.6982260818346353,
@@ -2619,7 +2619,7 @@
         },
         {
           "fraction": 0.840043305284653,
-          "requested_fraction": 0.8400000000000001,
+          "requested_fraction": 0.84,
           "observed_sections": 381756,
           "baseline_share": 0.4419556799476751,
           "baseline_error_pp": 0.6742007252019067,
@@ -2919,7 +2919,7 @@
         },
         {
           "fraction": 0.9400305425483224,
-          "requested_fraction": 0.9400000000000001,
+          "requested_fraction": 0.94,
           "observed_sections": 427195,
           "baseline_share": 0.44443971027919016,
           "baseline_error_pp": 0.4257976920504003,
@@ -2949,7 +2949,7 @@
         },
         {
           "fraction": 0.9500118825476183,
-          "requested_fraction": 0.9500000000000001,
+          "requested_fraction": 0.95,
           "observed_sections": 431731,
           "baseline_share": 0.44476807871955615,
           "baseline_error_pp": 0.3929608480138014,
@@ -2979,7 +2979,7 @@
         },
         {
           "fraction": 0.960006425377601,
-          "requested_fraction": 0.9600000000000001,
+          "requested_fraction": 0.96,
           "observed_sections": 436273,
           "baseline_share": 0.445072335897707,
           "baseline_error_pp": 0.36253513019871564,
@@ -3500,7 +3500,8 @@
         "device": "cpu",
         "lambda_region": 300000.0,
         "lambda_uf": 150000.0,
-        "lambda_turnout": 200000.0
+        "lambda_turnout": 200000.0,
+        "lambda_national": 0.0
       }
     },
     "2022": {
@@ -3753,7 +3754,7 @@
         },
         {
           "fraction": 0.06010660384553459,
-          "requested_fraction": 0.060000000000000005,
+          "requested_fraction": 0.06,
           "observed_sections": 28372,
           "baseline_share": 0.46984452476816607,
           "baseline_error_pp": 3.9179526403555487,
@@ -3783,7 +3784,7 @@
         },
         {
           "fraction": 0.0702288847271772,
-          "requested_fraction": 0.06999999999999999,
+          "requested_fraction": 0.07,
           "observed_sections": 33150,
           "baseline_share": 0.47331363722243114,
           "baseline_error_pp": 3.571041394929042,
@@ -3873,7 +3874,7 @@
         },
         {
           "fraction": 0.1001720236935097,
-          "requested_fraction": 0.09999999999999999,
+          "requested_fraction": 0.1,
           "observed_sections": 47284,
           "baseline_share": 0.4798864705834265,
           "baseline_error_pp": 2.9137580588295076,
@@ -4023,7 +4024,7 @@
         },
         {
           "fraction": 0.15018812443329632,
-          "requested_fraction": 0.15000000000000002,
+          "requested_fraction": 0.15,
           "observed_sections": 70893,
           "baseline_share": 0.48345094985003795,
           "baseline_error_pp": 2.557310132168361,
@@ -4113,7 +4114,7 @@
         },
         {
           "fraction": 0.18012914488123585,
-          "requested_fraction": 0.18000000000000002,
+          "requested_fraction": 0.18,
           "observed_sections": 85026,
           "baseline_share": 0.48364315749564657,
           "baseline_error_pp": 2.538089367607499,
@@ -4203,7 +4204,7 @@
         },
         {
           "fraction": 0.21005321718203157,
-          "requested_fraction": 0.21000000000000002,
+          "requested_fraction": 0.21,
           "observed_sections": 99151,
           "baseline_share": 0.4853133732269597,
           "baseline_error_pp": 2.3710677944761835,
@@ -4293,7 +4294,7 @@
         },
         {
           "fraction": 0.2402209190980196,
-          "requested_fraction": 0.24000000000000002,
+          "requested_fraction": 0.24,
           "observed_sections": 113391,
           "baseline_share": 0.4870883510122907,
           "baseline_error_pp": 2.193570015943086,
@@ -4443,7 +4444,7 @@
         },
         {
           "fraction": 0.29006118281118914,
-          "requested_fraction": 0.29000000000000004,
+          "requested_fraction": 0.29,
           "observed_sections": 136917,
           "baseline_share": 0.48930612748409535,
           "baseline_error_pp": 1.9717923687626204,
@@ -4623,7 +4624,7 @@
         },
         {
           "fraction": 0.35005126814511006,
-          "requested_fraction": 0.35000000000000003,
+          "requested_fraction": 0.35,
           "observed_sections": 165234,
           "baseline_share": 0.4917816975349204,
           "baseline_error_pp": 1.7242353636801155,
@@ -4653,7 +4654,7 @@
         },
         {
           "fraction": 0.3601290601405001,
-          "requested_fraction": 0.36000000000000004,
+          "requested_fraction": 0.36,
           "observed_sections": 169991,
           "baseline_share": 0.49209127473381026,
           "baseline_error_pp": 1.69327764379113,
@@ -4803,7 +4804,7 @@
         },
         {
           "fraction": 0.4101684645826095,
-          "requested_fraction": 0.41000000000000003,
+          "requested_fraction": 0.41,
           "observed_sections": 193611,
           "baseline_share": 0.493706362894546,
           "baseline_error_pp": 1.5317688277175556,
@@ -4833,7 +4834,7 @@
         },
         {
           "fraction": 0.42012973806638587,
-          "requested_fraction": 0.42000000000000004,
+          "requested_fraction": 0.42,
           "observed_sections": 198313,
           "baseline_share": 0.49401370409903483,
           "baseline_error_pp": 1.5010347072686725,
@@ -4983,7 +4984,7 @@
         },
         {
           "fraction": 0.4700653351072394,
-          "requested_fraction": 0.47000000000000003,
+          "requested_fraction": 0.47,
           "observed_sections": 221884,
           "baseline_share": 0.49602356538552317,
           "baseline_error_pp": 1.300048578619839,
@@ -5013,7 +5014,7 @@
         },
         {
           "fraction": 0.480003304888693,
-          "requested_fraction": 0.48000000000000004,
+          "requested_fraction": 0.48,
           "observed_sections": 226575,
           "baseline_share": 0.4963722267451551,
           "baseline_error_pp": 1.2651824426566483,
@@ -5283,7 +5284,7 @@
         },
         {
           "fraction": 0.5701314328811002,
-          "requested_fraction": 0.5700000000000001,
+          "requested_fraction": 0.57,
           "observed_sections": 269118,
           "baseline_share": 0.49838443125982174,
           "baseline_error_pp": 1.0639619911899822,
@@ -5313,7 +5314,7 @@
         },
         {
           "fraction": 0.5801371952511292,
-          "requested_fraction": 0.5800000000000001,
+          "requested_fraction": 0.58,
           "observed_sections": 273841,
           "baseline_share": 0.4986380325858053,
           "baseline_error_pp": 1.0386018585916257,
@@ -5643,7 +5644,7 @@
         },
         {
           "fraction": 0.6901285516960858,
-          "requested_fraction": 0.6900000000000001,
+          "requested_fraction": 0.69,
           "observed_sections": 325760,
           "baseline_share": 0.5002842590017994,
           "baseline_error_pp": 0.8739792169922156,
@@ -5673,7 +5674,7 @@
         },
         {
           "fraction": 0.7001660918420094,
-          "requested_fraction": 0.7000000000000001,
+          "requested_fraction": 0.7,
           "observed_sections": 330498,
           "baseline_share": 0.5004579352851803,
           "baseline_error_pp": 0.8566115886541215,
@@ -5703,7 +5704,7 @@
         },
         {
           "fraction": 0.7100447431084597,
-          "requested_fraction": 0.7100000000000001,
+          "requested_fraction": 0.71,
           "observed_sections": 335161,
           "baseline_share": 0.5007419885912823,
           "baseline_error_pp": 0.8282062580439287,
@@ -6033,7 +6034,7 @@
         },
         {
           "fraction": 0.8200191514062725,
-          "requested_fraction": 0.8200000000000001,
+          "requested_fraction": 0.82,
           "observed_sections": 387072,
           "baseline_share": 0.5034410517975892,
           "baseline_error_pp": 0.5582999374132314,
@@ -6063,7 +6064,7 @@
         },
         {
           "fraction": 0.8300927063648766,
-          "requested_fraction": 0.8300000000000001,
+          "requested_fraction": 0.83,
           "observed_sections": 391827,
           "baseline_share": 0.5037051668968574,
           "baseline_error_pp": 0.5318884274864155,
@@ -6093,7 +6094,7 @@
         },
         {
           "fraction": 0.8401471946579441,
-          "requested_fraction": 0.8400000000000001,
+          "requested_fraction": 0.84,
           "observed_sections": 396573,
           "baseline_share": 0.5039408244223925,
           "baseline_error_pp": 0.508322674932904,
@@ -6393,7 +6394,7 @@
         },
         {
           "fraction": 0.940018388739651,
-          "requested_fraction": 0.9400000000000001,
+          "requested_fraction": 0.94,
           "observed_sections": 443715,
           "baseline_share": 0.5063475364371516,
           "baseline_error_pp": 0.2676514734569979,
@@ -6423,7 +6424,7 @@
         },
         {
           "fraction": 0.9500389807384307,
-          "requested_fraction": 0.9500000000000001,
+          "requested_fraction": 0.95,
           "observed_sections": 448445,
           "baseline_share": 0.5065997497198247,
           "baseline_error_pp": 0.24243014518968709,
@@ -6453,7 +6454,7 @@
         },
         {
           "fraction": 0.9600638097739964,
-          "requested_fraction": 0.9600000000000001,
+          "requested_fraction": 0.96,
           "observed_sections": 453177,
           "baseline_share": 0.5069009103577267,
           "baseline_error_pp": 0.21231408139948948,
@@ -6974,7 +6975,8 @@
         "device": "cpu",
         "lambda_region": 300000.0,
         "lambda_uf": 150000.0,
-        "lambda_turnout": 200000.0
+        "lambda_turnout": 200000.0,
+        "lambda_national": 0.0
       }
     },
     "2026": {
@@ -7227,7 +7229,7 @@
         },
         {
           "fraction": 0.060017427710058996,
-          "requested_fraction": 0.060000000000000005,
+          "requested_fraction": 0.06,
           "observed_sections": 29961,
           "baseline_share": 0.5089384266807002,
           "baseline_error_pp": 0.8913402161925821,
@@ -7257,7 +7259,7 @@
         },
         {
           "fraction": 0.07025570657345179,
-          "requested_fraction": 0.06999999999999999,
+          "requested_fraction": 0.07,
           "observed_sections": 35072,
           "baseline_share": 0.5082566480928534,
           "baseline_error_pp": 0.9595180749772614,
@@ -7347,7 +7349,7 @@
         },
         {
           "fraction": 0.10003705892368867,
-          "requested_fraction": 0.09999999999999999,
+          "requested_fraction": 0.1,
           "observed_sections": 49939,
           "baseline_share": 0.5048011687429703,
           "baseline_error_pp": 1.305066009965572,
@@ -7497,7 +7499,7 @@
         },
         {
           "fraction": 0.15003856131248686,
-          "requested_fraction": 0.15000000000000002,
+          "requested_fraction": 0.15,
           "observed_sections": 74900,
           "baseline_share": 0.4992713657752354,
           "baseline_error_pp": 1.858046306739064,
@@ -7587,7 +7589,7 @@
         },
         {
           "fraction": 0.18000620987369917,
-          "requested_fraction": 0.18000000000000002,
+          "requested_fraction": 0.18,
           "observed_sections": 89860,
           "baseline_share": 0.4968042316602593,
           "baseline_error_pp": 2.104759718236676,
@@ -7677,7 +7679,7 @@
         },
         {
           "fraction": 0.2101581514608227,
-          "requested_fraction": 0.21000000000000002,
+          "requested_fraction": 0.21,
           "observed_sections": 104912,
           "baseline_share": 0.49501356322940265,
           "baseline_error_pp": 2.2838265613223383,
@@ -7767,7 +7769,7 @@
         },
         {
           "fraction": 0.24017187327851283,
-          "requested_fraction": 0.24000000000000002,
+          "requested_fraction": 0.24,
           "observed_sections": 119895,
           "baseline_share": 0.495245491380544,
           "baseline_error_pp": 2.2606337462082013,
@@ -7917,7 +7919,7 @@
         },
         {
           "fraction": 0.29023547440430286,
-          "requested_fraction": 0.29000000000000004,
+          "requested_fraction": 0.29,
           "observed_sections": 144887,
           "baseline_share": 0.49536722092235347,
           "baseline_error_pp": 2.248460792027257,
@@ -8097,7 +8099,7 @@
         },
         {
           "fraction": 0.3501787842669845,
-          "requested_fraction": 0.35000000000000003,
+          "requested_fraction": 0.35,
           "observed_sections": 174811,
           "baseline_share": 0.497014413770087,
           "baseline_error_pp": 2.0837415072539054,
@@ -8127,7 +8129,7 @@
         },
         {
           "fraction": 0.36015063951683174,
-          "requested_fraction": 0.36000000000000004,
+          "requested_fraction": 0.36,
           "observed_sections": 179789,
           "baseline_share": 0.4967764988437873,
           "baseline_error_pp": 2.1075329998838765,
@@ -8277,7 +8279,7 @@
         },
         {
           "fraction": 0.4103544635971194,
-          "requested_fraction": 0.41000000000000003,
+          "requested_fraction": 0.41,
           "observed_sections": 204851,
           "baseline_share": 0.4980865619485119,
           "baseline_error_pp": 1.976526689411412,
@@ -8307,7 +8309,7 @@
         },
         {
           "fraction": 0.42000781242175056,
-          "requested_fraction": 0.42000000000000004,
+          "requested_fraction": 0.42,
           "observed_sections": 209670,
           "baseline_share": 0.4983208101463032,
           "baseline_error_pp": 1.9531018696322844,
@@ -8457,7 +8459,7 @@
         },
         {
           "fraction": 0.4704420027844272,
-          "requested_fraction": 0.47000000000000003,
+          "requested_fraction": 0.47,
           "observed_sections": 234847,
           "baseline_share": 0.499908490798592,
           "baseline_error_pp": 1.794333804403403,
@@ -8487,7 +8489,7 @@
         },
         {
           "fraction": 0.48021954908304204,
-          "requested_fraction": 0.48000000000000004,
+          "requested_fraction": 0.48,
           "observed_sections": 239728,
           "baseline_share": 0.50010432191339,
           "baseline_error_pp": 1.774750692923599,
@@ -8757,7 +8759,7 @@
         },
         {
           "fraction": 0.5700023036628239,
-          "requested_fraction": 0.5700000000000001,
+          "requested_fraction": 0.57,
           "observed_sections": 284548,
           "baseline_share": 0.5041705899137824,
           "baseline_error_pp": 1.3681238928843653,
@@ -8787,7 +8789,7 @@
         },
         {
           "fraction": 0.5803126971885297,
-          "requested_fraction": 0.5800000000000001,
+          "requested_fraction": 0.58,
           "observed_sections": 289695,
           "baseline_share": 0.5044759482456317,
           "baseline_error_pp": 1.337588059699435,
@@ -9117,7 +9119,7 @@
         },
         {
           "fraction": 0.690451818391242,
-          "requested_fraction": 0.6900000000000001,
+          "requested_fraction": 0.69,
           "observed_sections": 344677,
           "baseline_share": 0.5090415784502065,
           "baseline_error_pp": 0.8810250392419561,
@@ -9147,7 +9149,7 @@
         },
         {
           "fraction": 0.7002554060956921,
-          "requested_fraction": 0.7000000000000001,
+          "requested_fraction": 0.7,
           "observed_sections": 349571,
           "baseline_share": 0.5091255264024241,
           "baseline_error_pp": 0.8726302440201894,
@@ -9177,7 +9179,7 @@
         },
         {
           "fraction": 0.7100109173586002,
-          "requested_fraction": 0.7100000000000001,
+          "requested_fraction": 0.71,
           "observed_sections": 354441,
           "baseline_share": 0.5093584515852885,
           "baseline_error_pp": 0.8493377257337564,
@@ -9507,7 +9509,7 @@
         },
         {
           "fraction": 0.8200959525645777,
-          "requested_fraction": 0.8200000000000001,
+          "requested_fraction": 0.82,
           "observed_sections": 409396,
           "baseline_share": 0.5135824095598074,
           "baseline_error_pp": 0.4269419282818654,
@@ -9537,7 +9539,7 @@
         },
         {
           "fraction": 0.8302060275838583,
-          "requested_fraction": 0.8300000000000001,
+          "requested_fraction": 0.83,
           "observed_sections": 414443,
           "baseline_share": 0.5137534202826836,
           "baseline_error_pp": 0.4098408559942479,
@@ -9567,7 +9569,7 @@
         },
         {
           "fraction": 0.8401979146843481,
-          "requested_fraction": 0.8400000000000001,
+          "requested_fraction": 0.84,
           "observed_sections": 419431,
           "baseline_share": 0.5140652987469931,
           "baseline_error_pp": 0.37865300956329007,
@@ -9867,7 +9869,7 @@
         },
         {
           "fraction": 0.9400626996925111,
-          "requested_fraction": 0.9400000000000001,
+          "requested_fraction": 0.94,
           "observed_sections": 469284,
           "baseline_share": 0.5169426610896211,
           "baseline_error_pp": 0.09091677530049802,
@@ -9897,7 +9899,7 @@
         },
         {
           "fraction": 0.9500145230917159,
-          "requested_fraction": 0.9500000000000001,
+          "requested_fraction": 0.95,
           "observed_sections": 474252,
           "baseline_share": 0.5171720450810966,
           "baseline_error_pp": 0.067978376152944,
@@ -9927,7 +9929,7 @@
         },
         {
           "fraction": 0.9600564898188119,
-          "requested_fraction": 0.9600000000000001,
+          "requested_fraction": 0.96,
           "observed_sections": 479265,
           "baseline_share": 0.5172992753404995,
           "baseline_error_pp": 0.05525535021265737,
@@ -10448,7 +10450,8 @@
         "device": "cpu",
         "lambda_region": 300000.0,
         "lambda_uf": 150000.0,
-        "lambda_turnout": 200000.0
+        "lambda_turnout": 200000.0,
+        "lambda_national": 0.0
       }
     }
   },

@@ -1,0 +1,756 @@
+{
+  "unit": "contest",
+  "metric": "mae_1_50: mean absolute error (pp) at 1%..50% of sections",
+  "default": {
+    "presidential": {
+      "metric": "mae_1_50",
+      "values_pp": {
+        "2018": {
+          "parcial": 3.0181,
+          "poststrat": 1.0188,
+          "swing": 0.7245,
+          "hierarchical": 0.7483
+        },
+        "2022": {
+          "parcial": 2.4832,
+          "poststrat": 0.4571,
+          "swing": 0.3939,
+          "hierarchical": 0.4617
+        },
+        "2026": {
+          "parcial": 1.7771,
+          "poststrat": 0.6173,
+          "swing": 0.3349,
+          "hierarchical": 0.4703
+        }
+      },
+      "ranks": {
+        "2018": {
+          "parcial": 4.0,
+          "poststrat": 3.0,
+          "swing": 1.0,
+          "hierarchical": 2.0
+        },
+        "2022": {
+          "parcial": 4.0,
+          "poststrat": 2.0,
+          "swing": 1.0,
+          "hierarchical": 3.0
+        },
+        "2026": {
+          "parcial": 4.0,
+          "poststrat": 3.0,
+          "swing": 1.0,
+          "hierarchical": 2.0
+        }
+      },
+      "mean_ranks": {
+        "parcial": 4.0,
+        "poststrat": 2.6666666666666665,
+        "swing": 1.0,
+        "hierarchical": 2.3333333333333335
+      },
+      "friedman_exact": {
+        "statistic": 8.200000000000003,
+        "p_exact": 0.017361111111111112,
+        "n": 3,
+        "k": 4,
+        "min_possible_p": 0.001736111111111111
+      },
+      "note": "n = 3: pairwise paired tests cannot reach p < 0.25; pairwise results are descriptive.",
+      "pairwise_descriptive": [
+        {
+          "a": "parcial",
+          "b": "poststrat",
+          "diff_by_year": {
+            "2018": 1.9992,
+            "2022": 2.0261,
+            "2026": 1.1598
+          },
+          "a_better_years": 0
+        },
+        {
+          "a": "parcial",
+          "b": "swing",
+          "diff_by_year": {
+            "2018": 2.2936,
+            "2022": 2.0893,
+            "2026": 1.4422
+          },
+          "a_better_years": 0
+        },
+        {
+          "a": "parcial",
+          "b": "hierarchical",
+          "diff_by_year": {
+            "2018": 2.2698,
+            "2022": 2.0215,
+            "2026": 1.3068
+          },
+          "a_better_years": 0
+        },
+        {
+          "a": "poststrat",
+          "b": "swing",
+          "diff_by_year": {
+            "2018": 0.2944,
+            "2022": 0.0632,
+            "2026": 0.2824
+          },
+          "a_better_years": 0
+        },
+        {
+          "a": "poststrat",
+          "b": "hierarchical",
+          "diff_by_year": {
+            "2018": 0.2706,
+            "2022": -0.0047,
+            "2026": 0.147
+          },
+          "a_better_years": 1
+        },
+        {
+          "a": "swing",
+          "b": "hierarchical",
+          "diff_by_year": {
+            "2018": -0.0238,
+            "2022": -0.0678,
+            "2026": -0.1354
+          },
+          "a_better_years": 3
+        }
+      ]
+    },
+    "governors": {
+      "metric": "mae_1_50",
+      "n": 32,
+      "medians_pp": {
+        "parcial": 2.1601,
+        "poststrat": 1.1178,
+        "swing": 0.706,
+        "hierarchical": 0.694
+      },
+      "friedman": {
+        "statistic": 25.137931034482747,
+        "p": 1.4448381886108093e-05,
+        "n": 32,
+        "k": 4,
+        "kendall_w": 0.26185344827586193,
+        "mean_ranks": {
+          "parcial": 3.375,
+          "poststrat": 2.625,
+          "swing": 1.891,
+          "hierarchical": 2.109
+        }
+      },
+      "pairwise": [
+        {
+          "a": "parcial",
+          "b": "poststrat",
+          "n": 32,
+          "median_a": 2.1600996509531054,
+          "median_b": 1.1177847013559106,
+          "median_diff_a_minus_b": 0.6021162279488265,
+          "a_better": 7,
+          "b_better": 25,
+          "W": 94.0,
+          "p": 0.000980085227638483,
+          "rank_biserial": 0.6439393939393939,
+          "p_holm": 0.003920340910553932
+        },
+        {
+          "a": "parcial",
+          "b": "swing",
+          "n": 32,
+          "median_a": 2.1600996509531054,
+          "median_b": 0.7059556313298025,
+          "median_diff_a_minus_b": 1.044292503871028,
+          "a_better": 6,
+          "b_better": 26,
+          "W": 58.0,
+          "p": 3.54335643351078e-05,
+          "rank_biserial": 0.7803030303030303,
+          "p_holm": 0.00021260138601064682
+        },
+        {
+          "a": "parcial",
+          "b": "hierarchical",
+          "n": 32,
+          "median_a": 2.1600996509531054,
+          "median_b": 0.6939577980059908,
+          "median_diff_a_minus_b": 1.0041028054172854,
+          "a_better": 7,
+          "b_better": 25,
+          "W": 63.0,
+          "p": 6.0301274061203e-05,
+          "rank_biserial": 0.7613636363636364,
+          "p_holm": 0.000301506370306015
+        },
+        {
+          "a": "poststrat",
+          "b": "swing",
+          "n": 32,
+          "median_a": 1.1177847013559106,
+          "median_b": 0.7059556313298025,
+          "median_diff_a_minus_b": 0.18372827092448962,
+          "a_better": 9,
+          "b_better": 23,
+          "W": 125.0,
+          "p": 0.008284066338092089,
+          "rank_biserial": 0.5265151515151515,
+          "p_holm": 0.022000021766871214
+        },
+        {
+          "a": "poststrat",
+          "b": "hierarchical",
+          "n": 32,
+          "median_a": 1.1177847013559106,
+          "median_b": 0.6939577980059908,
+          "median_diff_a_minus_b": 0.273916562866146,
+          "a_better": 10,
+          "b_better": 22,
+          "W": 123.0,
+          "p": 0.007333340588957071,
+          "rank_biserial": 0.5340909090909091,
+          "p_holm": 0.022000021766871214
+        },
+        {
+          "a": "swing",
+          "b": "hierarchical",
+          "n": 32,
+          "median_a": 0.7059556313298025,
+          "median_b": 0.6939577980059908,
+          "median_diff_a_minus_b": -0.015637036415971584,
+          "a_better": 18,
+          "b_better": 13,
+          "W": 235.0,
+          "p": 0.7989122673922153,
+          "rank_biserial": -0.05241935483870968,
+          "p_holm": 0.7989122673922153
+        }
+      ],
+      "by_year": {
+        "2018": {
+          "n": 14,
+          "medians_pp": {
+            "parcial": 1.9361,
+            "poststrat": 1.5215,
+            "swing": 1.0559,
+            "hierarchical": 1.0833
+          },
+          "friedman": {
+            "statistic": 6.514285714285705,
+            "p": 0.08910081010270003,
+            "n": 14,
+            "k": 4,
+            "kendall_w": 0.1551020408163263,
+            "mean_ranks": {
+              "parcial": 3.071,
+              "poststrat": 2.786,
+              "swing": 2.071,
+              "hierarchical": 2.071
+            }
+          }
+        },
+        "2022": {
+          "n": 12,
+          "medians_pp": {
+            "parcial": 2.6621,
+            "poststrat": 0.8458,
+            "swing": 0.527,
+            "hierarchical": 0.6376
+          },
+          "friedman": {
+            "statistic": 12.100000000000023,
+            "p": 0.007048336371561273,
+            "n": 12,
+            "k": 4,
+            "kendall_w": 0.33611111111111175,
+            "mean_ranks": {
+              "parcial": 3.5,
+              "poststrat": 2.583,
+              "swing": 1.75,
+              "hierarchical": 2.167
+            }
+          }
+        },
+        "2026": {
+          "n": 6,
+          "medians_pp": {
+            "parcial": 1.3752,
+            "poststrat": 0.7792,
+            "swing": 0.4663,
+            "hierarchical": 0.4387
+          },
+          "friedman": {
+            "statistic": 9.305084745762718,
+            "p": 0.025497945613473925,
+            "n": 6,
+            "k": 4,
+            "kendall_w": 0.5169491525423733,
+            "mean_ranks": {
+              "parcial": 3.833,
+              "poststrat": 2.333,
+              "swing": 1.75,
+              "hierarchical": 2.083
+            }
+          }
+        }
+      }
+    },
+    "secondary": {
+      "err_05": {
+        "presidential": {
+          "statistic": 7.400000000000006,
+          "p_exact": 0.03298611111111111,
+          "n": 3,
+          "k": 4,
+          "min_possible_p": 0.001736111111111111
+        },
+        "governors": {
+          "statistic": 24.66771159874607,
+          "p": 1.811844807164349e-05,
+          "n": 32,
+          "k": 4,
+          "kendall_w": 0.2569553291536049,
+          "mean_ranks": {
+            "parcial": 3.344,
+            "poststrat": 2.688,
+            "swing": 2.016,
+            "hierarchical": 1.953
+          }
+        }
+      },
+      "err_10": {
+        "presidential": {
+          "statistic": 5.800000000000004,
+          "p_exact": 0.14756944444444445,
+          "n": 3,
+          "k": 4,
+          "min_possible_p": 0.001736111111111111
+        },
+        "governors": {
+          "statistic": 14.21003134796236,
+          "p": 0.00263276602050916,
+          "n": 32,
+          "k": 4,
+          "kendall_w": 0.14802115987460793,
+          "mean_ranks": {
+            "parcial": 3.188,
+            "poststrat": 2.469,
+            "swing": 2.328,
+            "hierarchical": 2.016
+          }
+        }
+      }
+    }
+  },
+  "tuned": {
+    "presidential": {
+      "metric": "mae_1_50",
+      "values_pp": {
+        "2018": {
+          "parcial": 3.0181,
+          "poststrat": 1.0188,
+          "swing": 0.7902,
+          "hierarchical": 0.8039
+        },
+        "2022": {
+          "parcial": 2.4832,
+          "poststrat": 0.4571,
+          "swing": 0.3922,
+          "hierarchical": 0.4517
+        },
+        "2026": {
+          "parcial": 1.7771,
+          "poststrat": 0.6172,
+          "swing": 0.3312,
+          "hierarchical": 0.4047
+        }
+      },
+      "ranks": {
+        "2018": {
+          "parcial": 4.0,
+          "poststrat": 3.0,
+          "swing": 1.0,
+          "hierarchical": 2.0
+        },
+        "2022": {
+          "parcial": 4.0,
+          "poststrat": 3.0,
+          "swing": 1.0,
+          "hierarchical": 2.0
+        },
+        "2026": {
+          "parcial": 4.0,
+          "poststrat": 3.0,
+          "swing": 1.0,
+          "hierarchical": 2.0
+        }
+      },
+      "mean_ranks": {
+        "parcial": 4.0,
+        "poststrat": 3.0,
+        "swing": 1.0,
+        "hierarchical": 2.0
+      },
+      "friedman_exact": {
+        "statistic": 9.0,
+        "p_exact": 0.001736111111111111,
+        "n": 3,
+        "k": 4,
+        "min_possible_p": 0.001736111111111111
+      },
+      "note": "n = 3: pairwise paired tests cannot reach p < 0.25; pairwise results are descriptive.",
+      "pairwise_descriptive": [
+        {
+          "a": "parcial",
+          "b": "poststrat",
+          "diff_by_year": {
+            "2018": 1.9993,
+            "2022": 2.0262,
+            "2026": 1.1599
+          },
+          "a_better_years": 0
+        },
+        {
+          "a": "parcial",
+          "b": "swing",
+          "diff_by_year": {
+            "2018": 2.2279,
+            "2022": 2.0911,
+            "2026": 1.4459
+          },
+          "a_better_years": 0
+        },
+        {
+          "a": "parcial",
+          "b": "hierarchical",
+          "diff_by_year": {
+            "2018": 2.2142,
+            "2022": 2.0315,
+            "2026": 1.3724
+          },
+          "a_better_years": 0
+        },
+        {
+          "a": "poststrat",
+          "b": "swing",
+          "diff_by_year": {
+            "2018": 0.2286,
+            "2022": 0.0649,
+            "2026": 0.286
+          },
+          "a_better_years": 0
+        },
+        {
+          "a": "poststrat",
+          "b": "hierarchical",
+          "diff_by_year": {
+            "2018": 0.2149,
+            "2022": 0.0054,
+            "2026": 0.2125
+          },
+          "a_better_years": 0
+        },
+        {
+          "a": "swing",
+          "b": "hierarchical",
+          "diff_by_year": {
+            "2018": -0.0137,
+            "2022": -0.0595,
+            "2026": -0.0735
+          },
+          "a_better_years": 3
+        }
+      ]
+    },
+    "governors": {
+      "metric": "mae_1_50",
+      "n": 32,
+      "medians_pp": {
+        "parcial": 2.1601,
+        "poststrat": 1.1178,
+        "swing": 0.649,
+        "hierarchical": 0.6615
+      },
+      "friedman": {
+        "statistic": 31.237499999999955,
+        "p": 7.575840968220841e-07,
+        "n": 32,
+        "k": 4,
+        "kendall_w": 0.32539062499999954,
+        "mean_ranks": {
+          "parcial": 3.469,
+          "poststrat": 2.656,
+          "swing": 2.062,
+          "hierarchical": 1.812
+        }
+      },
+      "pairwise": [
+        {
+          "a": "parcial",
+          "b": "poststrat",
+          "n": 32,
+          "median_a": 2.1600996509531054,
+          "median_b": 1.1177572813774523,
+          "median_diff_a_minus_b": 0.6020882765819071,
+          "a_better": 7,
+          "b_better": 25,
+          "W": 94.0,
+          "p": 0.000980085227638483,
+          "rank_biserial": 0.6439393939393939,
+          "p_holm": 0.003920340910553932
+        },
+        {
+          "a": "parcial",
+          "b": "swing",
+          "n": 32,
+          "median_a": 2.1600996509531054,
+          "median_b": 0.6489825644999976,
+          "median_diff_a_minus_b": 1.203731009153316,
+          "a_better": 5,
+          "b_better": 27,
+          "W": 53.0,
+          "p": 2.0234379917383194e-05,
+          "rank_biserial": 0.7992424242424242,
+          "p_holm": 0.00010813772678375244
+        },
+        {
+          "a": "parcial",
+          "b": "hierarchical",
+          "n": 32,
+          "median_a": 2.1600996509531054,
+          "median_b": 0.6615031232290547,
+          "median_diff_a_minus_b": 1.2392881922516974,
+          "a_better": 5,
+          "b_better": 27,
+          "W": 52.0,
+          "p": 1.802295446395874e-05,
+          "rank_biserial": 0.803030303030303,
+          "p_holm": 0.00010813772678375244
+        },
+        {
+          "a": "poststrat",
+          "b": "swing",
+          "n": 32,
+          "median_a": 1.1177572813774523,
+          "median_b": 0.6489825644999976,
+          "median_diff_a_minus_b": 0.2654215850235099,
+          "a_better": 9,
+          "b_better": 23,
+          "W": 112.0,
+          "p": 0.003615216352045536,
+          "rank_biserial": 0.5757575757575758,
+          "p_holm": 0.007230432704091072
+        },
+        {
+          "a": "poststrat",
+          "b": "hierarchical",
+          "n": 32,
+          "median_a": 1.1177572813774523,
+          "median_b": 0.6615031232290547,
+          "median_diff_a_minus_b": 0.23928917135560515,
+          "a_better": 9,
+          "b_better": 23,
+          "W": 99.0,
+          "p": 0.0014367210678756237,
+          "rank_biserial": 0.625,
+          "p_holm": 0.004310163203626871
+        },
+        {
+          "a": "swing",
+          "b": "hierarchical",
+          "n": 32,
+          "median_a": 0.6489825644999976,
+          "median_b": 0.6615031232290547,
+          "median_diff_a_minus_b": 0.04709895691051036,
+          "a_better": 12,
+          "b_better": 20,
+          "W": 207.0,
+          "p": 0.2950702649541199,
+          "rank_biserial": 0.2159090909090909,
+          "p_holm": 0.2950702649541199
+        }
+      ],
+      "by_year": {
+        "2018": {
+          "n": 14,
+          "medians_pp": {
+            "parcial": 1.9361,
+            "poststrat": 1.5215,
+            "swing": 1.029,
+            "hierarchical": 0.913
+          },
+          "friedman": {
+            "statistic": 7.285714285714278,
+            "p": 0.06332769224771825,
+            "n": 14,
+            "k": 4,
+            "kendall_w": 0.17346938775510184,
+            "mean_ranks": {
+              "parcial": 3.143,
+              "poststrat": 2.714,
+              "swing": 2.214,
+              "hierarchical": 1.929
+            }
+          }
+        },
+        "2022": {
+          "n": 12,
+          "medians_pp": {
+            "parcial": 2.6621,
+            "poststrat": 0.8459,
+            "swing": 0.5637,
+            "hierarchical": 0.5819
+          },
+          "friedman": {
+            "statistic": 13.800000000000011,
+            "p": 0.003190421907797298,
+            "n": 12,
+            "k": 4,
+            "kendall_w": 0.38333333333333364,
+            "mean_ranks": {
+              "parcial": 3.583,
+              "poststrat": 2.583,
+              "swing": 2.083,
+              "hierarchical": 1.75
+            }
+          }
+        },
+        "2026": {
+          "n": 6,
+          "medians_pp": {
+            "parcial": 1.3752,
+            "poststrat": 0.7793,
+            "swing": 0.421,
+            "hierarchical": 0.3691
+          },
+          "friedman": {
+            "statistic": 13.200000000000003,
+            "p": 0.0042234636586863565,
+            "n": 6,
+            "k": 4,
+            "kendall_w": 0.7333333333333335,
+            "mean_ranks": {
+              "parcial": 4.0,
+              "poststrat": 2.667,
+              "swing": 1.667,
+              "hierarchical": 1.667
+            }
+          }
+        }
+      }
+    },
+    "secondary": {
+      "err_05": {
+        "presidential": {
+          "statistic": 7.400000000000006,
+          "p_exact": 0.03298611111111111,
+          "n": 3,
+          "k": 4,
+          "min_possible_p": 0.001736111111111111
+        },
+        "governors": {
+          "statistic": 23.549999999999955,
+          "p": 3.101035193937014e-05,
+          "n": 32,
+          "k": 4,
+          "kendall_w": 0.24531249999999952,
+          "mean_ranks": {
+            "parcial": 3.312,
+            "poststrat": 2.688,
+            "swing": 2.125,
+            "hierarchical": 1.875
+          }
+        }
+      },
+      "err_10": {
+        "presidential": {
+          "statistic": 5.800000000000004,
+          "p_exact": 0.14756944444444445,
+          "n": 3,
+          "k": 4,
+          "min_possible_p": 0.001736111111111111
+        },
+        "governors": {
+          "statistic": 15.412499999999966,
+          "p": 0.001496011088022222,
+          "n": 32,
+          "k": 4,
+          "kendall_w": 0.16054687499999964,
+          "mean_ranks": {
+            "parcial": 3.219,
+            "poststrat": 2.469,
+            "swing": 2.312,
+            "hierarchical": 2.0
+          }
+        }
+      }
+    }
+  },
+  "tuning_effect_governors": [
+    {
+      "method": "poststrat",
+      "n": 32,
+      "median_default": 1.1177847013559106,
+      "median_tuned": 1.1177572813774523,
+      "median_diff_tuned_minus_default": -9.511693441779934e-06,
+      "tuned_better": 18,
+      "default_better": 14,
+      "p_wilcoxon": 0.8609301364049315
+    },
+    {
+      "method": "swing",
+      "n": 32,
+      "median_default": 0.7059556313298025,
+      "median_tuned": 0.6489825644999976,
+      "median_diff_tuned_minus_default": -0.00864353767402018,
+      "tuned_better": 19,
+      "default_better": 13,
+      "p_wilcoxon": 0.637883335351944
+    },
+    {
+      "method": "hierarchical",
+      "n": 32,
+      "median_default": 0.6939577980059908,
+      "median_tuned": 0.6615031232290547,
+      "median_diff_tuned_minus_default": -0.03957682590487005,
+      "tuned_better": 18,
+      "default_better": 14,
+      "p_wilcoxon": 0.39995870366692543
+    }
+  ],
+  "tuning_effect_presidential": [
+    {
+      "method": "poststrat",
+      "n": 3,
+      "median_default": 0.6172917110970277,
+      "median_tuned": 0.6172326018295768,
+      "median_diff_tuned_minus_default": -5.91092674508964e-05,
+      "tuned_better": 3,
+      "default_better": 0,
+      "p_wilcoxon": null
+    },
+    {
+      "method": "swing",
+      "n": 3,
+      "median_default": 0.39390052619896,
+      "median_tuned": 0.3921642276724582,
+      "median_diff_tuned_minus_default": -0.0017362985265018116,
+      "tuned_better": 2,
+      "default_better": 1,
+      "p_wilcoxon": null
+    },
+    {
+      "method": "hierarchical",
+      "n": 3,
+      "median_default": 0.47028757837136026,
+      "median_tuned": 0.45169286850066087,
+      "median_diff_tuned_minus_default": -0.010045186335729428,
+      "tuned_better": 2,
+      "default_better": 1,
+      "p_wilcoxon": null
+    }
+  ]
+}

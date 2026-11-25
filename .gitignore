@@ -88,6 +88,16 @@
 !/reports/governadores-20261125/*/marcos.csv
 !/reports/governadores-20261125/*/convergencia.csv
 
+!/reports/ajuste-20261125/
+!/reports/ajuste-20261125/grid.parquet
+!/reports/ajuste-20261125/selection.json
+!/reports/ajuste-20261125/governadores/
+!/reports/ajuste-20261125/governadores/projections.parquet
+!/reports/ajuste-20261125/presidente/
+!/reports/ajuste-20261125/presidente/projections.parquet
+!/reports/ajuste-20261125/testes/
+!/reports/ajuste-20261125/testes/*
+
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -104,3 +114,8 @@ node_modules/
 *.tmp
 *.swp
 .DS_Store
+
+!/notebooks/
+/notebooks/*
+!/notebooks/boosting.ipynb
+!/notebooks/requirements.txt
