@@ -107,6 +107,9 @@
 !/reports/interpretabilidade-20261125/*.parquet
 !/reports/interpretabilidade-20261125/*.png
 
+!/reports/figuras/
+!/reports/figuras/*
+
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -127,5 +130,5 @@ node_modules/
 
 !/notebooks/
 /notebooks/*
-!/notebooks/boosting.ipynb
+!/notebooks/experimento.ipynb
 !/notebooks/requirements.txt

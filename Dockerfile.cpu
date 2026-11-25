@@ -5,6 +5,8 @@ ENV PATH="/opt/venv/bin:${PATH}" \
     PIP_DISABLE_PIP_VERSION_CHECK=1
 RUN python -m venv /opt/venv
 COPY requirements-reproduce.txt requirements-torch-cpu.txt /tmp/requirements/
+COPY notebooks/requirements.txt /tmp/requirements/requirements-notebook.txt
 RUN pip install --no-cache-dir -r /tmp/requirements/requirements-reproduce.txt \
-    -r /tmp/requirements/requirements-torch-cpu.txt
+    -r /tmp/requirements/requirements-torch-cpu.txt \
+    -r /tmp/requirements/requirements-notebook.txt
 WORKDIR /workspace

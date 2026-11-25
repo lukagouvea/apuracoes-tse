@@ -1,4 +1,4 @@
-# Extras do notebook, para instalar no ambiente Python do projeto com PyTorch.
+# Extras para executar notebooks/experimento.ipynb (instalados também pelo Dockerfile.cpu).
 scikit-learn==1.8.0
 matplotlib==3.10.9
 jupyterlab==4.5.7

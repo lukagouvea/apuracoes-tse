@@ -7,7 +7,7 @@ Usage:
       --tuned reports/ajuste-20261125 --boosting reports/boosting-20261125 \
       --output reports/ajuste-20261125/testes
 
-With --boosting (projections exported by notebooks/boosting.ipynb), the tuned
+With --boosting (projections recorded from section 6 of notebooks/experimento.ipynb), the tuned
 comparison has five approaches; the default-penalty comparison keeps four.
 
 Writes testes.json (everything), metricas_presidente.csv, metricas_governadores.csv,
