@@ -1,0 +1,33 @@
+{
+  "generator": "scripts/build_artigo.py",
+  "sources": {
+    "reports/ajuste-20261125/presidente/projections.parquet": "5d3b7529f395a975a82e62d1f210f5f8cc923038f4ccad0e3866c2cd4232882a",
+    "reports/ajuste-20261125/governadores/projections.parquet": "0ad892770760709845acc663bd0eb423fb39cd46d31a238fe5e59dcfaa4baee7",
+    "reports/boosting-20261125/projections.parquet": "4e7cf802db8621497bdb305e9d6d5395a25fce55f2344ec87daf36ef6c0331ae",
+    "reports/governadores-20261125/historical/projections.parquet": "ab2ee3f280a66db9e600db579670a3550b8e7113136bf068c9efad68f2c60627",
+    "reports/governadores-20261125/permutacoes-500/resumo.parquet": "337ec19363a0b9cf60a1b7d4f044c7c2bf7dbc47a18df4219ed1589bf66f3286",
+    "reports/governadores-20261125/permutacoes-500/replicas.parquet": "ca0f71d0144a2eb947c9a2449b7980a2ef3d04bc80020733d33e2a911d0c6946",
+    "reports/ajuste-20261125/selection.json": "038f3b24a035bca078188ea05df8930f41cd17afca74125df8080d419849eba2",
+    "reports/boosting-20261125/selection.json": "3c673e3c2de2f8bc3cb86db8c8fdc443d435b7d1a7c4c28709fa018872fa6fb0"
+  },
+  "artifacts": {
+    "figuras/fig01_ordem_chegada.pdf": "6141d7ba2fe7c5e88e02c2dafa7c121024d4b3582bf99bed495484d99593ee2a",
+    "figuras/fig01_ordem_chegada.png": "967c7dd9e194068343a047029af94f2108c8f58fd948ad0d7a5c0f5e41ab671e",
+    "figuras/fig02_ganho_mae.pdf": "59bb275ee17f2d1578ab27fdbb0795e3f3c623014e58555a73ac0173184f8459",
+    "figuras/fig02_ganho_mae.png": "c8c09f8b588c7b2915347048d274bc93e842655e2a299dc5845862d14bd2717c",
+    "figuras/fig03_convergencia_sustentada.pdf": "599d28fc5e371a63ad8d086725f38da84f94320f20e154f1108db55aa30ba619",
+    "figuras/fig03_convergencia_sustentada.png": "78d493d1490b2be5b4812227c969909db12896fbb07c6c2ad5995873b91631e4",
+    "tabelas/convergencia_por_disputa.csv": "5d282f2cc45f8151fcc5f2cd69bfd3157e0771aa18742508ad26e3c7f9a490fa",
+    "tabelas/permutacoes_ordem_governadores.csv": "3c1246fdbcc90f6c7cf301071b3cb532314b804f89f02bc27fff2dbe0ffaacaa",
+    "tabelas/tab01_recorte.csv": "2becd899c4b1cb8919f58ba1ddc8f95263b776fed3f5ab333e274f4fa036e789",
+    "tabelas/tab01_recorte.tex": "8ac8d37db032fad5bdc3b0a36231c2f4df441247f5132e8e42a2f31db6336f23",
+    "tabelas/tab02_resultados_presidenciais.csv": "a853810eb646220b882561cc6a81b19ce2c667e41a5fd4f91f439294b69a3050",
+    "tabelas/tab02_resultados_presidenciais.tex": "020bba4bf0385b1e34f29f611c8c89d4708fa263ab26d29a5a6001c759465c36",
+    "tabelas/tab03_resultados_governadores.csv": "65672b8f706fcd8a60f4b655a8eeb2d9aefd5ba3ba3f8cb80697c39041d28799",
+    "tabelas/tab03_resultados_governadores.tex": "33b21fe99e7a9d82f1cf62b08e113519dd6504b4f5b3bc1bed68a2ca4e0ee3f3",
+    "tabelas/tab04_comparacao_estatistica.csv": "0725aa7ddd892aeb45da5a83fdc0c7a261fbaffe26a9e6c929e20d77213ec65d",
+    "tabelas/tab04_comparacao_estatistica.tex": "f281c6a1b77418d9786d4aa7f0d603692bf02793ccfb01e8319f9541ce35c0b1",
+    "tabelas/tab05_hiperparametros.csv": "7a21032f5cbe80e506b8d03f5c3d63be90dcc46ed10070b015eeaeb8ef3f32cf",
+    "tabelas/tab05_hiperparametros.tex": "53fbb0f22cdf29cf6d52ae750a6a0f0bd57504036e3d5fe6e303b7aa2645d42d"
+  }
+}

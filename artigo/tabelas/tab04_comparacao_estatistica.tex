@@ -1,0 +1,26 @@
+% Gerado por scripts/build_artigo.py.
+\begin{table}[t]
+\centering
+\caption{Wilcoxon bilateral para o MAE nas 32 disputas estaduais.
+\(\Delta\) é a mediana das diferenças de MAE \(A-B\).
+As contagens indicam quantas disputas tiveram MAE menor com \(A\) e com \(B\), nessa ordem.
+Em negrito, \(p<0{,}01\) após correção de Holm para os dez pares.}
+\label{tab:comparacao-estatistica}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Par (\(A\times B\)) & \(\Delta\) (p.p.) & Melhor em \(A/B\) & \(p\) (Holm) \\
+\midrule
+Parcial \(\times\) Pós-estrat. & 0,60 & 7 / 25 & \textbf{0,007} \\
+Parcial \(\times\) Swing & 1,20 & 5 / 27 & \textbf{\textless{} 0,001} \\
+Parcial \(\times\) Hierárquico & 1,24 & 5 / 27 & \textbf{\textless{} 0,001} \\
+Parcial \(\times\) Boosting & 1,19 & 7 / 25 & \textbf{0,001} \\
+Pós-estrat. \(\times\) Swing & 0,27 & 9 / 23 & 0,018 \\
+Pós-estrat. \(\times\) Hierárquico & 0,24 & 9 / 23 & \textbf{0,009} \\
+Pós-estrat. \(\times\) Boosting & 0,13 & 11 / 21 & 0,107 \\
+Swing \(\times\) Hierárquico & 0,05 & 12 / 20 & 0,295 \\
+Swing \(\times\) Boosting & \ensuremath{-}0,05 & 20 / 12 & 0,109 \\
+Hierárquico \(\times\) Boosting & \ensuremath{-}0,17 & 20 / 12 & 0,078 \\
+\bottomrule
+\end{tabular}
+\end{table}

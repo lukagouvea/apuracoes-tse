@@ -47,6 +47,14 @@ O comando gera `entrega/INF425_projecao_eleitoral.zip`, que fica fora do Git. De
 
 Os brutos do TSE e os `votes.parquet` intermediários ficam de fora. O notebook roda nos modos `resultados` e `replays` só com `dados/processed/`: entre em `codigo/` e passe `TSE_DATA_ROOT=../dados`. Sem os zips brutos, a referência do 1º turno é conferida apenas pelo hash do Parquet.
 
+### Material pronto para o artigo (`artigo/`)
+
+```bash
+./scripts/cpu.sh --read-only scripts/build_artigo.py
+```
+
+Gera em [`artigo/`](artigo/README.md) três figuras (PDF vetorial e PNG a 300 dpi), cinco tabelas (LaTeX e CSV) e os marcos de convergência por disputa. O gerador usa os resultados registrados em `reports/`. O [artigo compilado](artigo/artigo.pdf) e o código LaTeX estão no mesmo diretório.
+
 ## Abrir as páginas prontas
 
 Abra [index.html](index.html), a página central do experimento, com acesso aos resultados, explicação dos métodos, implementação e reprodução. Ela e as quatro páginas abaixo funcionam offline, sem instalar Python nem baixar os dados.
@@ -93,7 +101,7 @@ cp .env.example .env
 ./scripts/cpu.sh --read-only -m unittest discover -s tests -v
 ```
 
-[Dockerfile.cpu](Dockerfile.cpu) fixa a imagem Python por digest. [requirements-reproduce.txt](requirements-reproduce.txt) fixa as dependências; [requirements-torch-cpu.txt](requirements-torch-cpu.txt) contém URL e SHA-256 do wheel oficial do Torch CPU. Esse wheel foi validado com os 59 testes existentes na montagem do ambiente e com as 927 projeções, sem diferença numérica em relação às originais. A construção completa do Dockerfile CPU ainda não foi executada nesta máquina.
+[Dockerfile.cpu](Dockerfile.cpu) fixa a imagem Python por digest. [requirements-reproduce.txt](requirements-reproduce.txt) fixa as dependências; [requirements-torch-cpu.txt](requirements-torch-cpu.txt) contém URL e SHA-256 do wheel oficial do Torch CPU. A imagem construída foi validada com os 84 testes automatizados, com as 927 projeções (sem diferença numérica em relação às originais) e com a execução de ponta a ponta do notebook a partir do pacote de entrega.
 
 [compose.cpu.yaml](compose.cpu.yaml) usa `runc`, não expõe GPU e limita os replays a duas CPUs, duas threads e 2 GiB de RAM. A preparação no serviço `tools` tem limite de 6 GiB de RAM e 8 GiB contando swap; recomenda-se uma máquina com pelo menos 8 GiB de RAM para essa etapa. O serviço `experiment` mantém o limite de 2 GiB. O wrapper aplica seu UID/GID. Dentro do container, o projeto está em `/workspace` e o dataset em `/data/tse`.
 
@@ -249,9 +257,9 @@ Resultados registrados em [`reports/ajuste-20261125`](reports/ajuste-20261125): 
 
 Principais resultados (erro absoluto médio de 1% a 50%, λ ajustados):
 
-O competidor não linear (gradient boosting do scikit-learn, mesmas covariáveis, profundidade e número de árvores escolhidos deixando um ano de fora) está na seção 6 de [`notebooks/experimento.ipynb`](notebooks/experimento.ipynb). As projeções registradas ficam em `reports/boosting-20261125/projections.parquet`, que o notebook recalcula e confere a cada execução; o script de testes as inclui automaticamente.
+O gradient boosting usa as mesmas covariáveis do swing. A profundidade e o número de árvores são escolhidos pelo MAE de 1% a 50%, deixando um ano de fora. O replay usa esses parâmetros até 100% das seções nas 35 disputas. O [notebook](notebooks/experimento.ipynb) recalcula e confere as projeções registradas em `reports/boosting-20261125/projections.parquet`. O script de testes usa os marcos de 1% a 50% e o [CSV de convergência por disputa](artigo/tabelas/convergencia_por_disputa.csv) registra a convergência sustentada até o fim.
 
-- **Governadores (n = 32):** medianas de 2,16 p.p. (parcial), 1,12 (pós-estratificação), 0,65 (swing), 0,66 (hierárquico) e 0,77 (boosting). Friedman: p < 0,001 (W = 0,27). Com correção de Holm nos dez pares, a parcial é pior que os quatro modelos (p ≤ 0,007) e a pós-estratificação é pior que swing e hierárquico (p = 0,018 e 0,009). Swing, hierárquico e boosting não diferem entre si (p de Holm entre 0,08 e 0,30); o boosting tem mediana 0,12 a 0,17 p.p. maior que os lineares.
+- **Governadores (n = 32):** medianas de 2,16 p.p. (parcial), 1,12 (pós-estratificação), 0,65 (swing), 0,66 (hierárquico) e 0,77 (boosting). Friedman: p < 0,001 (W = 0,27). Com correção de Holm nos dez pares e nível de 1%, os quatro modelos tiveram MAE menor que a parcial (p ≤ 0,007), e o hierárquico teve MAE menor que a pós-estratificação (p = 0,009). As comparações entre swing, hierárquico e boosting tiveram p ajustado entre 0,078 e 0,295.
 - **Nível conservador (médias anuais de governador, n = 3):** Friedman exato p < 0,001; o ranking global se repete nos três anos.
 - **Presidente (n = 3):** o swing tem o menor erro nos três anos; Friedman exato com cinco abordagens p = 0,004. Comparações dois a dois são só descritivas.
 - **Sensibilidade:** a penalidade de comparecimento quase não altera o erro (cerca de 10⁻⁴ p.p.). A penalidade nacional/estadual nova é a que importa: em RR 2018, com 1% das seções, o erro do swing cai de 26,1 para 0,8 p.p. Fora da amostra, o ajuste reduz o critério nos três anos para swing e hierárquico, mas a melhora por disputa não é significativa (Wilcoxon p = 0,64 e 0,40).

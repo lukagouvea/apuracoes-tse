@@ -1,0 +1,219 @@
+\documentclass[preprint,journal]{vgtc}
+
+\usepackage{mathptmx}
+\usepackage{times}
+\input{../../preambulo_sugerido.tex}
+\usepackage[brazil]{babel}
+\usepackage{balance}
+\usepackage{needspace}
+\graphicspath{{../../figuras/}}
+
+\usepackage[bookmarks,linkcolor=black]{hyperref}
+\hypersetup{
+  pdfauthor = {Gabriel Campos Moreira Fernandes; Luka Emanuell Freitas de Souza Gouvea},
+  pdftitle = {Erro e convergência na projeção de segundos turnos},
+  pdfsubject = {Projeção eleitoral em tempo real},
+  pdfkeywords = {Projeção eleitoral, ordem de apuração, convergência sustentada, regularização hierárquica},
+  colorlinks=true,
+  linkcolor= black,
+  citecolor= black,
+  pageanchor=true,
+  urlcolor = black,
+  plainpages = false,
+  linktocpage
+}
+
+\onlineid{0}
+\preprinttext{}
+\setlength{\dbltextfloatsep}{10pt plus 2pt minus 2pt}
+
+\vgtccategory{Research}
+
+\vgtcinsertpkg
+
+\title{Erro e convergência na projeção de segundos turnos}
+
+\author{Gabriel Campos Moreira Fernandes - 105461 \\ Luka Emanuell Freitas de Souza Gouvêa - 96832}
+\authorfooter{
+\item Gabriel Campos Moreira Fernandes --- E-mail: gabriel.fernandes1@ufv.br.
+\item Luka Emanuell Freitas de Souza Gouvêa --- E-mail: luka.gouvea@ufv.br.
+}
+
+\abstract{Que fração das seções eleitorais precisa ser apurada para que uma projeção permaneça próxima do resultado final? Reconstruímos a chegada oficial dos boletins de urna em três segundos turnos presidenciais e 32 de governador no Brasil (2018, 2022 e 2026), comparando a parcial simples com quatro estimadores que usam o primeiro turno do mesmo ano como referência (Pós-estratificação, Swing, Hierárquico e Boosting) sob ajuste \textit{leave-one-year-out}. Em relação a 500 permutações aleatórias por disputa estadual, a ordem real elevou o erro mediano da parcial de 0,19 para 2,16 pontos percentuais (p.p.), superando o percentil 97,5\% do controle aleatório nas 32 disputas. Os modelos reduziram significativamente esse viés, com medianas estaduais de erro absoluto médio entre 1\% e 50\% das seções de 0,65 p.p. (Swing), 0,66 p.p. (Hierárquico) e 0,77 p.p. (Boosting), embora percam para a parcial em 15,6\% a 21,9\% dos estados quando a parcial já nasce quase sem viés ou sob forte heterogeneidade espacial na migração de votos de candidatos eliminados. Para a tolerância de 0,5 p.p., as medianas estaduais de convergência sustentada foram de 38,5\% das seções no Hierárquico, 46,5\% no Boosting e 47,0\% no Swing, contra 75,5\% na parcial.}
+
+\keywords{Projeção eleitoral, ordem de apuração, convergência sustentada, regressão hierárquica, regularização}
+
+\CCScatlist{
+ \CCScat{G.3}{Probability and Statistics}{Statistical computing}{Nonparametric statistics};
+ \CCScat{I.2.6}{Artificial Intelligence}{Learning}{Parameter learning}
+}
+
+\begin{document}
+
+\firstsection{Introdução}
+
+\maketitle
+As seções eleitorais não são apuradas como uma amostra aleatória simples do eleitorado. Diferenças de fuso horário, infraestrutura de transmissão e porte demográfico fazem com que as primeiras urnas venham de localidades com perfil distinto das que chegam mais tarde, afastando a proporção acumulada de votos válidos do resultado final. Estimar os votos ainda pendentes com apoio nos resultados do primeiro turno do mesmo ano é uma estratégia direta para corrigir esse viés de seleção temporal. Neste trabalho, quantificamos quanto quatro abordagens de projeção reduzem o erro na primeira metade da apuração, em que ponto atingem convergência sustentada até a totalização completa e sob quais condições estruturais elas falham ou exibem sensibilidade ao limiar de tolerância.
+
+\subsection{Ordem de chegada}
+
+Para isolar o viés induzido pela sequência real de recebimento dos boletins de urna (BUs), comparamos o erro absoluto médio (MAE) da parcial simples entre 1\% e 50\% das seções na ordem histórica com uma distribuição nula de Monte Carlo formada por 500 permutações independentes das seções em cada uma das 32 disputas estaduais. Na ordem real, o MAE mediano entre as disputas foi de 2,16 pontos percentuais (p.p.), contra 0,19 p.p. na mediana das medianas por disputa sob ordem aleatória (razão mediana de 8,2 vezes). A Figura~\ref{fig:ordem-chegada} mostra que o MAE real superou o limite superior do intervalo empírico de 95\% (percentis 2,5\% a 97,5\%) das 500 permutações em todas as 32 disputas (\(p \le 0{,}018\) em todos os casos, sendo \(p = 0{,}002\) em 28 delas, nas quais nenhuma das 500 permutações atingiu o erro observado na apuração real).
+
+\begin{figure}[!b]
+\centering
+\includegraphics[width=\columnwidth]{fig01_ordem_chegada.pdf}
+\caption{MAE da parcial simples entre 1\% e 50\% das seções na ordem real versus a distribuição em 500 permutações aleatórias por disputa de governador (escala logarítmica). Cada ponto indica a mediana das 500 permutações e o traço horizontal abrange o intervalo empírico de 95\% (percentis 2,5\% a 97,5\%). Acima da diagonal tracejada, a ordem real produz erro maior que o controle aleatório.}
+\label{fig:ordem-chegada}
+\end{figure}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig02_ganho_mae.pdf}
+\caption{Redução do MAE (1\% a 50\% das seções) em relação à parcial simples nas 32 disputas de governador. Cada ponto representa uma disputa e o losango marca a mediana da diferença pareada. À direita de zero, o modelo obteve MAE menor que a parcial; à esquerda, piorou. As contagens à direita indicam o número de vitórias sobre a parcial em 32 disputas.}
+\label{fig:ganho-mae}
+\end{figure*}
+
+\subsection{Trabalhos relacionados}
+
+A literatura estatística de projeção na noite eleitoral parte do reconhecimento de que as urnas apuradas formam amostras sequenciais altamente não aleatórias. Bernardo e Girón~\cite{10.1093/oso/9780198522669.003.0004} propuseram um modelo bayesiano hierárquico multivariado e robusto que combina histórico por seção com pesquisas prévias para antecipar resultados sob pequena fração apurada e erros de transmissão. Pavía-Miralles~\cite{Pavía-Miralles01122005} modelou a consistência territorial entre eleições consecutivas para atualizar sequencialmente previsões a partir de amostras enviesadas nas Cortes Valencianas, enquanto Pavía, Larraz e Montero~\cite{Pavía01092008} incorporaram dependência espacial e espaço-temporal via krigagem e cokrigagem, superando preditores baseados apenas no histórico quando mais de 5\% dos votos haviam sido apurados nos pleitos estudados.
+
+Mendoza e Nieto-Barajas~\cite{mendoza2016} descreveram a análise bayesiana das contagens rápidas oficiais nas presidenciais mexicanas de 2006 e 2012, baseadas em amostras aleatórias de seções eleitorais. Foley e Stewart~\cite{foley2020} documentaram o \textit{blue shift} na apuração norte-americana e associaram a tendência de os votos contados após o dia da eleição favorecerem candidatos democratas ao perfil partidário de cada estado. Para a cobertura em tempo real, Cherian e Bronner~\cite{cherian2020} detalharam como o \textit{Washington Post} combinou resultados históricos por condado e covariáveis demográficas em uma regressão quantílica para estimar votos pendentes e construir intervalos de predição. Han, Gelman e Vehtari~\cite{han2025} propuseram amostragem sequencial de meta-posteriores para analisar em tempo real a sensibilidade a mudanças nos dados, nas distribuições a priori e nos hiperparâmetros sem reajustar o modelo a cada cenário. Neste estudo, avaliamos estimadores analíticos regularizados e baseados em árvores ao longo da trajetória completa até 100\% das seções em 35 segundos turnos brasileiros com cronologia auditada.
+
+\subsection{Implementações de referência}
+
+No ciclo eleitoral brasileiro de 2026, diferentes iniciativas independentes divulgaram projeções em tempo real durante a apuração. Rodrigo Mahlmeister desenvolveu a projeção publicada pelo jornal \textit{O Estado de S. Paulo} (\textit{Estadão}). O modelo estimava os votos nas seções ainda não apuradas a partir das mudanças observadas nas seções já apuradas em relação ao segundo turno de 2022 e ao primeiro turno de 2026~\cite{estadao2026projecao}. A Mattecca~\cite{mattecca2026} oferece uma plataforma própria de apuração e projeção em tempo real. Gallo~\cite{joaogallogithub} publicou no GitHub uma implementação em Python inspirada na projeção de Mahlmeister, com regressão de \textit{swing} por local de votação e regularização hierárquica. Neste trabalho, reconstruímos independentemente o pipeline em PyTorch e scikit-learn para múltiplas eleições e cargos estaduais (2018, 2022 e 2026), impondo isolamento estrito contra vazamento dos votos pendentes, acrescentando regularização Ridge de topo em direção ao primeiro turno (\(\lambda_{\text{nac}}\)), ajuste \textit{leave-one-year-out} e um competidor não linear por \textit{gradient boosting}.
+
+\section{Materiais e métodos}
+
+\subsection{Ambiente computacional}
+
+O ambiente de reprodução é definido em \texttt{Dockerfile.cpu} e \texttt{compose.cpu.yaml}. O contêiner Docker para Linux x86-64 fixa Python 3.12.16, PyTorch 2.12.0+cpu e scikit-learn 1.8.0 para o Boosting. O serviço de experimentos é executado em CPU com limite de duas CPUs e 2 GiB de RAM.
+
+\subsection{Dados e reconstrução da apuração}
+
+Avaliamos todos os segundos turnos para presidente e governador de 2018, 2022 e 2026 disponíveis nos \href{https://dadosabertos.tse.jus.br/group/resultados}{dados abertos do Tribunal Superior Eleitoral} (Tabela~\ref{tab:recorte}). Cada seção eleitoral ingressa na reconstrução pelo horário oficial de recebimento de seu BU (obtido dos arquivos de BU em 2022 e 2026 e do campo \texttt{DT\_RECEBIMENTO\_BU\_HOR\_TSE} do detalhe por seção em 2018). Seções com o mesmo carimbo de tempo entram simultaneamente em lote; por isso, a fração efetiva de seções reveladas pode superar ligeiramente o marco definido.
+
+\input{../../tabelas/tab01_recorte.tex}
+
+Em cada ponto de avaliação (\textit{snapshot}), os votos revelados são agregados por unidade geográfica \(i \in \{1, \dots, U\}\): o município em quase todas as disputas e a zona eleitoral no segundo turno para governador do Distrito Federal. A referência histórica provém exclusivamente do primeiro turno completo do mesmo ano e cargo. Para cada unidade \(i\), sejam \(A_{1,i}\) e \(B_{1,i}\) os votos válidos dos dois finalistas no primeiro turno, \(V_{1,i}\) o total de votos válidos do primeiro turno (incluindo candidatos eliminados) e \(N_{1,i}\) o número de seções do primeiro turno. Definimos a preferência histórica condicional entre os finalistas como \(p_i^{\text{ref}} = A_{1,i}/(A_{1,i}+B_{1,i})\) e a densidade histórica de votos válidos por seção como \(h_i = V_{1,i}/N_{1,i}\) (aplicando \textit{fallback} estadual e nacional apenas em unidades sem par ou sem votos dos finalistas).
+
+\subsection{Formalização dos modelos e hiperparâmetros}
+
+No \textit{snapshot} corrente, cada unidade \(i\) possui \(N_i\) seções no universo do segundo turno, \(n_i \le N_i\) seções já observadas e contagens observadas \(a_i\) e \(b_i\) para os finalistas \(A\) e \(B\), com válidos observados \(w_i = a_i + b_i\). A parcial simples é dada diretamente por \(p_A^{\text{parc}} = \sum_i a_i / \sum_i w_i\).
+
+Os quatro modelos preservam os votos já observados e decompõem o problema nos votos pendentes: estimam (i)~o volume de votos válidos restantes \(\widehat{R}_i\) em cada unidade e (ii)~a proporção \(\widehat{s}_i \in [0, 1]\) atribuída ao finalista \(A\) nesse volume. Seja \(M\) o conjunto de unidades pareadas com o primeiro turno que já contam com ao menos uma seção observada (\(n_i > 0\)). O fator global suavizado de comparecimento \(r\) e o volume pendente \(\widehat{R}_i\) são compartilhados por todos os modelos:
+\begin{equation}
+r = \frac{\sum_{i \in M} w_i + \lambda_t}{\sum_{i \in M} h_i n_i + \lambda_t}, \qquad
+\widehat{R}_i = (N_i - n_i)\, h_i\, r,
+\label{eq:volume}
+\end{equation}
+onde \(\lambda_t \ge 0\) é uma penalidade em votos-equivalentes que contrai \(r\) para \(1\) no início da apuração. Dada a estimativa local \(\widehat{s}_i\), os totais projetados são \(\widehat{V}_A = \sum_i (a_i + \widehat{s}_i \widehat{R}_i)\) e \(\widehat{V}_B = \sum_i [b_i + (1 - \widehat{s}_i)\widehat{R}_i]\), resultando na proporção projetada:
+\begin{equation}
+\widehat{p}_A = \frac{\sum_i a_i + \sum_i \widehat{s}_i \widehat{R}_i}{\sum_i w_i + \sum_i \widehat{R}_i}.
+\label{eq:agregacao}
+\end{equation}
+Quando \(n_i = N_i\) em todas as unidades (\(100\%\) das seções), \(\widehat{R}_i = 0\) e \(\widehat{p}_A\) reproduz exatamente o resultado oficial. As quatro abordagens distinguem-se pela definição de \(\widehat{s}_i\):
+
+\paragraph{Pós-estratificação.} Utiliza a própria parcial da unidade quando há votos válidos observados e recorre ao estrato geográfico inferior \(\ell(i)\) (UF na presidencial; região geográfica imediata do IBGE nas estaduais) quando \(w_i = 0\):
+\begin{equation}
+\widehat{s}_i =
+\begin{cases}
+a_i / w_i, & \text{se } w_i > 0, \\
+\sum_{j \in \ell(i)} a_j \big/ \sum_{j \in \ell(i)} w_j, & \text{se } w_i = 0 \text{ e } \sum_{j \in \ell(i)} w_j > 0, \\
+p_0, & \text{caso contrário,}
+\end{cases}
+\label{eq:poststrat}
+\end{equation}
+em que \(p_0\) é a parcial global observada (ou a média histórica ponderada \(\sum_j p_j^{\text{ref}} h_j N_j / \sum_j h_j N_j\) antes do primeiro voto válido).
+
+\paragraph{Swing.} Modela o deslocamento entre turnos \(y_i = a_i / w_i - p_i^{\text{ref}}\) nas unidades de treino \(T = \{i \in M : w_i > 0\}\). Para cada unidade \(i\), constrói-se o vetor \(x_i = [1,\, z(p_i^{\text{ref}}),\, z(\log_{10} \max(V_{1,i}, 1))]^\top\), onde a padronização \(z(\cdot)\) usa média e desvio-padrão ponderados por \(h_i N_i\) (dependendo apenas da referência e da estrutura de seções, sem vazamento futuro). Ajusta-se uma regressão ponderada com penalização Ridge \(\lambda_{\text{nac}} \ge 0\) em direção a \textit{swing} zero:
+\begin{equation}
+\widehat{\beta}_0 = \arg\min_{\beta \in \mathbb{R}^3} \sum_{i \in T} w_i (y_i - x_i^\top \beta)^2 + \lambda_{\text{nac}} \|\beta\|_2^2,
+\label{eq:swing}
+\end{equation}
+usando pseudoinversa ponderada quando \(\lambda_{\text{nac}} = 0\) e \(\widehat{\beta}_0 = \mathbf{0}\) se \(T = \varnothing\). A proporção pendente prevista é \(\widehat{s}_i = \operatorname{clip}(p_i^{\text{ref}} + x_i^\top \widehat{\beta}_0,\, 0, 1)\).
+
+\paragraph{Hierárquico.} Estende o Swing a uma árvore geográfica de dois níveis abaixo do ajuste global \(\widehat{\beta}_0\): nível superior \(u\) (macrorregião na presidencial; região intermediária do IBGE nas estaduais, com penalidade \(\lambda_u\)) e nível inferior \(\ell\) (UF na presidencial; região imediata nas estaduais, com penalidade \(\lambda_\ell\)). Para cada grupo \(g\) com pai \(\pi(g)\), resolve-se:
+\begin{equation}
+\widehat{\beta}_g = \arg\min_{\beta \in \mathbb{R}^3} \sum_{i \in T \cap g} w_i (y_i - x_i^\top \beta)^2 + \lambda_g \|\beta - \widehat{\beta}_{\pi(g)}\|_2^2,
+\label{eq:hierarchical}
+\end{equation}
+cuja solução linear fechada é \((X_g^\top W_g X_g + \lambda_g I_3)\widehat{\beta}_g = X_g^\top W_g y_g + \lambda_g \widehat{\beta}_{\pi(g)}\) (herdando \(\widehat{\beta}_g = \widehat{\beta}_{\pi(g)}\) quando \(T \cap g = \varnothing\)). Cada unidade é projetada pelos coeficientes de seu estrato inferior: \(\widehat{s}_i = \operatorname{clip}(p_i^{\text{ref}} + x_i^\top \widehat{\beta}_{\ell(i)},\, 0, 1)\).
+
+\paragraph{Boosting.} Substitui o preditor linear \(x_i^\top \widehat{\beta}\) por um conjunto aditivo de \(K\) árvores de regressão de profundidade máxima \(d\), \(\widehat{\delta}(z_i) = \sum_{k=1}^{K} \eta\, \tau_k(z_i)\), ajustado sobre \(z_i = [p_i^{\text{ref}},\, \log_{10} \max(V_{1,i}, 1)]^\top\) com perda quadrática ponderada por \(w_i\) nas unidades de \(T\) (taxa de aprendizado fixa \(\eta = 0{,}1\), mínimo de \(5\) unidades por folha e fator de comparecimento com \(m_t = 1\)). Quando \(|T| < 10\), emprega-se o \textit{swing} médio ponderado \(\bar{\delta} = \sum_{i \in T} (a_i - w_i p_i^{\text{ref}}) / \sum_{i \in T} w_i\) (\(0\) se \(T = \varnothing\)), definindo \(\widehat{s}_i = \operatorname{clip}(p_i^{\text{ref}} + \widehat{\delta}(z_i),\, 0, 1)\).
+
+\input{../../tabelas/tab05_hiperparametros.tex}
+
+\paragraph{Espaço de busca e protocolo de ajuste.} Como os pesos \(w_i\) estão na escala de votos válidos, parametrizamos as quatro penalidades como múltiplos de bases presidenciais reescaladas pelo porte relativo da disputa \(s = V_{1,\text{disp}} / V_{1,\text{pres}}\) (\(s = 1\) na eleição presidencial):
+\begin{align}
+\lambda_t &= 200\,000\, m_t\, s, &
+\lambda_{\text{nac}} &= 150\,000\, m_{\text{nac}}\, s, \nonumber \\
+\lambda_u &= 300\,000\, m_u\, s, &
+\lambda_\ell &= 150\,000\, m_\ell\, s.
+\label{eq:penalidades}
+\end{align}
+Avaliamos em busca exaustiva as grades \(m_t \in \{0; 0{,}3; 1; 3; 10\}\), \(m_{\text{nac}} \in \{0; 0{,}1; 0{,}3; 1; 3; 10\}\) e \(m_u, m_\ell \in \{0{,}1; 0{,}3; 1; 3; 10\}\), totalizando \(5\) configurações para a Pós-estratificação, \(30\) para o Swing e \(750\) para o Hierárquico, além de \(4\) configurações \((d, K) \in \{1, 2\} \times \{10, 30\}\) para o Boosting (Tabela~\ref{tab:hiperparametros}). Para impedir qualquer vazamento temporal ou entre disputas da mesma noite, adotamos validação cruzada deixando um ano de fora (\textit{leave-one-year-out}) exclusivamente sobre as disputas de governador: para cada ano \(Y \in \{2018, 2022, 2026\}\), selecionamos a configuração que minimiza a média (com peso igual por disputa) do MAE nos marcos de \(1\%\) a \(50\%\) das disputas estaduais dos outros dois anos, aplicando-a sem reajuste às disputas estaduais e à presidencial de \(Y\) (que jamais participa da seleção).
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig03_convergencia_sustentada.pdf}
+\caption{Convergência sustentada a 0,5 p.p. \textbf{A:} trajetórias de erro absoluto do Boosting e do Swing na presidencial de 2022. Escolhemos esse pleito porque a diferença entre os marcos de convergência sustentada dos dois modelos foi maior do que em 2018 e 2026. A faixa sombreada delimita a tolerância de 0,5 p.p.; para o Boosting, o círculo vazio marca a primeira entrada (0,2\%) e o círculo cheio marca a entrada definitiva (39,0\%) após a oscilação em 29,0\%, ponto no qual o Swing tangenciou 0,49 p.p. sem sair da faixa. \textbf{B:} número acumulado de disputas estaduais que já atingiram a entrada definitiva em cada fração de seções.}
+\label{fig:convergencia}
+\end{figure*}
+
+\input{../../tabelas/tab02_resultados_presidenciais.tex}
+
+\subsection{Métricas de avaliação e testes estatísticos}
+
+A grade de replay avalia os marcos solicitados de \(0{,}1\%\), \(0{,}2\%\) e \(0{,}5\%\) (nas presidenciais) e de \(1\%\) a \(100\%\) em passos de \(1\) p.p., eliminando repetições geradas por lotes de mesmo horário. Em cada \textit{snapshot} \(t\), o erro absoluto em pontos percentuais é \(e_t = 100\,|\widehat{p}_{A,t} - p_A^{\text{final}}|\) (idêntico para \(A\) e \(B\)). A métrica primária de acurácia é o \(\text{MAE}_{1\text{--}50}\), média aritmética de \(e_t\) nos \textit{snapshots} solicitados de \(1\%\) a \(50\%\). Para cada tolerância \(\varepsilon \in \{1{,}0;\, 0{,}5;\, 0{,}25\}\) p.p., a convergência sustentada é a menor fração efetiva \(f_t\) tal que \(e_{t'} \le \varepsilon\) para todo \(t' \ge t\) até \(100\%\) das seções.
+
+No controle de ordem de chegada, geramos \(B = 500\) permutações aleatórias por disputa estadual via \texttt{SeedSequence(42)}, registrando mediana, quantis \(2{,}5\%\) e \(97{,}5\%\) e o valor-\(p\) empírico unilateral \(p = (1 + \#\{\text{MAE}_{\text{perm}} \ge \text{MAE}_{\text{real}}\})/501\). Para comparar o \(\text{MAE}_{1\text{--}50}\) das cinco abordagens, aplicamos o teste de Friedman por disputa nas estaduais (\(n = 32\)), seguido de testes de Wilcoxon pareados bilaterais nos dez pares com ajuste de Holm e nível de significância de \(1\%\). Como disputas do mesmo ano compartilham a noite de apuração, reportamos também o teste de Friedman exato por enumeração completa dos postos sobre as médias anuais estaduais (\(n = 3\)) e sobre as três eleições presidenciais (\(n = 3\), nas quais comparações pareadas têm \(p\) mínimo possível de \(0{,}25\) e são tratadas descritivamente).
+
+\section{Resultados e discussão}
+
+\subsection{Erro na primeira metade da apuração}
+
+Swing e Hierárquico superaram a parcial simples em 27 das 32 disputas estaduais (\(84{,}4\%\)), com reduções medianas pareadas de \(1{,}20\) e \(1{,}24\) p.p., enquanto Pós-estratificação e Boosting venceram a parcial em 25 disputas (\(78{,}1\%\); Figura~\ref{fig:ganho-mae}). As medianas estaduais de \(\text{MAE}_{1\text{--}50}\) caíram de \(2{,}16\) p.p. na parcial para \(0{,}65\) p.p. no Swing, \(0{,}66\) p.p. no Hierárquico, \(0{,}77\) p.p. no Boosting e \(1{,}12\) p.p. na Pós-estratificação (Tabela~\ref{tab:resultados-governadores}). Nos três pleitos presidenciais, o Swing obteve consistentemente o menor \(\text{MAE}_{1\text{--}50}\): \(0{,}79\) p.p. em 2018, \(0{,}39\) p.p. em 2022 e \(0{,}33\) p.p. em 2026 (Tabela~\ref{tab:resultados-presidenciais}).
+
+\input{../../tabelas/tab03_resultados_governadores.tex}
+
+\subsection{Comparação estatística}
+
+O teste de Friedman confirmou diferença global entre as cinco abordagens nas 32 disputas estaduais (\(\chi^2(4)=34{,}20\), \(p<0{,}001\), \(W\) de Kendall \(=0{,}27\)). O teste de Friedman exato corroborou essa diferença tanto no nível conservador das médias estaduais por ano (\(Q = 11{,}47\), \(p<0{,}001\)) quanto nas três eleições presidenciais (\(Q = 10{,}93\), \(p=0{,}004\)).
+
+Nas comparações pareadas com correção de Holm (Tabela~\ref{tab:comparacao-estatistica}), os quatro modelos apresentaram \(\text{MAE}_{1\text{--}50}\) estatisticamente menor que a parcial simples (\(p_{\text{Holm}} \le 0{,}007\)). Entre os quatro modelos, a única diferença significativa ao nível de \(1\%\) foi a do Hierárquico em relação à Pós-estratificação, com menor MAE para o Hierárquico (\(p_{\text{Holm}} = 0{,}009\)).
+
+\input{../../tabelas/tab04_comparacao_estatistica.tex}
+
+\subsection{Convergência sustentada}
+
+Na presidencial de 2022, o Boosting ingressou pela primeira vez na faixa de \(0{,}5\) p.p. com \(0{,}2\%\) das seções, voltou a ultrapassá-la no terço intermediário da apuração (pico de \(0{,}58\) p.p. em \(29{,}0\%\)) e atingiu entrada definitiva em \(39{,}0\%\) (Figura~\ref{fig:convergencia}A). O Swing permaneceu dentro de \(0{,}5\) p.p. a partir de \(0{,}5\%\) em 2022 e 2026 e de \(51{,}0\%\) em 2018 (Tabela~\ref{tab:resultados-presidenciais}).
+
+Nas disputas estaduais, até \(50\%\) das seções apuradas, o Hierárquico já havia convergido sustentadamente a \(0{,}5\) p.p. em 22 das 32 disputas, seguido por Swing (19), Boosting (17), Pós-estratificação (17) e parcial simples (7; Figura~\ref{fig:convergencia}B). O Hierárquico obteve a menor mediana estadual em \(0{,}5\) p.p. (\(38{,}5\%\) das seções, ante \(46{,}5\%\) do Boosting e \(47{,}0\%\) do Swing), enquanto na tolerância mais estrita de \(0{,}25\) p.p. o Boosting apresentou o menor marco mediano (\(72{,}5\%\) das seções; Tabela~\ref{tab:resultados-governadores}).
+
+\subsection{Análise de erros e sensibilidade de limiar}
+
+A inspeção individual das disputas esclarece tanto os casos em que os modelos perderam para a parcial simples quanto o marco precoce do Swing nas presidenciais.
+
+\paragraph{Por que os modelos perderam em 15,6\% a 21,9\% das estaduais.} Os casos em que algum modelo teve \(\text{MAE}_{1\text{--}50}\) maior que o da parcial distribuem-se em 10 das 32 disputas (5 derrotas no Swing e no Hierárquico; 7 na Pós-estratificação e no Boosting) e respondem a dois mecanismos distintos:
+\begin{enumerate}
+    \item \textit{Parcial simples já próxima do resultado final:} em cinco disputas, a própria parcial teve \(\text{MAE}_{1\text{--}50}\) muito baixo --- RJ 2018 (\(0{,}39\) p.p., contra \(0{,}97\) a \(1{,}63\) p.p. nos quatro modelos), ES 2022 (\(0{,}39\) p.p., contra \(0{,}61\) a \(1{,}03\) p.p. nos quatro), MS 2022 (\(0{,}67\) p.p., superando Pós-estratificação, Hierárquico e Boosting, em disputa cujo viés de ordem foi de apenas \(-0{,}06\) p.p.), ES 2026 (\(0{,}39\) contra \(0{,}49\) p.p. no Boosting) e SE 2018 (\(0{,}78\) contra \(0{,}84\) p.p. no Boosting). Em RJ 2018 e ES 2022, a preferência histórica das urnas iniciais e o seu \textit{swing} de segundo turno atuaram em sentidos opostos na soma bruta, deixando a parcial próxima do valor final; ao condicionar no primeiro turno, os modelos estimaram o \textit{swing} específico das primeiras localidades antes que o restante do estado chegasse.
+    \item \textit{Migração intensa e espacialmente heterogênea dos votos de eliminados em 2018:} quando os dois finalistas concentraram menor parcela dos votos do primeiro turno, a redistribuição no segundo turno assumiu padrões geográficos não estacionários. Em AM 2018, onde os quatro modelos perderam (\(2{,}72\) a \(4{,}35\) p.p. contra \(2{,}58\) p.p. da parcial), observou-se o maior desvio-padrão municipal de \textit{swing} de todo o estudo (\(15{,}93\) p.p. entre Manaus e interior). Em RO 2018 (\(2{,}46\) a \(4{,}69\) p.p. contra \(1{,}21\) p.p. da parcial), os finalistas somavam apenas \(55{,}6\%\) no primeiro turno e houve um \textit{swing} médio de \(+22{,}5\) p.p., fazendo os modelos sobre-extrapolarem a virada das seções iniciais. Em SC 2018 (\textit{swing} médio de \(+23{,}2\) p.p. e \(60{,}8\%\) dos votos nos finalistas no primeiro turno), apenas o Swing perdeu (\(2{,}74\) contra \(2{,}43\) p.p.), pois o encolhimento sub-estadual do Hierárquico conteve a extrapolação. As duas derrotas exclusivas da Pós-estratificação (AP 2018, com apenas 16 municípios, e PA 2018) decorreram de viés intra-estrato nas primeiras urnas. Ainda assim, a regularização de topo \(\lambda_{\text{nac}}\) foi decisiva em estados pequenos: em RR 2018 (15 municípios), reduziu o erro máximo do Swing entre \(1\%\) e \(5\%\) das seções de \(27{,}67\) p.p. (\(\lambda_{\text{nac}}=0\)) para \(3{,}38\) p.p. (e o \(\text{MAE}_{1\text{--}50}\) de \(3{,}63\) para \(1{,}04\) p.p.).
+\end{enumerate}
+
+\paragraph{Comportamento do Swing a 0,5\% nas presidenciais.} Os marcos de \(0{,}5\%\) do Swing em 2022 e 2026 na Tabela~\ref{tab:resultados-presidenciais} não indicam ausência de oscilação após \(0{,}5\%\), mas a combinação entre sensibilidade de borda (\textit{cliff effect}) da métrica de convergência sustentada e o encolhimento inicial imposto por \(\lambda_{\text{nac}}\). Em 2022, os modelos enfrentam uma mesma onda intermediária em \(29{,}0\%\) das seções conforme muda a composição regional dos BUs (Figura~\ref{fig:convergencia}A): nesse ponto, o Swing ajustado (\(m_{\text{nac}} = 1\), \(\lambda_{\text{nac}} = 150\,000\)) atingiu \(0{,}493\) p.p. --- apenas \(0{,}007\) p.p. abaixo do limiar de \(0{,}50\) p.p. --- enquanto Hierárquico (\(0{,}576\) p.p.) e Boosting (\(0{,}580\) p.p.) cruzaram marginalmente a linha e só registraram convergência definitiva em \(40{,}0\%\) e \(39{,}0\%\). Sem \(\lambda_{\text{nac}}\), o próprio Swing alcançava \(0{,}5003\) p.p. em \(29{,}0\%\), deslocando seu marco para \(30{,}0\%\). De modo análogo, em 2026 (eleição em que os finalistas já detinham \(92{,}2\%\) dos votos válidos do primeiro turno), o Swing sem penalização atingia \(0{,}542\) p.p. em \(1{,}0\%\) das seções; com \(m_{\text{nac}} = 0{,}3\) (\(\lambda_{\text{nac}} = 45\,000\)), a contração em direção ao primeiro turno conteve o erro em \(0{,}424\) p.p. em \(1{,}0\%\) e limitou o pico posterior a \(0{,}428\) p.p. (\(29{,}0\%\)). Sob a tolerância mais exigente de \(0{,}25\) p.p., o efeito de borda desaparece e Swing, Hierárquico e Boosting convergem em patamares semelhantes: \(66{,}0\%\), \(78{,}0\%\) e \(65{,}0\%\) em 2018; \(64{,}0\%\), \(70{,}0\%\) e \(66{,}0\%\) em 2022; e \(58{,}0\%\), \(49{,}0\%\) e \(55{,}0\%\) em 2026.
+
+\section{Conclusões e trabalhos futuros}
+\balance
+
+Reconstruindo a ordem oficial de recebimento dos boletins de urna em 35 segundos turnos brasileiros, demonstramos que o viés de chegada multiplica por mais de oito vezes o erro mediano da parcial simples em relação a permutações aleatórias e que modelos apoiados no primeiro turno reduzem esse erro de \(2{,}16\) p.p. para \(0{,}65\)--\(0{,}77\) p.p. nas disputas estaduais. O modelo Hierárquico obteve a convergência sustentada mediana mais rápida a \(0{,}5\) p.p. nos estados (\(38{,}5\%\)), o Boosting liderou a \(0{,}25\) p.p. (\(72{,}5\%\)) e o Swing teve o menor MAE nas três eleições presidenciais. A análise de falhas mostra que projeções condicionadas no primeiro turno têm ganho limitado quando a parcial já nasce descorrelacionada da ordem de apuração ou quando há realinhamento maciço e heterogêneo de votos de candidatos eliminados, além de evidenciar que marcos de convergência sustentada devem ser interpretados em conjunto com curvas completas de erro devido à sensibilidade de limiar.
+
+Como trabalho futuro, propomos validar os modelos prospectivamente em novos pleitos. Selecionaríamos os hiperparâmetros antes da apuração, usando apenas eleições anteriores, e registraríamos as projeções à medida que os boletins fossem disponibilizados. A comparação com a parcial simples nos mesmos marcos permitiria verificar se as reduções de erro observadas na reconstrução histórica se repetem em condições de uso real.
+
+\section*{Declaração de uso de inteligência artificial}
+
+Utilizamos ferramentas de inteligência artificial para auxiliar na escrita do código, na realização dos experimentos e na correção ortográfica do texto.
+
+\bibliographystyle{abbrv}
+\bibliography{template}
+\end{document}

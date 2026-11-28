@@ -1,0 +1,19 @@
+% Gerado por scripts/build_artigo.py.
+\begin{table*}[t]
+\centering
+\caption{Espaço de busca e hiperparâmetros selecionados deixando um ano de fora (\textit{leave-one-year-out}) pelo menor MAE de 1\% a 50\% nas disputas estaduais dos outros dois anos. Grades: \(m_t \in \{0; 0{,}3; 1; 3; 10\}\), \(m_{\text{nac}} \in \{0; 0{,}1; 0{,}3; 1; 3; 10\}\), \(m_u, m_\ell \in \{0{,}1; 0{,}3; 1; 3; 10\}\), profundidade \(d \in \{1, 2\}\) e árvores \(K \in \{10, 30\}\) (taxa de aprendizado \(0{,}1\), mínimo de 5 unidades por folha e \(m_t = 1\)).}
+\label{tab:hiperparametros}
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+& & & \multicolumn{3}{c}{Escolha para o ano avaliado} \\
+\cmidrule(lr){4-6}
+Modelo & Parâmetros otimizados & Grade & 2018 & 2022 & 2026 \\
+\midrule
+Pós-estrat. & \(m_t\) & 5 & 0 & 0 & 0 \\
+Swing & \((m_t, m_{\text{nac}})\) & 30 & (10; 1) & (0; 1) & (0; 0,3) \\
+Hierárquico & \((m_t, m_{\text{nac}}, m_u, m_\ell)\) & 750 & (10; 1; 3; 10) & (0; 1; 10; 3) & (10; 1; 10; 3) \\
+Boosting & \((d, K)\) & 4 & (1; 30) & (2; 30) & (2; 30) \\
+\bottomrule
+\end{tabular}
+\end{table*}
