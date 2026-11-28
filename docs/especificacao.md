@@ -461,7 +461,7 @@ O exportador apenas lê as 927 projeções já calculadas. A validação conferi
 
 ## 12. Parcial e projeção com faixa sombreada
 
-O [painel com faixas](../reports/projecoes.html) mostra 2018/2022/2026, com seleção dos três estimadores. Cada candidato tem uma cor: linhas tracejadas mostram sua parcial, linhas sólidas mostram sua projeção e áreas transparentes mostram os quantis 5–95% das réplicas. Cursor, reprodução, marcos e exportação SVG/CSV usam sempre percentual de seções. A projeção pontual original é preservada. Em 2018 aparecem Haddad/Bolsonaro e a reconstrução com votos finais na primeira totalização por seção, incluindo registros tardios de 2019; o painel distingue esse relógio do recebimento de BUs em 2022/2026.
+O [painel com faixas](../reports/projecoes.html) mostra 2018/2022/2026, com seleção dos três estimadores. Cada candidato tem uma cor: linhas tracejadas mostram sua parcial, linhas sólidas mostram sua projeção e áreas transparentes mostram os quantis 5–95% das réplicas. Cursor, reprodução, marcos e exportação SVG/CSV usam sempre percentual de seções. A projeção pontual original é preservada. Os três anos usam recebimento de BUs; em 2018 aparecem Haddad/Bolsonaro e a reconstrução com votos finais no horário de recebimento do BU por seção (detalhe oficial do TSE), incluindo oito registros tardios de fevereiro de 2019.
 
 A tooltip das projeções mostra o candidato, modelo/ano, projeção, parcial e faixa experimental no snapshot calculado mais próximo, com percentual efetivo de seções. A cor acompanha o candidato e a posição se ajusta às bordas da tela. Hover, toque e navegação pelo teclado usam os mesmos dados; não são calculadas novas estimativas entre snapshots.
 
@@ -482,13 +482,14 @@ O [notebook do experimento](../notebooks/experimento.ipynb) reúne todas as etap
 | Análise exploratória | Tabela descritiva com comparecimento, distribuição da mudança entre os turnos, concentração do 1º turno nos finalistas e perfil da ordem de chegada. |
 | Métodos | Parcial simples (linha de base), pós-estratificação, swing, hierárquico e gradient boosting (scikit-learn, mesmas covariáveis). |
 | Ajuste | Penalidades e configuração do boosting escolhidas deixando um ano de fora, nas disputas de governador. |
-| Métrica | Erro absoluto médio nos snapshots de 1% a 50% das seções, um valor por disputa. |
+| Métricas | Erro absoluto médio nos snapshots de 1% a 50% das seções e convergência sustentada até o fim a 1,0, 0,5 e 0,25 p.p. As cinco abordagens usam a mesma grade até 100%. |
 | Testes | Presidente (n = 3): Friedman exato. Governadores (n = 32): Friedman e Wilcoxon pareado com correção de Holm, com quebra por ano e análise conservadora por médias anuais. |
 | Interpretabilidade | Coeficientes do swing e do hierárquico ao longo da apuração, decomposição exata da correção da parcial por região pendente e explicação do boosting por dependência parcial e importância por permutação. |
 
 **Resultados principais.**
 - **Os modelos reduzem muito o erro da parcial simples.** Na mediana das disputas de governador, o erro cai de cerca de 2,2 p.p. para cerca de 0,65 p.p. Com ordem de chegada aleatória, a parcial já seria quase exata: o ganho vem de corrigir o viés da ordem.
-- **Swing e hierárquico empatam e superam a pós-estratificação.** O boosting não traz ganho. Em presidente, o swing teve o menor erro nos três anos.
+- **No MAE de 1% a 50%,** swing e hierárquico superaram a pós-estratificação. As comparações de MAE do boosting com swing e hierárquico tiveram p ajustado acima de 0,05. O swing teve o menor MAE nos três pleitos presidenciais.
+- **Na convergência sustentada estadual,** o boosting teve marco mediano de 46,5% das seções na tolerância de 0,5 p.p. e o menor marco mediano na de 0,25 p.p. (72,5%). [Convergência por disputa](../artigo/tabelas/convergencia_por_disputa.csv)
 - **2018 é a eleição mais difícil:** menor concentração do 1º turno nos finalistas, mudança entre turnos mais heterogênea e o fuso horário.
 - **A convergência é regular:** o coeficiente da preferência no 1º turno é negativo em todas as eleições presidenciais e em 31 das 32 estaduais.
 

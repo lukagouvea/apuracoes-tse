@@ -7,7 +7,25 @@ name = "inf425-projecao-eleitoral"
 version = "0.1.0"
 description = "Comparação de projeções eleitorais com snapshots sem vazamento"
 requires-python = ">=3.12"
-dependencies = ["numpy==2.4.4", "pandas==3.0.3", "pyarrow==23.0.0", "requests==2.32.5", "pypdf==6.1.3", "scipy==1.18.1"]
+dependencies = [
+    "numpy==2.4.4",
+    "pandas==3.0.3",
+    "pyarrow==23.0.0",
+    "requests==2.32.5",
+    "pypdf==6.1.3",
+    "scipy==1.18.1",
+    # Satisfeito por 2.12.0+cpu (requirements-torch-cpu.txt), 2.12.0.dev+cu128 (imagem GPU) ou PyPI.
+    "torch>=2.12.0.dev0",
+]
+
+[project.optional-dependencies]
+notebook = [
+    "scikit-learn==1.8.0",
+    "matplotlib==3.10.9",
+    "jupyterlab==4.5.7",
+    "ipykernel==7.2.0",
+    "nbconvert==7.17.1",
+]
 
 [project.scripts]
 projecao = "projecao.cli:main"

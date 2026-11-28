@@ -108,7 +108,7 @@ def render(payload):
     output = Path('reports/projecoes.html'); template = Path('templates/projecoes.html')
     encoded = json.dumps(payload, ensure_ascii=False, allow_nan=False, separators=(',', ':')).replace('<', '\\u003c')
     output.write_text(template.read_text().replace('__PROJECTION_DATA__', encoded))
-    code = [Path(__file__), template, Path('src/projecao/uncertainty.py'), Path('src/projecao/models.py')]
+    code = [Path('scripts/build_projecoes.py'), template, Path('src/projecao/uncertainty.py'), Path('src/projecao/models.py')]
     artifacts = [output, *[p for p in FOLDER.iterdir() if p.name in ('series.json', 'intervalos.csv', 'intervalos.parquet', 'replicas.parquet', 'cobertura.csv', 'resources.json')]]
     atomic_json(FOLDER / 'manifest.json', {'years': payload['years'], 'interval': payload['interval'],
         'source_runs': payload['sources'], 'source_code': {str(p): sha256(p) for p in code},

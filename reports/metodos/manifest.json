@@ -5,17 +5,17 @@
     "swing": 21,
     "hierarchical": 606
   },
-  "html_sha256": "ec6969eb99390cedc5adea25c94779de2d72603e845abf3cfb4f3d8daace9179",
+  "html_sha256": "c0c4611b084a2c8241b744d69d99473565be787f1b658e8622c6874261b4cf27",
   "examples_sha256": "f93115e8b16f40114adbf425c5893ed44b5030455d32c1313bac203a87f63fda",
   "source_sha256": {
-    "templates/metodos.html": "5a6682f7e300b6c7b300df1f802851bf60d46e3acb5db2c180f9df184ab02728",
+    "templates/metodos.html": "7b27dccbc5c9f5116c053fe75891e83cf2822f7fb8468310d3cefe6da067c40b",
     "scripts/build_metodos.py": "d922f91b37c6ed9ff60341b880271e2ce7eceebce670f4b13edc8a6e97e4296f",
     "src/projecao/didactic.py": "2f1649ceffc90016b490a98b65e2ecce839fa253fddf5ca4d1d5c0c265bcc4da",
-    "src/projecao/models.py": "184cd9b0a369f04ef31559bfb0e5aeb098f0342486304b797e20e87996128b20",
+    "src/projecao/models.py": "3c18e8a9c6a4d82ec6e8a610875f0703f56b867ce169a7567f0515c7bbeb66be",
     "src/projecao/study.py": "47739f6eed45fd12af2bcb1385246d7a4ded9841ad54e60c10939aa8d01e3c90",
     "configs/study.json": "630c1554865433d5002c3fbbe51fe5d399e82b1b504a25de92d980e1c68400bc"
   },
-  "torch": "2.12.0.dev20260407+cu128",
+  "torch": "2.12.0+cpu",
   "study": {
     "version": 3,
     "evaluation_years": [

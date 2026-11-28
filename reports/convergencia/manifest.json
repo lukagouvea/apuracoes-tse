@@ -43,20 +43,20 @@
     }
   },
   "source_code": {
-    "/home/luka-gouvea/Área de trabalho/INF425/trabalho_final/scripts/build_convergencia.py": "6f150c9a2b5696a105e40ac814c14a1a85e8fd17cff23df36f1fe9dfc912053d",
-    "templates/convergencia.html": "11bf7cb43ea846d778ff9a695e3070c21e74f099a65e69d85768cfda33fd83aa",
+    "scripts/build_convergencia.py": "d97cd104f2c6a91593c193769d2b52581f61136e0e20386c2eea2cfc0dd10aca",
+    "templates/convergencia.html": "8d75273d9c7ec9214dcef0c27f4044433091ca24edd827cd7bbca8681a460be6",
     "src/projecao/results.py": "194f4c8c7fe34d24e2c53e47e1fbc2342b578b5617855a2e001eb07c003666d1",
     "src/projecao/models.py": "3c18e8a9c6a4d82ec6e8a610875f0703f56b867ce169a7567f0515c7bbeb66be",
     "src/projecao/study.py": "47739f6eed45fd12af2bcb1385246d7a4ded9841ad54e60c10939aa8d01e3c90",
     "configs/study.json": "630c1554865433d5002c3fbbe51fe5d399e82b1b504a25de92d980e1c68400bc"
   },
   "artifacts": {
-    "reports/convergencia.html": "70ad1b2e48ee1afbe1a479b49092c10b8410ca694f2a8bc64d32405bc5907af1",
+    "reports/convergencia.html": "4ba02a4b447f31b9164214b105d8b994702acb45c6d83da75dde756810d8d21b",
     "reports/convergencia/series.json": "b82530e4e97c9c6a0821fa1c3264d3d31aae129bed4a8e93bf5580e914e0408e",
     "reports/convergencia/marcos.csv": "316708b96999347d9e8da49db7babf6ac46e628b028ce5c254e58ef50b0a6149",
     "reports/convergencia/marcos.parquet": "7d4253a68aa267b508a36d52dcfafbd399ce5d08bcdff48c9d198658d35c21ed",
     "reports/convergencia/trajetorias.png": "8ff2fd7a3347f652ca27847dfbf7a59d929300c62f43053c4d128d2af85d2c41",
-    "reports/convergencia/trajetorias.svg": "6b7f941dcf1e8b0e4f58909143bfcbdd831ade1a1b41a2b96ecd61dbdf716525"
+    "reports/convergencia/trajetorias.svg": "8afedeb61b3b4408e32e5dd689e76f66c49a84427ce32bf165ea63c6d6013486"
   },
   "table_rows": 36,
   "model_projections": 927,

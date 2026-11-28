@@ -54,7 +54,7 @@ def build(runs_root,output):
     encoded=json.dumps(payload,ensure_ascii=False,separators=(',',':'),allow_nan=False).replace('<','\\u003c')
     template=Path('templates/convergencia.html');output.write_text(template.read_text().replace('__PROJECTION_DATA__',encoded))
     figures(elections,folder)
-    code=[Path(__file__),template,Path('src/projecao/results.py'),Path('src/projecao/models.py'),Path('src/projecao/study.py'),Path('configs/study.json')]
+    code=[Path('scripts/build_convergencia.py'),template,Path('src/projecao/results.py'),Path('src/projecao/models.py'),Path('src/projecao/study.py'),Path('configs/study.json')]
     atomic_json(folder/'manifest.json',{'study':study,'source_runs':sources,'source_code':{str(p):sha256(p) for p in code},
         'artifacts':{str(p):sha256(p) for p in [output,folder/'series.json',folder/'marcos.csv',folder/'marcos.parquet',folder/'trajetorias.png',folder/'trajetorias.svg']},
         'table_rows':len(table),'model_projections':payload['model_projections'],'recomputed_estimators':False})
