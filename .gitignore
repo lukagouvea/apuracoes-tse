@@ -22,6 +22,15 @@
 !/reports/
 !/guia_tecnico.pdf
 !/proposta_projeto.pdf
+!/artigo/
+!/artigo/**
+/artigo/latex/Relatorio_INF493/*
+!/artigo/latex/Relatorio_INF493/README
+!/artigo/latex/Relatorio_INF493/diamondrule.eps
+!/artigo/latex/Relatorio_INF493/diamondrule-eps-converted-to.pdf
+!/artigo/latex/Relatorio_INF493/template.bib
+!/artigo/latex/Relatorio_INF493/template.tex
+!/artigo/latex/Relatorio_INF493/vgtc.cls
 
 /docs/**
 !/docs/dados.md
@@ -88,6 +97,8 @@
 !/reports/governadores-20261125/*/run.json
 !/reports/governadores-20261125/*/marcos.csv
 !/reports/governadores-20261125/*/convergencia.csv
+!/reports/governadores-20261125/permutacoes-500/*.parquet
+!/reports/governadores-20261125/permutacoes-500/*.csv
 
 !/reports/ajuste-20261125/
 !/reports/ajuste-20261125/grid.parquet
