@@ -21,6 +21,11 @@ x-cpu: &cpu
     NVIDIA_VISIBLE_DEVICES: void
     OMP_NUM_THREADS: "2"
     OPENBLAS_NUM_THREADS: "2"
+    # Notebook options, passed through from the host only when set there.
+    MODO_EXECUCAO:
+    PREPARAR_DADOS:
+    WORKERS:
+    TORCH_THREADS:
   entrypoint: ["/usr/bin/nice", "-n", "10", "/opt/venv/bin/python"]
 services:
   tools:

@@ -1,0 +1,24 @@
+% Gerado por scripts/build_artigo.py.
+\begin{table}[t]
+\centering
+\caption{Medianas nas 32 disputas estaduais. O MAE cobre os marcos de 1\% a 50\%.
+As letras resumem as comparações pareadas do MAE pelo teste de Wilcoxon com correção de Holm.
+Abordagens sem letras em comum diferem ao nível de 1\%.
+As linhas são ordenadas pelas letras e, para letras iguais, pelo MAE mediano.
+A convergência indica o percentual de seções a partir do qual o erro permanece dentro da tolerância até o fim.}
+\label{tab:resultados-governadores}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrcrrr@{}}
+\toprule
+& & & \multicolumn{3}{c}{Convergência (\% das seções)} \\
+\cmidrule(lr){4-6}
+Abordagem & MAE (p.p.) & Letras & 1,0 p.p. & 0,5 p.p. & 0,25 p.p. \\
+\midrule
+Hierárquico & 0,66 & A & 11,5 & 38,5 & 74,5 \\
+Swing & 0,65 & AB & 10,1 & 47,0 & 75,0 \\
+Boosting & 0,77 & AB & 16,0 & 46,5 & 72,5 \\
+Pós-estratificação & 1,12 & B & 29,0 & 49,0 & 76,5 \\
+Parcial simples & 2,16 & C & 58,5 & 75,5 & 89,0 \\
+\bottomrule
+\end{tabular}
+\end{table}

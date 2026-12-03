@@ -1,0 +1,296 @@
+{
+  "office": "Governador",
+  "turn": 2,
+  "reference": "same-year first round",
+  "finalists": "A = lower ballot number",
+  "contests": [
+    {
+      "year": 2018,
+      "uf": "AM",
+      "candidate_a": "12",
+      "candidate_b": "20",
+      "name_a": "AMAZONINO MENDES",
+      "name_b": "WILSON LIMA",
+      "unit": "municipality"
+    },
+    {
+      "year": 2018,
+      "uf": "AP",
+      "candidate_a": "12",
+      "candidate_b": "40",
+      "name_a": "WALDEZ",
+      "name_b": "CAPI 40",
+      "unit": "municipality"
+    },
+    {
+      "year": 2018,
+      "uf": "DF",
+      "candidate_a": "15",
+      "candidate_b": "40",
+      "name_a": "IBANEIS",
+      "name_b": "RODRIGO ROLLEMBERG",
+      "unit": "zone"
+    },
+    {
+      "year": 2018,
+      "uf": "MG",
+      "candidate_a": "30",
+      "candidate_b": "45",
+      "name_a": "ROMEU ZEMA",
+      "name_b": "ANTONIO ANASTASIA",
+      "unit": "municipality"
+    },
+    {
+      "year": 2018,
+      "uf": "MS",
+      "candidate_a": "12",
+      "candidate_b": "45",
+      "name_a": "JUIZ ODILON",
+      "name_b": "REINALDO AZAMBUJA",
+      "unit": "municipality"
+    },
+    {
+      "year": 2018,
+      "uf": "PA",
+      "candidate_a": "15",
+      "candidate_b": "25",
+      "name_a": "HELDER",
+      "name_b": "MARCIO MIRANDA",
+      "unit": "municipality"
+    },
+    {
+      "year": 2018,
+      "uf": "RJ",
+      "candidate_a": "20",
+      "candidate_b": "25",
+      "name_a": "WILSON WITZEL",
+      "name_b": "EDUARDO PAES",
+      "unit": "municipality"
+    },
+    {
+      "year": 2018,
+      "uf": "RN",
+      "candidate_a": "12",
+      "candidate_b": "13",
+      "name_a": "CARLOS EDUARDO",
+      "name_b": "FATIMA BEZERRA",
+      "unit": "municipality"
+    },
+    {
+      "year": 2018,
+      "uf": "RO",
+      "candidate_a": "17",
+      "candidate_b": "45",
+      "name_a": "CORONEL MARCOS ROCHA",
+      "name_b": "EXPEDITO JUNIOR",
+      "unit": "municipality"
+    },
+    {
+      "year": 2018,
+      "uf": "RR",
+      "candidate_a": "17",
+      "candidate_b": "45",
+      "name_a": "ANTONIO DENARIUM",
+      "name_b": "ANCHIETA",
+      "unit": "municipality"
+    },
+    {
+      "year": 2018,
+      "uf": "RS",
+      "candidate_a": "15",
+      "candidate_b": "45",
+      "name_a": "JOSÉ IVO SARTORI",
+      "name_b": "EDUARDO LEITE",
+      "unit": "municipality"
+    },
+    {
+      "year": 2018,
+      "uf": "SC",
+      "candidate_a": "17",
+      "candidate_b": "55",
+      "name_a": "COMANDANTE MOISÉS",
+      "name_b": "GELSON MERÍSIO",
+      "unit": "municipality"
+    },
+    {
+      "year": 2018,
+      "uf": "SE",
+      "candidate_a": "40",
+      "candidate_b": "55",
+      "name_a": "VALADARES FILHO",
+      "name_b": "BELIVALDO",
+      "unit": "municipality"
+    },
+    {
+      "year": 2018,
+      "uf": "SP",
+      "candidate_a": "40",
+      "candidate_b": "45",
+      "name_a": "MARCIO FRANÇA",
+      "name_b": "JOÃO DORIA",
+      "unit": "municipality"
+    },
+    {
+      "year": 2022,
+      "uf": "AL",
+      "candidate_a": "15",
+      "candidate_b": "44",
+      "name_a": "PAULO DANTAS",
+      "name_b": "RODRIGO CUNHA",
+      "unit": "municipality"
+    },
+    {
+      "year": 2022,
+      "uf": "AM",
+      "candidate_a": "15",
+      "candidate_b": "44",
+      "name_a": "EDUARDO BRAGA",
+      "name_b": "WILSON LIMA",
+      "unit": "municipality"
+    },
+    {
+      "year": 2022,
+      "uf": "BA",
+      "candidate_a": "13",
+      "candidate_b": "44",
+      "name_a": "JERÔNIMO",
+      "name_b": "ACM NETO",
+      "unit": "municipality"
+    },
+    {
+      "year": 2022,
+      "uf": "ES",
+      "candidate_a": "22",
+      "candidate_b": "40",
+      "name_a": "MANATO",
+      "name_b": "RENATO CASAGRANDE",
+      "unit": "municipality"
+    },
+    {
+      "year": 2022,
+      "uf": "MS",
+      "candidate_a": "28",
+      "candidate_b": "45",
+      "name_a": "CAPITÃO CONTAR",
+      "name_b": "EDUARDO RIEDEL",
+      "unit": "municipality"
+    },
+    {
+      "year": 2022,
+      "uf": "PB",
+      "candidate_a": "40",
+      "candidate_b": "45",
+      "name_a": "JOÃO",
+      "name_b": "PEDRO CUNHA LIMA",
+      "unit": "municipality"
+    },
+    {
+      "year": 2022,
+      "uf": "PE",
+      "candidate_a": "45",
+      "candidate_b": "77",
+      "name_a": "RAQUEL LYRA",
+      "name_b": "MARÍLIA ARRAES",
+      "unit": "municipality"
+    },
+    {
+      "year": 2022,
+      "uf": "RO",
+      "candidate_a": "22",
+      "candidate_b": "44",
+      "name_a": "MARCOS ROGERIO",
+      "name_b": "CORONEL MARCOS ROCHA",
+      "unit": "municipality"
+    },
+    {
+      "year": 2022,
+      "uf": "RS",
+      "candidate_a": "22",
+      "candidate_b": "45",
+      "name_a": "ONYX LORENZONI",
+      "name_b": "EDUARDO LEITE",
+      "unit": "municipality"
+    },
+    {
+      "year": 2022,
+      "uf": "SC",
+      "candidate_a": "13",
+      "candidate_b": "22",
+      "name_a": "DÉCIO LIMA",
+      "name_b": "JORGINHO MELLO",
+      "unit": "municipality"
+    },
+    {
+      "year": 2022,
+      "uf": "SE",
+      "candidate_a": "13",
+      "candidate_b": "55",
+      "name_a": "ROGÉRIO CARVALHO",
+      "name_b": "FÁBIO",
+      "unit": "municipality"
+    },
+    {
+      "year": 2022,
+      "uf": "SP",
+      "candidate_a": "10",
+      "candidate_b": "13",
+      "name_a": "TARCÍSIO",
+      "name_b": "FERNANDO HADDAD",
+      "unit": "municipality"
+    },
+    {
+      "year": 2026,
+      "uf": "AC",
+      "candidate_a": "10",
+      "candidate_b": "11",
+      "name_a": "ALAN RICK",
+      "name_b": "MAILZA ASSIS",
+      "unit": "municipality"
+    },
+    {
+      "year": 2026,
+      "uf": "AM",
+      "candidate_a": "22",
+      "candidate_b": "55",
+      "name_a": "PROFESSORA MARIA DO CARMO",
+      "name_b": "OMAR AZIZ",
+      "unit": "municipality"
+    },
+    {
+      "year": 2026,
+      "uf": "DF",
+      "candidate_a": "11",
+      "candidate_b": "13",
+      "name_a": "CELINA LEÃO",
+      "name_b": "LEANDRO GRASS",
+      "unit": "zone"
+    },
+    {
+      "year": 2026,
+      "uf": "ES",
+      "candidate_a": "10",
+      "candidate_b": "15",
+      "name_a": "LORENZO PAZOLINI",
+      "name_b": "RICARDO FERRAÇO",
+      "unit": "municipality"
+    },
+    {
+      "year": 2026,
+      "uf": "RN",
+      "candidate_a": "13",
+      "candidate_b": "44",
+      "name_a": "CADU DE LULA",
+      "name_b": "ALLYSON",
+      "unit": "municipality"
+    },
+    {
+      "year": 2026,
+      "uf": "TO",
+      "candidate_a": "44",
+      "candidate_b": "45",
+      "name_a": "PROFESSORA DORINHA",
+      "name_b": "VICENTINHO JÚNIOR",
+      "unit": "municipality"
+    }
+  ]
+}

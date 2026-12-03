@@ -14,6 +14,9 @@ class Config:
     lambda_region: float = 300_000.
     lambda_uf: float = 150_000.
     lambda_turnout: float = 200_000.
+    # Ridge penalty of the top-level swing fit toward zero swing (same as the first round).
+    # 0 keeps the original unpenalized fit; useful in small contests with few observed units.
+    lambda_national: float = 0.
 
 @dataclass
 class History:
@@ -42,14 +45,16 @@ class Projection:
         return asdict(self)
 
 
-def predict(snapshot: Snapshot, history: History, config: Config) -> Projection:
+def predict(snapshot: Snapshot, history: History, config: Config, details=None) -> Projection:
+    """Projection from observed-only votes. If ``details`` is a dict, it is filled with the
+    fitted quantities used for interpretation (does not change the projection)."""
     if config.method not in {'poststrat', 'swing', 'hierarchical'}:
         raise ValueError(f'Unknown method: {config.method}')
     if config.device not in {'cpu', 'cuda'}:
         raise ValueError('device must be cpu or cuda')
     if config.device == 'cuda' and not torch.cuda.is_available():
         raise RuntimeError('CUDA requested but unavailable; check Docker --gpus all')
-    if min(config.lambda_region, config.lambda_uf, config.lambda_turnout) < 0:
+    if min(config.lambda_region, config.lambda_uf, config.lambda_turnout, config.lambda_national) < 0:
         raise ValueError('Penalties must be nonnegative')
     f=history.frame
     if f.empty or f.duplicated(KEY).any() or snapshot.frame.duplicated(KEY).any():
@@ -79,9 +84,12 @@ def predict(snapshot: Snapshot, history: History, config: Config) -> Projection:
     shares=prior.clone()
     current=valid.clamp_min(1)
     national=a.sum()/valid.sum() if valid.sum()>0 else (prior*per*n).sum()/(per*n).sum().clamp_min(1)
+    # Strata: region -> UF in the presidential study; optional upper -> lower
+    # (e.g. IBGE intermediate -> immediate regions) inside a state race.
+    high,low=('upper','lower') if {'upper','lower'}.issubset(f.columns) else ('region','uf')
     if config.method=='poststrat':
-        for uf in f.uf.unique():
-            m=torch.tensor(f.uf.eq(uf).to_numpy(),device=config.device)
+        for uf in f[low].unique():
+            m=torch.tensor(f[low].eq(uf).to_numpy(),device=config.device)
             fallback=a[m].sum()/valid[m].sum() if valid[m].sum()>0 else national
             shares[m]=torch.where(observed[m], a[m]/current[m], fallback)
     else:
@@ -103,17 +111,30 @@ def predict(snapshot: Snapshot, history: History, config: Config) -> Projection:
             A=x.T@(w[:,None]*x)+penalty*torch.eye(3,device=config.device,dtype=torch.float64)
             rhs=x.T@(w*target)+penalty*parent
             return torch.linalg.solve(A,rhs)
-        beta=fit(train,zero,0.)
+        beta=fit(train,zero,config.lambda_national)
         shares=prior+X@beta
+        groups=[]
         if config.method=='hierarchical':
-            for region in f.region.unique():
-                rm=torch.tensor(f.region.eq(region).to_numpy(),device=config.device)
+            for region in f[high].unique():
+                rm=torch.tensor(f[high].eq(region).to_numpy(),device=config.device)
                 br=fit(train & rm,beta,config.lambda_region)
-                for uf in f.loc[f.region.eq(region),'uf'].unique():
-                    um=torch.tensor(f.uf.eq(uf).to_numpy(),device=config.device)
+                groups.append({'level':'upper','group':region,'parent':None,'beta':br.tolist(),
+                    'train_units':int((train & rm).sum()),'train_votes':float(valid[train & rm].sum()),'penalty':config.lambda_region})
+                for uf in f.loc[f[high].eq(region),low].unique():
+                    um=torch.tensor(f[low].eq(uf).to_numpy(),device=config.device)
                     bu=fit(train & um,br,config.lambda_uf)
+                    groups.append({'level':'lower','group':uf,'parent':region,'beta':bu.tolist(),
+                        'train_units':int((train & um).sum()),'train_votes':float(valid[train & um].sum()),'penalty':config.lambda_uf})
                     shares[um]=prior[um]+X[um]@bu
     shares=shares.clamp(0,1)
+    if details is not None:
+        details.update(method=config.method,ratio=float(ratio.item()),observed_a=float(a.sum().item()),
+            observed_valid=float(valid.sum().item()),high=high,low=low,
+            units=f[list(dict.fromkeys(KEY+[high,low]))].assign(share=shares.cpu().numpy(),remaining=remaining.cpu().numpy(),
+                observed_valid=valid.cpu().numpy(),prior=prior.cpu().numpy()))
+        if config.method!='poststrat':
+            details.update(beta=beta.tolist(),train_units=int(train.sum()),train_votes=float(valid[train].sum()),
+                covariate_mean=mean.tolist(),covariate_scale=scale.tolist(),groups=groups)
     va=float((a.sum()+(shares*remaining).sum()).item())
     vb=float((b.sum()+((1-shares)*remaining).sum()).item())
     total=va+vb

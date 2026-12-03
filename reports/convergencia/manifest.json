@@ -30,33 +30,33 @@
   },
   "source_runs": {
     "2018": {
-      "reports/cpu-study-20261107/grid-2018/run.json": "cb7fc03afd8420bf3e0f36caf147bafa9ab816c23697f0e93c924bd1e040f69a",
-      "reports/cpu-study-20261107/grid-2018/projections.parquet": "bc622570fbd893c26ba7b46a0fde3b015aa16d6bcd2eb8389b375923e79c05fa"
+      "reports/cpu-study-20261125/grid-2018/run.json": "f622eb670ddd0a905aa9e69637f49b6fbdb79965230771fd1942ff10a34f0069",
+      "reports/cpu-study-20261125/grid-2018/projections.parquet": "d864959f6acd53e56141dbe10464c8739576e66265cb690cc861e659d54b7a43"
     },
     "2022": {
-      "reports/cpu-study-20261107/grid-2022/run.json": "2f47ef52bcbb0b0c4f65d3cf4044b30802409a9c574f044d16fb969d21efd7e7",
-      "reports/cpu-study-20261107/grid-2022/projections.parquet": "4308d3b612c1f5d6354ec815776ad0e5873b5ab929c23eaaac8c216d3bc0a1fa"
+      "reports/cpu-study-20261125/grid-2022/run.json": "e219718994033f0b555397d9c91fadaf6573adb592bb8144cb83f298627d142a",
+      "reports/cpu-study-20261125/grid-2022/projections.parquet": "606a84ddfd167d37df27dc062ce49c63d07c3225f0affdf4c40d761413bac193"
     },
     "2026": {
-      "reports/cpu-study-20261107/grid-2026/run.json": "47d68f1ddbea1fc0f369ad46785f4ff76a368d701a0574f5a9b2c0020ce1c3a6",
-      "reports/cpu-study-20261107/grid-2026/projections.parquet": "3b51af4f2df5f005e8c3c6d95707121faae915f0aaaad8d303efbfc2db2b7e9e"
+      "reports/cpu-study-20261125/grid-2026/run.json": "41970c77d9fe37cbee64439a87c66c109a350a0b69b4bdd5078ff82113c5df87",
+      "reports/cpu-study-20261125/grid-2026/projections.parquet": "3afe46a642e547d2a3397bef776692f8990c5013d88cd90feba7899d81685832"
     }
   },
   "source_code": {
-    "/workspace/scripts/build_convergencia.py": "b3f1a9ff090a9930b1e74f5ef4d6e135e195d7bc72775538d2637de3d32c220c",
-    "templates/convergencia.html": "cd84086024894c0c8e1129eba34788146f62ca6245e8f97b61beb3d527f8c5f9",
-    "src/projecao/results.py": "919b5aa28acdcfd6e2babb816b37536e77a0338b56c8f4142d68ee4f1e33955c",
-    "src/projecao/models.py": "184cd9b0a369f04ef31559bfb0e5aeb098f0342486304b797e20e87996128b20",
+    "scripts/build_convergencia.py": "d97cd104f2c6a91593c193769d2b52581f61136e0e20386c2eea2cfc0dd10aca",
+    "templates/convergencia.html": "8d75273d9c7ec9214dcef0c27f4044433091ca24edd827cd7bbca8681a460be6",
+    "src/projecao/results.py": "194f4c8c7fe34d24e2c53e47e1fbc2342b578b5617855a2e001eb07c003666d1",
+    "src/projecao/models.py": "3c18e8a9c6a4d82ec6e8a610875f0703f56b867ce169a7567f0515c7bbeb66be",
     "src/projecao/study.py": "47739f6eed45fd12af2bcb1385246d7a4ded9841ad54e60c10939aa8d01e3c90",
     "configs/study.json": "630c1554865433d5002c3fbbe51fe5d399e82b1b504a25de92d980e1c68400bc"
   },
   "artifacts": {
-    "reports/convergencia.html": "d506d5a01a11911eb17e0095752fcbd5a8fa721ffbfd9703f000506c7437b5df",
-    "reports/convergencia/series.json": "4466746725b0f89627e5fad62e1bf6f3b157621283be46718091f3d8fd87a0b8",
-    "reports/convergencia/marcos.csv": "4a328e9f86fe977767986351ba1fcaae6f78b2230e0e7b16892320e7c2f5c567",
-    "reports/convergencia/marcos.parquet": "1f32ed1842c5c43f53e37cb7274eba77fe245bc1c8bc0af84cb9ca4e2acc1045",
-    "reports/convergencia/trajetorias.png": "0ba19435ca06e10dd81704e8f631f6dfa6a4a64d48e43705f96c0cf2433250a4",
-    "reports/convergencia/trajetorias.svg": "09420ccd3e18dc3af6a4737409aa43d60ef28092bc218052d307cf3f3afba10e"
+    "reports/convergencia.html": "4ba02a4b447f31b9164214b105d8b994702acb45c6d83da75dde756810d8d21b",
+    "reports/convergencia/series.json": "b82530e4e97c9c6a0821fa1c3264d3d31aae129bed4a8e93bf5580e914e0408e",
+    "reports/convergencia/marcos.csv": "316708b96999347d9e8da49db7babf6ac46e628b028ce5c254e58ef50b0a6149",
+    "reports/convergencia/marcos.parquet": "7d4253a68aa267b508a36d52dcfafbd399ce5d08bcdff48c9d198658d35c21ed",
+    "reports/convergencia/trajetorias.png": "8ff2fd7a3347f652ca27847dfbf7a59d929300c62f43053c4d128d2af85d2c41",
+    "reports/convergencia/trajetorias.svg": "8afedeb61b3b4408e32e5dd689e76f66c49a84427ce32bf165ea63c6d6013486"
   },
   "table_rows": 36,
   "model_projections": 927,

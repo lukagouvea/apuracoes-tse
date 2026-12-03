@@ -30,7 +30,7 @@ async function auditSvg(page,target){
    const names=await page.locator('#candidate-a,#candidate-b').allTextContents();
    assert.deepEqual(names,year===2018?['Fernando Haddad','Jair Bolsonaro']:year===2022?['Lula','Jair Bolsonaro']:['Lula','Flávio Bolsonaro']);
    assert.match(await page.locator('#method-label').textContent(),new RegExp('primeiro turno de '+year));
-   assert.match(await page.locator('#clock-note').textContent(),year===2018?/primeira totalização.*2019/:/recebimento de BUs/);
+   assert.match(await page.locator('#clock-note').textContent(),year===2018?/recebimento do BU.*2019/:/recebimento de BUs/);
    for(const method of ['poststrat','swing','hierarchical']){
     await page.locator('#method').selectOption(method);assert.equal(await page.locator('#milestone-body tr').count(),4);
     const audit=data.coverage_audit.find(r=>r.year===year&&r.method===method&&r.scope==='all');assert.ok((await page.locator('#coverage-note').textContent()).includes(audit.covered+' de '+audit.points));

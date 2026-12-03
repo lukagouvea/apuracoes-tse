@@ -88,7 +88,7 @@ function inspect(){
   $('estimate-'+candidate).textContent=pct(v.estimate);$('interval-'+candidate).textContent=pct(v.lower)+' a '+pct(v.upper);$('partial-'+candidate).textContent=pct(v.partial);
  }
  $('snapshot').value=index;$('progress').textContent=pct(p.fraction)+' das seções';
- $('snapshot-meta').textContent=nf.format(p.observed_sections)+(e.reconstructed?' seções reveladas na reconstrução':' seções recebidas')+' · snapshot '+(index+1)+' de '+e.points.length;
+ $('snapshot-meta').textContent=nf.format(p.observed_sections)+' seções recebidas'+' · snapshot '+(index+1)+' de '+e.points.length;
  const interval=p.intervals[method()];$('range-width').textContent='Largura da faixa: '+pf.format((interval.upper_a-interval.lower_a)*100)+' p.p. · quantis 5–95%';
  $('sparse-note').textContent='Neste ponto: '+nf.format(p.unobserved_municipalities)+' municípios com seções pendentes e nenhuma seção observada; '+nf.format(p.one_section_municipalities)+' municípios com apenas uma seção observada.';
  for(const button of document.querySelectorAll('[data-mark]'))button.setAttribute('aria-pressed',String(index===e.points.findIndex(p=>p.fraction>=Number(button.dataset.mark))));
@@ -105,7 +105,7 @@ function fillTable(){
  const audit=DATA.coverage_audit.find(r=>r.year===e.year&&r.method===method()&&r.scope==='all');$('coverage-note').textContent=e.year+' · '+DATA.methods[method()]+': a faixa contém o resultado final em '+audit.covered+' de '+audit.points+' snapshots. Ela ainda não representa uma margem de acerto eleitoral calibrada.';
 }
 function refresh(){stop();const e=election();$('chart-title').textContent='Presidente · '+e.year;$('method-label').textContent=DATA.methods[method()]+' · referência no primeiro turno de '+e.year;
- $('clock-note').textContent=e.reconstructed?'2018: reconstrução com votos finais revelados na primeira totalização por seção. Oito registros tardios de fevereiro de 2019 permanecem incluídos; não são recuperadas correções intermediárias das parciais.':'A ordem deste replay é a de recebimento de BUs, diferente da totalização e da publicação das parciais ao público.';
+ $('clock-note').textContent=e.reconstructed?'2018: recebimento do BU por seção no arquivo de detalhe do TSE, mesmo critério de 2022/2026. Oito registros de fevereiro de 2019 permanecem incluídos. Em 2018 o TSE só divulgou parciais a partir das 19h de Brasília; a curva anterior simula a chegada ao TSE.':'A ordem deste replay é a de recebimento de BUs, diferente da totalização e da publicação das parciais ao público.';
  for(const candidate of ['a','b']){$('legend-'+candidate).textContent=candidateName(candidate);$('candidate-'+candidate).textContent=candidateName(candidate);$('candidate-'+candidate).title=candidate==='a'?e.name_a:e.name_b;}for(const button of document.querySelectorAll('.year'))button.setAttribute('aria-pressed',String(button.dataset.year===year));fillTable();draw();}
 function chooseMark(mark){stop();index=election().points.findIndex(p=>p.fraction>=mark);if(!visible().some(p=>p.i===index))$('range').value='all';draw();}
 function stop(){hideTooltip();if(timer!==null)clearInterval(timer);timer=null;$('play').textContent='▶ Percorrer';$('play').setAttribute('aria-pressed','false');}
@@ -154,7 +154,7 @@ $('download-svg').onclick=()=>{
  sv(root,'text',{x:16,y:26,'font-size':16,fill:C.ink},$('chart-title').textContent+' · '+DATA.methods[method()]);
  sv(root,'text',{x:16,y:49,'font-size':11,fill:C.muted},candidateName('a')+' / '+candidateName('b')+' · votos válidos (%)');
  sv(root,'text',{x:16,y:68,'font-size':11,fill:C.muted},'Referência: primeiro turno do mesmo ano · '+$('range').selectedOptions[0].textContent);
- sv(root,'text',{x:16,y:87,'font-size':11,fill:C.muted},election().reconstructed?'Reconstrução: votos finais na primeira totalização por seção; inclui registros de 2019.':'Replay por recebimento de BUs; diferente da publicação de parciais.');
+ sv(root,'text',{x:16,y:87,'font-size':11,fill:C.muted},election().reconstructed?'2018: recebimento de BUs (detalhe por seção); inclui registros de 2019.':'Replay por recebimento de BUs; diferente da publicação de parciais.');
  chart.setAttribute('x',0);chart.setAttribute('y',header);chart.setAttribute('width',W);chart.setAttribute('height',chartHeight);root.appendChild(chart);
  const items=[['Projeção',null,'solid'],['Parcial apurada',null,'dash'],['Reamostragem: 5–95%',null,'band'],[candidateName('a'),C.a,'solid'],[candidateName('b'),C.b,'solid']];if($('show-final').checked)items.push(['Resultado final de referência',C.muted,'dash']);
  let x=16,y=header+chartHeight+20;for(const [label,color,style] of items){const width=label.length*6.2+42;if(x+width>W-16){x=16;y+=24;}if(style==='band')sv(root,'rect',{x,y:y-10,width:20,height:10,fill:C.muted,'fill-opacity':.16,stroke:C.muted});else sv(root,'line',{x1:x,x2:x+20,y1:y-4,y2:y-4,stroke:color||C.ink,'stroke-width':2,'stroke-dasharray':style==='dash'?'5 4':''});sv(root,'text',{x:x+27,y,fill:color||C.ink,'font-size':11},label);x+=width;}

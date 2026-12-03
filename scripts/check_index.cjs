@@ -7,7 +7,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE_PATH||'playwright');
  try{
   const page=await browser.newPage({viewport:{width:1440,height:1100}}),errors=[],requests=[];
   page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(/^https?:/.test(r.url()))requests.push(r.url());});
-  const home='file://'+path.resolve('index.html');await page.goto(home);
+  const home=require('node:url').pathToFileURL(path.resolve('index.html')).href;await page.goto(home);
   const links=await page.locator('[data-experiment-page]').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href')));
   assert.deepEqual(links,['reports/projecoes.html','reports/convergencia.html','reports/apuracao.html','reports/metodos.html']);
   const source=fs.readFileSync('src/projecao/models.py','utf8');

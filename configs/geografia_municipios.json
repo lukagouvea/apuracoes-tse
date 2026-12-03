@@ -1,0 +1,24 @@
+{
+  "retrieved_at": "2026-11-25T14:19:58+00:00",
+  "rows": 5571,
+  "sources": [
+    {
+      "url": "https://servicodados.ibge.gov.br/api/v1/localidades/municipios?view=nivelado",
+      "sha256": "28df854e73f8664a78049fed4bd0ca281047cb69dff73ae7e3660812938feb98"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/betafcc/Municipios-Brasileiros-TSE/master/municipios_brasileiros_tse.csv",
+      "sha256": "723eae7e5ac570370137777e4de8e5679af2fe29a05dd0b4ff04235cca5b901a"
+    }
+  ],
+  "manual_rows": [
+    [
+      "73709",
+      "MT",
+      "BOA ESPERANÇA DO NORTE",
+      5101837
+    ]
+  ],
+  "output_sha256": "2d2dd909ccfe6f6c94075093cdca46c01a00b2b6143483f99e188f24f9f1a76b",
+  "note": "Strata for state races: intermediate region (upper level) and immediate region (lower level), IBGE 2017."
+}

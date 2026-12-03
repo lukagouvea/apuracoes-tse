@@ -31,12 +31,12 @@ quantiles = replicas.groupby(['year', 'point_index', 'method']).share_a.quantile
 assert len(quantiles) == len(table)
 assert replicas.groupby(['year', 'point_index', 'method']).size().eq(payload['interval']['draws']).all()
 assert not replicas.duplicated(['year', 'point_index', 'method', 'replicate']).any()
-originals = {year: pd.read_parquet(f'reports/cpu-study-20261107/grid-{year}/projections.parquet') for year in payload['years']}
+originals = {year: pd.read_parquet(f'reports/cpu-study-20261125/grid-{year}/projections.parquet') for year in payload['years']}
 for year, original in originals.items():
     assert len(table[table.year.eq(year)]) == len(original)
     assert len(payload['elections'][str(year)]['points']) == original.observed_sections.nunique()
 assert payload['elections']['2018']['reconstructed'] is True
-assert payload['elections']['2018']['clock'] == 'Primeira totalização por seção'
+assert payload['elections']['2018']['clock'] == 'Recebimento de BUs (detalhe por seção)'
 for row in table.itertuples():
     q = quantiles.loc[row.year, row.point_index, row.method]
     assert abs(q[.05] - row.lower_a) < 1e-12 and abs(q[.95] - row.upper_a) < 1e-12
@@ -61,6 +61,6 @@ result = {'status': 'passed', 'intervals': len(table), 'replicates': len(replica
           'csv_parquet_equal': True, 'same_year_first_turn_reference': True,
           'endpoint_collapsed': True, 'coverage_counts_verified': True, 'calibrated': False,
           'gpu_used': False, 'years': payload['years'],
-          'chronology_2018': 'first_totalization_reconstruction_with_final_votes', 'sha256': manifest['artifacts']}
+          'chronology_2018': 'bu_reception_from_section_detail_with_final_votes', 'sha256': manifest['artifacts']}
 atomic_json(folder / 'verification.json', result)
 print(json.dumps({k: v for k, v in result.items() if k != 'sha256'}))

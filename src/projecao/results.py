@@ -104,7 +104,8 @@ def prepare_election(frame,metadata):
     cfg=metadata['elections_config'][str(year)];chrono=metadata.get('chronology',{})
     return {'year':year,'name_a':cfg['name_a'],'name_b':cfg['name_b'],'final_a':final,'final_b':1-final,
         'device':metadata['device'],'points':points,'milestones':milestones,'reference_year':year,'reference_turn':1,
-        'clock':'Primeira totalização por seção' if chrono.get('reconstructed_from_final_votes') else 'Recebimento de BUs',
+        'clock':('Primeira totalização por seção' if chrono.get('timestamp_meaning')=='totalization'
+            else 'Recebimento de BUs (detalhe por seção)' if chrono.get('reconstructed_from_final_votes') else 'Recebimento de BUs'),
         'reconstructed':bool(chrono.get('reconstructed_from_final_votes')),
         'convergence':{method:{str(e):convergence(fractions,g.error_pp.to_list(),e) for e in [1.,.5,.25]} for method,g in groups.items()},
         'trajectory_metrics':{method:[trajectory_metrics(fractions,g.share_a.to_list(),final,a,b)

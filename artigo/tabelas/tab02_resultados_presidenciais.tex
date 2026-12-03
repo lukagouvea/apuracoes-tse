@@ -1,0 +1,22 @@
+% Gerado por scripts/build_artigo.py.
+\begin{table*}[t]
+\centering
+\caption{Resultados presidenciais por ano. O MAE resume os marcos de 1\% a 50\%.
+A convergência indica a primeira fração de seções a partir da qual o erro fica
+em até 0,5 p.p. em todos os snapshots restantes, até 100\% das seções.}
+\label{tab:resultados-presidenciais}
+\setlength{\tabcolsep}{10pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{MAE (p.p.)} & \multicolumn{3}{c}{Convergência (\% das seções)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Abordagem & 2018 & 2022 & 2026 & 2018 & 2022 & 2026 \\
+\midrule
+Parcial simples & 3,02 & 2,48 & 1,78 & 92,0 & 85,0 & 81,0 \\
+Pós-estratificação & 1,02 & 0,46 & 0,62 & 61,0 & 63,0 & 25,0 \\
+Swing & 0,79 & 0,39 & 0,33 & 51,0 & 0,5 & 0,5 \\
+Hierárquico & 0,80 & 0,45 & 0,40 & 54,0 & 40,0 & 38,0 \\
+Boosting & 0,86 & 0,47 & 0,37 & 53,0 & 39,0 & 6,0 \\
+\bottomrule
+\end{tabular}
+\end{table*}

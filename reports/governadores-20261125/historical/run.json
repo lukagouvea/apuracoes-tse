@@ -1,0 +1,1302 @@
+{
+  "office": "Governador",
+  "turn": 2,
+  "reference_turn": 1,
+  "mode": "historical",
+  "seed": 42,
+  "device": "cpu",
+  "milestones": [
+    0.01,
+    0.02,
+    0.03,
+    0.04,
+    0.05,
+    0.06,
+    0.07,
+    0.08,
+    0.09,
+    0.1,
+    0.11,
+    0.12,
+    0.13,
+    0.14,
+    0.15,
+    0.16,
+    0.17,
+    0.18,
+    0.19,
+    0.2,
+    0.21,
+    0.22,
+    0.23,
+    0.24,
+    0.25,
+    0.26,
+    0.27,
+    0.28,
+    0.29,
+    0.3,
+    0.31,
+    0.32,
+    0.33,
+    0.34,
+    0.35,
+    0.36,
+    0.37,
+    0.38,
+    0.39,
+    0.4,
+    0.41,
+    0.42,
+    0.43,
+    0.44,
+    0.45,
+    0.46,
+    0.47,
+    0.48,
+    0.49,
+    0.5,
+    0.51,
+    0.52,
+    0.53,
+    0.54,
+    0.55,
+    0.56,
+    0.57,
+    0.58,
+    0.59,
+    0.6,
+    0.61,
+    0.62,
+    0.63,
+    0.64,
+    0.65,
+    0.66,
+    0.67,
+    0.68,
+    0.69,
+    0.7,
+    0.71,
+    0.72,
+    0.73,
+    0.74,
+    0.75,
+    0.76,
+    0.77,
+    0.78,
+    0.79,
+    0.8,
+    0.81,
+    0.82,
+    0.83,
+    0.84,
+    0.85,
+    0.86,
+    0.87,
+    0.88,
+    0.89,
+    0.9,
+    0.91,
+    0.92,
+    0.93,
+    0.94,
+    0.95,
+    0.96,
+    0.97,
+    0.98,
+    0.99,
+    1.0
+  ],
+  "methods": [
+    "poststrat",
+    "swing",
+    "hierarchical"
+  ],
+  "defaults": {
+    "method": "poststrat",
+    "device": "cpu",
+    "lambda_region": 300000.0,
+    "lambda_uf": 150000.0,
+    "lambda_turnout": 200000.0
+  },
+  "penalties": "Presidential defaults multiplied by penalty_scale per contest (relative strength kept; not tuned).",
+  "strata": "IBGE 2017 intermediate (upper) and immediate (lower) regions; DF: zones as units, one stratum.",
+  "study": {
+    "version": 3,
+    "evaluation_years": [
+      2018,
+      2022,
+      2026
+    ],
+    "office": "Presidente",
+    "turn": 2,
+    "progress_unit": "sections_in_dataset",
+    "smoke_milestones": [
+      0.01,
+      0.02,
+      0.05,
+      0.1,
+      1.0
+    ],
+    "convergence_thresholds_pp": [
+      1.0,
+      0.5,
+      0.25
+    ],
+    "recommended_experiment_grid_step": 0.01,
+    "reference_policy": "same_year_first_round",
+    "reference_turn": 1,
+    "reference_preference": "A1 / (A1 + B1)",
+    "reference_volume": "all_first_round_valid_votes",
+    "archive_policy": "Keep earlier datasets and runs; they are not evaluation elections."
+  },
+  "contests": [
+    {
+      "year": 2018,
+      "uf": "AM",
+      "unit": "municipality",
+      "sections": 7017,
+      "units": 62,
+      "strata_upper": 4,
+      "strata_lower": 11,
+      "penalty_scale": 0.01652270550671252,
+      "final_share_a": 0.4149752626504497,
+      "candidate_a": "12",
+      "candidate_b": "20",
+      "name_a": "AMAZONINO MENDES",
+      "name_b": "WILSON LIMA",
+      "convergence": {
+        "poststrat": {
+          "1.0": 0.8200085506626763,
+          "0.5": 0.8901239846088072,
+          "0.25": 0.9200513039760582
+        },
+        "swing": {
+          "1.0": 0.7500356277611515,
+          "0.5": 0.8101752885848653,
+          "0.25": 0.8800057004417843
+        },
+        "hierarchical": {
+          "1.0": 0.7801054581730084,
+          "0.5": 0.8200085506626763,
+          "0.25": 0.8800057004417843
+        }
+      },
+      "sections_sha256": "2100797cb756965dcf3a14ae68fa68300094b4b59960531424f86a1b53fde88f",
+      "reference_sha256": "36f618e423927c2bd02870e20b898a5a5ecb667fd8ca6666ace5419a6b4bb1f6",
+      "order_sha256": "171178d53526a0163c7be3e3453b32a676f50870ffd66b657f382fb952a0b5c8"
+    },
+    {
+      "year": 2018,
+      "uf": "AP",
+      "unit": "municipality",
+      "sections": 1632,
+      "units": 16,
+      "strata_upper": 2,
+      "strata_lower": 4,
+      "penalty_scale": 0.003708586849775334,
+      "final_share_a": 0.5234806064196614,
+      "candidate_a": "12",
+      "candidate_b": "40",
+      "name_a": "WALDEZ",
+      "name_b": "CAPI 40",
+      "convergence": {
+        "poststrat": {
+          "1.0": 0.47120098039215685,
+          "0.5": 0.47120098039215685,
+          "0.25": 0.7604166666666666
+        },
+        "swing": {
+          "1.0": 0.17034313725490197,
+          "0.5": 0.5104166666666666,
+          "0.25": 0.7003676470588235
+        },
+        "hierarchical": {
+          "1.0": 0.2610294117647059,
+          "0.5": 0.47120098039215685,
+          "0.25": 0.7702205882352942
+        }
+      },
+      "sections_sha256": "489e8f2811e593713d6ed643376047c25d0d97e119e18942e3d988000a068a3e",
+      "reference_sha256": "cada165ca88a60d13eb6433c8f5c857a00c3b1a44dd01db54e758e85a1e6e99f",
+      "order_sha256": "82520e26ea9287523e574feecc59172959bcd8fef7ccf0c7a6c5ca507312b123"
+    },
+    {
+      "year": 2018,
+      "uf": "DF",
+      "unit": "zone",
+      "sections": 6732,
+      "units": 19,
+      "strata_upper": 1,
+      "strata_lower": 1,
+      "penalty_scale": 0.014109831216594291,
+      "final_share_a": 0.6978860073244381,
+      "candidate_a": "15",
+      "candidate_b": "40",
+      "name_a": "IBANEIS",
+      "name_b": "RODRIGO ROLLEMBERG",
+      "convergence": {
+        "poststrat": {
+          "1.0": 0.3508615567439097,
+          "0.5": 0.6201723113487819,
+          "0.25": 0.8106060606060606
+        },
+        "swing": {
+          "1.0": 0.1503267973856209,
+          "0.5": 0.4904931669637552,
+          "0.25": 0.8000594177064765
+        },
+        "hierarchical": {
+          "1.0": 0.1503267973856209,
+          "0.5": 0.4904931669637552,
+          "0.25": 0.8000594177064765
+        }
+      },
+      "sections_sha256": "a8fa1dc1c24796102de4a762e6d9ee8a5b711e454de9a3adf484a2be0c7137f9",
+      "reference_sha256": "5a7c59d7f4f1d63abc15dd89d2aa7e2dd5e3634a240547bcb62132c3eabf9d0c",
+      "order_sha256": "6abd7bd8207bec6256e98c4c4371405ad5c3156bed0e9c906cf5671244a74195"
+    },
+    {
+      "year": 2018,
+      "uf": "MG",
+      "unit": "municipality",
+      "sections": 48166,
+      "units": 853,
+      "strata_upper": 13,
+      "strata_lower": 70,
+      "penalty_scale": 0.09049209921922172,
+      "final_share_a": 0.7180470967054083,
+      "candidate_a": "30",
+      "candidate_b": "45",
+      "name_a": "ROMEU ZEMA",
+      "name_b": "ANTONIO ANASTASIA",
+      "convergence": {
+        "poststrat": {
+          "1.0": 0.3301083752024249,
+          "0.5": 0.5302287920940082,
+          "0.25": 0.7700037370759457
+        },
+        "swing": {
+          "1.0": 0.5500145330731221,
+          "0.5": 0.7601420088859361,
+          "0.25": 0.880019100610389
+        },
+        "hierarchical": {
+          "1.0": 0.3401569571897189,
+          "0.5": 0.6901756425694473,
+          "0.25": 0.8101150188929951
+        }
+      },
+      "sections_sha256": "689ac17c09b3a419ba0cb88730980370c0ae2c5c84a4707ec2aabda61888bd78",
+      "reference_sha256": "deecf1770f453861d77955b938baf5e990a229627927902ffcd7897a4a952e56",
+      "order_sha256": "9f6667732ff426ebc5fd92a0c3ad481eda266a14dec2680c9d72d95d7efe8afd"
+    },
+    {
+      "year": 2018,
+      "uf": "MS",
+      "unit": "municipality",
+      "sections": 6529,
+      "units": 79,
+      "strata_upper": 3,
+      "strata_lower": 12,
+      "penalty_scale": 0.012081690339224063,
+      "final_share_a": 0.47646807839645305,
+      "candidate_a": "12",
+      "candidate_b": "45",
+      "name_a": "JUIZ ODILON",
+      "name_b": "REINALDO AZAMBUJA",
+      "convergence": {
+        "poststrat": {
+          "1.0": 0.07030173073977639,
+          "0.5": 0.120079644662276,
+          "0.25": 0.6801960483994486
+        },
+        "swing": {
+          "1.0": 0.20064328381069077,
+          "0.5": 0.450298667483535,
+          "0.25": 0.8200336958186553
+        },
+        "hierarchical": {
+          "1.0": 0.05023740235870731,
+          "0.5": 0.3303721856333282,
+          "0.25": 0.8200336958186553
+        }
+      },
+      "sections_sha256": "cc0f4c2fe1505642d70eb30db725f8b6363536728ad530343aa0527cc1445bdb",
+      "reference_sha256": "1abbf29b54d96955ee428647307b5fd8616276a6662b8a9aebb204e1735d9dec",
+      "order_sha256": "0d058f1211076325c39eb6247c26fb9e9ea517e16396ef0df949eed2a4f2771c"
+    },
+    {
+      "year": 2018,
+      "uf": "PA",
+      "unit": "municipality",
+      "sections": 17286,
+      "units": 144,
+      "strata_upper": 7,
+      "strata_lower": 21,
+      "penalty_scale": 0.03576318742057564,
+      "final_share_a": 0.5543064144907868,
+      "candidate_a": "15",
+      "candidate_b": "25",
+      "name_a": "HELDER",
+      "name_b": "MARCIO MIRANDA",
+      "convergence": {
+        "poststrat": {
+          "1.0": 0.36000231401133864,
+          "0.5": 0.36000231401133864,
+          "0.25": 0.6601874349184311
+        },
+        "swing": {
+          "1.0": 0.2001619807937059,
+          "0.5": 0.29029272243433996,
+          "0.25": 0.7500867754251996
+        },
+        "hierarchical": {
+          "1.0": 0.2700451232211038,
+          "0.5": 0.3300358671757492,
+          "0.25": 0.6200971884762235
+        }
+      },
+      "sections_sha256": "c96889d3a91091f3c4f12088f1365765488e548b36a61a68ae410ebb698681cc",
+      "reference_sha256": "585c173b84b939267c400a8a5d210fc2af4d8f622dbe1b6440630e75f2c144cf",
+      "order_sha256": "769e0fa95c05756a92901660327f1d1e7359ec062f6553e73f366d57257816ae"
+    },
+    {
+      "year": 2018,
+      "uf": "RJ",
+      "unit": "municipality",
+      "sections": 33901,
+      "units": 92,
+      "strata_upper": 5,
+      "strata_lower": 14,
+      "penalty_scale": 0.07138833750710143,
+      "final_share_a": 0.5986557836961595,
+      "candidate_a": "20",
+      "candidate_b": "25",
+      "name_a": "WILSON WITZEL",
+      "name_b": "EDUARDO PAES",
+      "convergence": {
+        "poststrat": {
+          "1.0": 0.18011268104185718,
+          "0.5": 0.2701100262529129,
+          "0.25": 0.7100675496298045
+        },
+        "swing": {
+          "1.0": 0.25031709979056666,
+          "0.5": 0.38034276275036133,
+          "0.25": 0.5002212324120232
+        },
+        "hierarchical": {
+          "1.0": 0.32019704433497537,
+          "0.5": 0.38034276275036133,
+          "0.25": 0.5100144538509188
+        }
+      },
+      "sections_sha256": "10ccf2017d61702c201d20a7b2bb6bccb3c470830f1c15380e7756e2e192ca56",
+      "reference_sha256": "0af3d191877832a9bda2cbac665803bce73936b1c6bcf88f08a154018c5cf7a8",
+      "order_sha256": "e9fce1eb86f8b643db091565b60055463cbf2a3262fe907edb242ad28b623269"
+    },
+    {
+      "year": 2018,
+      "uf": "RN",
+      "unit": "municipality",
+      "sections": 7389,
+      "units": 167,
+      "strata_upper": 3,
+      "strata_lower": 11,
+      "penalty_scale": 0.01513809118701262,
+      "final_share_a": 0.4240193249227876,
+      "candidate_a": "12",
+      "candidate_b": "13",
+      "name_a": "CARLOS EDUARDO",
+      "name_b": "FATIMA BEZERRA",
+      "convergence": {
+        "poststrat": {
+          "1.0": 0.2802814995263229,
+          "0.5": 0.7101096224116931,
+          "0.25": 0.8101231560427663
+        },
+        "swing": {
+          "1.0": 0.10014886994180539,
+          "0.5": 0.4204899174448505,
+          "0.25": 0.7700636080660441
+        },
+        "hierarchical": {
+          "1.0": 0.13005819461361484,
+          "0.5": 0.1900121802679659,
+          "0.25": 0.7700636080660441
+        }
+      },
+      "sections_sha256": "ba2732a388f5e336930ac9a31f07575117f98625de2f5f645e18573a7499e362",
+      "reference_sha256": "0d2bf2ae762d486b5496f34842c8f12cf71a918c97787327fde8fa8d15bcf134",
+      "order_sha256": "ac604a817df64383019c59f0a04e372261819ef7067d3d2da93898a063a6d1da"
+    },
+    {
+      "year": 2018,
+      "uf": "RO",
+      "unit": "municipality",
+      "sections": 4181,
+      "units": 52,
+      "strata_upper": 2,
+      "strata_lower": 6,
+      "penalty_scale": 0.007152140523556729,
+      "final_share_a": 0.663381797252321,
+      "candidate_a": "17",
+      "candidate_b": "45",
+      "name_a": "CORONEL MARCOS ROCHA",
+      "name_b": "EXPEDITO JUNIOR",
+      "convergence": {
+        "poststrat": {
+          "1.0": 0.4800287012676393,
+          "0.5": 0.7103563740731882,
+          "0.25": 0.8612772064099498
+        },
+        "swing": {
+          "1.0": 0.30040660129155705,
+          "0.5": 0.4800287012676393,
+          "0.25": 0.5202104759626883
+        },
+        "hierarchical": {
+          "1.0": 0.35063381966036833,
+          "0.5": 0.37000717531690985,
+          "0.25": 0.82013872279359
+        }
+      },
+      "sections_sha256": "1b94fff1795cc759880729bf7dc834b1284b1ec665c132a755b50c0a37834d9b",
+      "reference_sha256": "60a61d4106ce6a79c75fe2a2c5eaa9b12bbd58825d320d7022c1a228ef14132b",
+      "order_sha256": "2d427c3819656721e75645f6a0f875fa3b060fff26433b6f9fe187729a83168a"
+    },
+    {
+      "year": 2018,
+      "uf": "RR",
+      "unit": "municipality",
+      "sections": 1172,
+      "units": 15,
+      "strata_upper": 2,
+      "strata_lower": 4,
+      "penalty_scale": 0.002507642426677463,
+      "final_share_a": 0.5334301701281916,
+      "candidate_a": "17",
+      "candidate_b": "45",
+      "name_a": "ANTONIO DENARIUM",
+      "name_b": "ANCHIETA",
+      "convergence": {
+        "poststrat": {
+          "1.0": 0.11006825938566553,
+          "0.5": 0.4803754266211604,
+          "0.25": 0.8310580204778157
+        },
+        "swing": {
+          "1.0": 0.16382252559726962,
+          "0.5": 0.5307167235494881,
+          "0.25": 0.6808873720136519
+        },
+        "hierarchical": {
+          "1.0": 0.12116040955631399,
+          "0.5": 0.5307167235494881,
+          "0.25": 0.5639931740614335
+        }
+      },
+      "sections_sha256": "0ed6752b4bfc408f9dcd1756e03ed66f27278c4a2878b686294f63f581298586",
+      "reference_sha256": "dcfbcc8e4160f8cc376798700c7a2d28a34788df837ee8a8ed7b85859538825a",
+      "order_sha256": "a0fa202afd9d1556fccf2870ba8442424f2013f6f9882b4f71c52e9d00641d04"
+    },
+    {
+      "year": 2018,
+      "uf": "RS",
+      "unit": "municipality",
+      "sections": 27274,
+      "units": 497,
+      "strata_upper": 8,
+      "strata_lower": 43,
+      "penalty_scale": 0.05577402358950333,
+      "final_share_a": 0.4637708311978331,
+      "candidate_a": "15",
+      "candidate_b": "45",
+      "name_a": "JOSÉ IVO SARTORI",
+      "name_b": "EDUARDO LEITE",
+      "convergence": {
+        "poststrat": {
+          "1.0": 0.4302265894258268,
+          "0.5": 0.6000219989733813,
+          "0.25": 0.7800835960988487
+        },
+        "swing": {
+          "1.0": 0.3500036664955635,
+          "0.5": 0.5800762631077216,
+          "0.25": 0.7701473931216544
+        },
+        "hierarchical": {
+          "1.0": 0.010009532888465206,
+          "0.5": 0.44001613258047956,
+          "0.25": 0.5800762631077216
+        }
+      },
+      "sections_sha256": "25cfbfbbba83e29c0104f8d7fe9a2b1fd66e03f71f95ac03842fda9e3b4c6614",
+      "reference_sha256": "60eb6d6ac7352aad03d97fd5b1998836e78ad223c7860eb1d4e8d24e5d490a2c",
+      "order_sha256": "74f5a49ee2e112bf926d671d49dfd1a15d52cc1035fd65a12f044223f1168e70"
+    },
+    {
+      "year": 2018,
+      "uf": "SC",
+      "unit": "municipality",
+      "sections": 15562,
+      "units": 295,
+      "strata_upper": 7,
+      "strata_lower": 24,
+      "penalty_scale": 0.033678110930358836,
+      "final_share_a": 0.7109114563799043,
+      "candidate_a": "17",
+      "candidate_b": "55",
+      "name_a": "COMANDANTE MOISÉS",
+      "name_b": "GELSON MERÍSIO",
+      "convergence": {
+        "poststrat": {
+          "1.0": 0.2400077110911194,
+          "0.5": 0.46003084436447755,
+          "0.25": 0.6201645032772137
+        },
+        "swing": {
+          "1.0": 0.2201516514586814,
+          "0.5": 0.2901940624598381,
+          "0.25": 0.40033414728184036
+        },
+        "hierarchical": {
+          "1.0": 0.11001156663667909,
+          "0.5": 0.1300604035471019,
+          "0.25": 0.46003084436447755
+        }
+      },
+      "sections_sha256": "ad8d076b8ce9e726147685000c15c8917ea1dbe81e0456d66b82b68ec58ae7b9",
+      "reference_sha256": "7c28911e3f80e0647a100177f87fc223a77c79d6a7b8843376c466bc5444c0e6",
+      "order_sha256": "f89bd94948c79c3038fd8b1ed12984a2f7c8d13317a3e2082997ea9dce4b7281"
+    },
+    {
+      "year": 2018,
+      "uf": "SE",
+      "unit": "municipality",
+      "sections": 5137,
+      "units": 75,
+      "strata_upper": 2,
+      "strata_lower": 6,
+      "penalty_scale": 0.009222588437937973,
+      "final_share_a": 0.35279905300358744,
+      "candidate_a": "40",
+      "candidate_b": "55",
+      "name_a": "VALADARES FILHO",
+      "name_b": "BELIVALDO",
+      "convergence": {
+        "poststrat": {
+          "1.0": 0.06015183959509441,
+          "0.5": 0.430406852248394,
+          "0.25": 0.8401790928557524
+        },
+        "swing": {
+          "1.0": 0.020050613198364806,
+          "0.5": 0.41055090519758614,
+          "0.25": 0.6700408798909869
+        },
+        "hierarchical": {
+          "1.0": 0.030173252871325676,
+          "0.5": 0.3801829861787035,
+          "0.25": 0.8002725326065797
+        }
+      },
+      "sections_sha256": "04d320c39c6d5ccfe9f066254f5a747d55ac7de29c21ba3433ddded078767456",
+      "reference_sha256": "09d1e7cc582480c0eedee3278c6fe37f5e76eee5500f76bc16f4f51da9201dda",
+      "order_sha256": "e62466dee2a02036b6882f420595d3fcffc61d810c8116563bb98e5139ef0825"
+    },
+    {
+      "year": 2018,
+      "uf": "SP",
+      "unit": "municipality",
+      "sections": 96328,
+      "units": 645,
+      "strata_upper": 11,
+      "strata_lower": 53,
+      "penalty_scale": 0.18913213769293666,
+      "final_share_a": 0.48254138948514275,
+      "candidate_a": "40",
+      "candidate_b": "45",
+      "name_a": "MARCIO FRANÇA",
+      "name_b": "JOÃO DORIA",
+      "convergence": {
+        "poststrat": {
+          "1.0": 0.40010173573623453,
+          "0.5": 0.65000830495806,
+          "0.25": 0.8900319740885309
+        },
+        "swing": {
+          "1.0": 0.04000913545386596,
+          "0.5": 0.3200419400382028,
+          "0.25": 0.8600406942944938
+        },
+        "hierarchical": {
+          "1.0": 0.04000913545386596,
+          "0.5": 0.5001972427539241,
+          "0.25": 0.8701000747446226
+        }
+      },
+      "sections_sha256": "0a9ef4d2d72f76d9454dbd94c8ce54726a982bb8046b3cae49c1a6d4edb92a3d",
+      "reference_sha256": "735c55e2b4211996571eae147e4d49de3bda30c57306ecadd4bdfe7cc1b91795",
+      "order_sha256": "b926b6314b4d6f86932050e7d702acca9aa9a4e2476de7c1fe17bb606b468db5"
+    },
+    {
+      "year": 2022,
+      "uf": "AL",
+      "unit": "municipality",
+      "sections": 6626,
+      "units": 102,
+      "strata_upper": 2,
+      "strata_lower": 11,
+      "penalty_scale": 0.012857435616505188,
+      "final_share_a": 0.5233004361892838,
+      "candidate_a": "15",
+      "candidate_b": "44",
+      "name_a": "PAULO DANTAS",
+      "name_b": "RODRIGO CUNHA",
+      "convergence": {
+        "poststrat": {
+          "1.0": 0.06006640507093269,
+          "0.5": 0.6202837307576214,
+          "0.25": 0.6601267733172351
+        },
+        "swing": {
+          "1.0": 0.08013884696649562,
+          "0.5": 0.18004829459704197,
+          "0.25": 0.2100814971325083
+        },
+        "hierarchical": {
+          "1.0": 0.19000905523694536,
+          "0.5": 0.36024750980984005,
+          "0.25": 0.5
+        }
+      },
+      "sections_sha256": "0666d40a858157c9d228a89d7f214af795f6af68bade27c59fd85f3a2670d361",
+      "reference_sha256": "7ad3199c08ac4b09048e097c5a43729ea32f122f9f365fb81b74e0d11dfac18d",
+      "order_sha256": "29afbbdb9ae5dfa0b07e9d96b5b1e38bfe58fb16595980c8036547fd9fd61ccb"
+    },
+    {
+      "year": 2022,
+      "uf": "AM",
+      "unit": "municipality",
+      "sections": 7453,
+      "units": 62,
+      "strata_upper": 4,
+      "strata_lower": 11,
+      "penalty_scale": 0.01617617817394965,
+      "final_share_a": 0.43346362897906004,
+      "candidate_a": "15",
+      "candidate_b": "44",
+      "name_a": "EDUARDO BRAGA",
+      "name_b": "WILSON LIMA",
+      "convergence": {
+        "poststrat": {
+          "1.0": 0.3001475915738629,
+          "0.5": 0.3603917885415269,
+          "0.25": 0.7600966053938012
+        },
+        "swing": {
+          "1.0": 0.12075674225144237,
+          "0.5": 0.6600026834831612,
+          "0.25": 0.8000805044948343
+        },
+        "hierarchical": {
+          "1.0": 0.27009258016905946,
+          "0.5": 0.3100764792700926,
+          "0.25": 0.35006037837112575
+        }
+      },
+      "sections_sha256": "8873099ffcce58cd88d53947a10d1ef9e64441d08a0257e76b3e05fa883f7e3b",
+      "reference_sha256": "7a00abee5964495304e6209a6e52de764cc7904a00aa66261fc2c415b659ba52",
+      "order_sha256": "51a827307b5d5af5d9dbd153423a93f1e834dbce2bc74f1d2d8721c9fce84b9e"
+    },
+    {
+      "year": 2022,
+      "uf": "BA",
+      "unit": "municipality",
+      "sections": 34424,
+      "units": 417,
+      "strata_upper": 10,
+      "strata_lower": 34,
+      "penalty_scale": 0.06875633359155663,
+      "final_share_a": 0.5278905287277612,
+      "candidate_a": "13",
+      "candidate_b": "44",
+      "name_a": "JERÔNIMO",
+      "name_b": "ACM NETO",
+      "convergence": {
+        "poststrat": {
+          "1.0": 0.6301127120613526,
+          "0.5": 0.8101324657215896,
+          "0.25": 0.9202591215431094
+        },
+        "swing": {
+          "1.0": 0.010022077620264932,
+          "0.5": 0.6003950732047408,
+          "0.25": 0.7700151057401813
+        },
+        "hierarchical": {
+          "1.0": 0.04008831048105973,
+          "0.5": 0.6701429235417151,
+          "0.25": 0.8101324657215896
+        }
+      },
+      "sections_sha256": "5c11ef0ae38647569ddeaddbc5273fba58efeb71655be87f47d29f8a25c2075f",
+      "reference_sha256": "50c303fe9f7245248b22131da41559849df84f31f224f55c40b54756be0b7c9f",
+      "order_sha256": "b7dab3e9af645a90474cdfa593646bc1e203b903e11cf0c9f212fa15ad4a7bba"
+    },
+    {
+      "year": 2022,
+      "uf": "ES",
+      "unit": "municipality",
+      "sections": 9239,
+      "units": 78,
+      "strata_upper": 4,
+      "strata_lower": 8,
+      "penalty_scale": 0.017598350208376964,
+      "final_share_a": 0.46204787653015716,
+      "candidate_a": "22",
+      "candidate_b": "40",
+      "name_a": "MANATO",
+      "name_b": "RENATO CASAGRANDE",
+      "convergence": {
+        "poststrat": {
+          "1.0": 0.4400909189306202,
+          "0.5": 0.7801710141790237,
+          "0.25": 0.8603744994046975
+        },
+        "swing": {
+          "1.0": 0.050221885485442146,
+          "0.5": 0.500595302521918,
+          "0.25": 0.7901288018183786
+        },
+        "hierarchical": {
+          "1.0": 0.01017426128368871,
+          "0.5": 0.6702024028574521,
+          "0.25": 0.8603744994046975
+        }
+      },
+      "sections_sha256": "3b705cd99d9da6a2e25144bcb8037e5e14f5656080c477a70332fe8b1eec9c43",
+      "reference_sha256": "1954835bad80604828932c799a43d920a6b2ac8d95262424655b4252c6f55535",
+      "order_sha256": "b24acedfeb041a22c15c24272a33632e4332f2a01967145152bb49e304fb9a40"
+    },
+    {
+      "year": 2022,
+      "uf": "MS",
+      "unit": "municipality",
+      "sections": 6912,
+      "units": 79,
+      "strata_upper": 3,
+      "strata_lower": 12,
+      "penalty_scale": 0.012142040192111089,
+      "final_share_a": 0.43096746303481676,
+      "candidate_a": "28",
+      "candidate_b": "45",
+      "name_a": "CAPITÃO CONTAR",
+      "name_b": "EDUARDO RIEDEL",
+      "convergence": {
+        "poststrat": {
+          "1.0": 0.6503182870370371,
+          "0.5": 0.9001736111111112,
+          "0.25": 0.9600694444444444
+        },
+        "swing": {
+          "1.0": 0.09027777777777778,
+          "0.5": 0.8505497685185185,
+          "0.25": 0.9500868055555556
+        },
+        "hierarchical": {
+          "1.0": 0.6503182870370371,
+          "0.5": 0.8702256944444444,
+          "0.25": 0.9500868055555556
+        }
+      },
+      "sections_sha256": "ccad125d067932af1040394fb6c08818b7781d9ec6421d412bf59e1c3321c41c",
+      "reference_sha256": "5a50143aaa4d100a34d32f0f6fe715405141daa9fea0a2908d560ddfc7a659f4",
+      "order_sha256": "21666798284a2e25f43c00a8d5392cec59ca33e6b2feefd1e584e42fb74baaac"
+    },
+    {
+      "year": 2022,
+      "uf": "PB",
+      "unit": "municipality",
+      "sections": 9602,
+      "units": 223,
+      "strata_upper": 4,
+      "strata_lower": 15,
+      "penalty_scale": 0.01840860333940234,
+      "final_share_a": 0.5251284237560634,
+      "candidate_a": "40",
+      "candidate_b": "45",
+      "name_a": "JOÃO",
+      "name_b": "PEDRO CUNHA LIMA",
+      "convergence": {
+        "poststrat": {
+          "1.0": 0.10081233076442409,
+          "0.5": 0.1901687148510727,
+          "0.25": 0.9200166631951677
+        },
+        "swing": {
+          "1.0": 0.010622786919391794,
+          "0.5": 0.23047281816288273,
+          "0.25": 0.9101228910643616
+        },
+        "hierarchical": {
+          "1.0": 0.010622786919391794,
+          "0.5": 0.29046032076650696,
+          "0.25": 0.9200166631951677
+        }
+      },
+      "sections_sha256": "24f84419eef4fc014199e1d2729e1876a75d070ed1eaa24f3a712a2da7ba5531",
+      "reference_sha256": "601c1925bfb2e7536fc3e80fcde11d3c99c3562a68574910996212d46d539621",
+      "order_sha256": "4e3618063b66879f1d779519dd52e64a3e854f616ccf9578e6d48246e397fb25"
+    },
+    {
+      "year": 2022,
+      "uf": "PE",
+      "unit": "municipality",
+      "sections": 20572,
+      "units": 185,
+      "strata_upper": 4,
+      "strata_lower": 18,
+      "penalty_scale": 0.041487462217515717,
+      "final_share_a": 0.5870293055066116,
+      "candidate_a": "45",
+      "candidate_b": "77",
+      "name_a": "RAQUEL LYRA",
+      "name_b": "MARÍLIA ARRAES",
+      "convergence": {
+        "poststrat": {
+          "1.0": 0.07014388489208633,
+          "0.5": 0.4901808283103247,
+          "0.25": 0.7600136107330352
+        },
+        "swing": {
+          "1.0": 0.03008944195994556,
+          "0.5": 0.050262492708535875,
+          "0.25": 0.8900933307408128
+        },
+        "hierarchical": {
+          "1.0": 0.03008944195994556,
+          "0.5": 0.04010305269298075,
+          "0.25": 0.8502333268520319
+        }
+      },
+      "sections_sha256": "bfa031ba5420b19e37934bddf36f6cf51f198550ccb469d554ea576dd7ecb4bd",
+      "reference_sha256": "b00cc1cb6d739c0177490eaac838a1faa2561ceb92bb482c145721574fbbfafe",
+      "order_sha256": "f96528d9704d09081d3a67f2e25e6deebee93b0a302ae21a7a25809ed150b818"
+    },
+    {
+      "year": 2022,
+      "uf": "RO",
+      "unit": "municipality",
+      "sections": 4198,
+      "units": 52,
+      "strata_upper": 2,
+      "strata_lower": 6,
+      "penalty_scale": 0.007192396355099178,
+      "final_share_a": 0.47533789352233397,
+      "candidate_a": "22",
+      "candidate_b": "44",
+      "name_a": "MARCOS ROGERIO",
+      "name_b": "CORONEL MARCOS ROCHA",
+      "convergence": {
+        "poststrat": {
+          "1.0": 0.34040019056693666,
+          "0.5": 0.3704144830871844,
+          "0.25": 0.7203430204859457
+        },
+        "swing": {
+          "1.0": 0.3804192472606003,
+          "0.5": 0.5102429728442115,
+          "0.25": 0.5800381133873272
+        },
+        "hierarchical": {
+          "1.0": 0.1503096712720343,
+          "0.5": 0.4802286803239638,
+          "0.25": 0.5200095283468318
+        }
+      },
+      "sections_sha256": "85a2a63e1d1b0bf846a6fdc81937187525ef905a1190f9fad0420070e36806cc",
+      "reference_sha256": "f21b753f80d2bab675de105e11a869306f1d75640a43338d024e8dfc159ef19a",
+      "order_sha256": "cb1237160645f7252b80aeaaeca4c5c80c96246bbe896898dae7959d70c81a5b"
+    },
+    {
+      "year": 2022,
+      "uf": "RS",
+      "unit": "municipality",
+      "sections": 27201,
+      "units": 497,
+      "strata_upper": 8,
+      "strata_lower": 43,
+      "penalty_scale": 0.05372277844963837,
+      "final_share_a": 0.4287875651906641,
+      "candidate_a": "22",
+      "candidate_b": "45",
+      "name_a": "ONYX LORENZONI",
+      "name_b": "EDUARDO LEITE",
+      "convergence": {
+        "poststrat": {
+          "1.0": 0.010073159075034007,
+          "0.5": 0.05003492518657402,
+          "0.25": 0.14084041027903385
+        },
+        "swing": {
+          "1.0": 0.08010734899452226,
+          "0.5": 0.1304731443696923,
+          "0.25": 0.6601227896033234
+        },
+        "hierarchical": {
+          "1.0": 0.030072423807948237,
+          "0.5": 0.06021837432447336,
+          "0.25": 0.7500459541928606
+        }
+      },
+      "sections_sha256": "e6a727b0f8af15d53a7fe92e073db8cb89b3adb976c320b72f29dfe3b27dab23",
+      "reference_sha256": "9fc36ab56ee39d577ebcea1c154a6e96524b8a6afe260f5c527a555933d85b18",
+      "order_sha256": "cc05ed8ab93bd18b112aada8bab4b727e95235a31fdaad2a2d5a73e02eb8a69f"
+    },
+    {
+      "year": 2022,
+      "uf": "SC",
+      "unit": "municipality",
+      "sections": 16242,
+      "units": 295,
+      "strata_upper": 7,
+      "strata_lower": 24,
+      "penalty_scale": 0.03451774253138502,
+      "final_share_a": 0.29306473756593576,
+      "candidate_a": "13",
+      "candidate_b": "22",
+      "name_a": "DÉCIO LIMA",
+      "name_b": "JORGINHO MELLO",
+      "convergence": {
+        "poststrat": {
+          "1.0": 0.1100233961334811,
+          "0.5": 0.2903583302548947,
+          "0.25": 0.5102204162049009
+        },
+        "swing": {
+          "1.0": 0.010035709887944834,
+          "0.5": 0.3601773180642778,
+          "0.25": 0.7403644871321265
+        },
+        "hierarchical": {
+          "1.0": 0.030230267208471863,
+          "0.5": 0.15010466691294175,
+          "0.25": 0.30014776505356483
+        }
+      },
+      "sections_sha256": "06d6d26fe91394385d44e037fff97483edaffedce58fb57285068f9f963b459f",
+      "reference_sha256": "c114b9751e685a536c743136ab9c6d681434bd37e90883c7cff3ae0962ab0ea3",
+      "order_sha256": "d20da2f4cbbe8efbe7d7ceee207e501f2c277b884a08a05af74fa1f25df4c60e"
+    },
+    {
+      "year": 2022,
+      "uf": "SE",
+      "unit": "municipality",
+      "sections": 5498,
+      "units": 75,
+      "strata_upper": 2,
+      "strata_lower": 6,
+      "penalty_scale": 0.006410723178662042,
+      "final_share_a": 0.4830496747158373,
+      "candidate_a": "13",
+      "candidate_b": "55",
+      "name_a": "ROGÉRIO CARVALHO",
+      "name_b": "FÁBIO",
+      "convergence": {
+        "poststrat": {
+          "1.0": 0.49017824663514004,
+          "0.5": 0.6506002182611859,
+          "0.25": 0.7102582757366315
+        },
+        "swing": {
+          "1.0": 0.14041469625318298,
+          "0.5": 0.7802837395416515,
+          "0.25": 0.8901418697708258
+        },
+        "hierarchical": {
+          "1.0": 0.14041469625318298,
+          "0.5": 0.5103674063295743,
+          "0.25": 0.6900691160421971
+        }
+      },
+      "sections_sha256": "88bf0f17af5a2a69b95b309a7b236e221a66c982c34b67b3b8012eee97aaecac",
+      "reference_sha256": "782687f48c998d87642ec933917cd7476c957b803cf7feab0bce36212088ac50",
+      "order_sha256": "dddef8caf63ffb2e04646797d0be8b7e999a6146d34f45b8de04d39397485e7d"
+    },
+    {
+      "year": 2022,
+      "uf": "SP",
+      "unit": "municipality",
+      "sections": 101073,
+      "units": 645,
+      "strata_upper": 11,
+      "strata_lower": 53,
+      "penalty_scale": 0.1975184344301791,
+      "final_share_a": 0.5527115728592857,
+      "candidate_a": "10",
+      "candidate_b": "13",
+      "name_a": "TARCÍSIO",
+      "name_b": "FERNANDO HADDAD",
+      "convergence": {
+        "poststrat": {
+          "1.0": 0.07002859319501746,
+          "0.5": 0.4902298338824414,
+          "0.25": 0.6700701473192643
+        },
+        "swing": {
+          "1.0": 0.010042246692984279,
+          "0.5": 0.3101520683070652,
+          "0.25": 0.6500845923243597
+        },
+        "hierarchical": {
+          "1.0": 0.010042246692984279,
+          "0.5": 0.45018946701888735,
+          "0.25": 0.6803300584725891
+        }
+      },
+      "sections_sha256": "15233219dd41179721a061cdbaed258ae6081d74f19bbe5f9392cee3aa56c119",
+      "reference_sha256": "d7d39fc67f9447fdfade493fb4eae496a14edf84cfcd76d4000ea52021dc79ee",
+      "order_sha256": "75b6865a14100a182905e9c9c40ff00ce0f6a47410e19e7d5cbb35e1242258df"
+    },
+    {
+      "year": 2026,
+      "uf": "AC",
+      "unit": "municipality",
+      "sections": 2270,
+      "units": 22,
+      "strata_upper": 2,
+      "strata_lower": 5,
+      "penalty_scale": 0.0036850357459707363,
+      "final_share_a": 0.33785152388747347,
+      "candidate_a": "10",
+      "candidate_b": "11",
+      "name_a": "ALAN RICK",
+      "name_b": "MAILZA ASSIS",
+      "convergence": {
+        "poststrat": {
+          "1.0": 0.7806167400881058,
+          "0.5": 0.8202643171806168,
+          "0.25": 0.9502202643171807
+        },
+        "swing": {
+          "1.0": 0.11101321585903083,
+          "0.5": 0.49030837004405287,
+          "0.25": 0.6303964757709251
+        },
+        "hierarchical": {
+          "1.0": 0.7105726872246696,
+          "0.5": 0.8,
+          "0.25": 0.8101321585903084
+        }
+      },
+      "sections_sha256": "8202dbd9d0450c601e03a46cafa30f0c3f4e01a7da346c18d12384f0be16d0f3",
+      "reference_sha256": "a368e94e9501a9405dbe39fc7a1b459a5470ccd73ba4c979b6a994b34d504542",
+      "order_sha256": "fc7bf2b05002b52b64d6ac427a9de7781fc0256778080afbfc8f6418255f701a"
+    },
+    {
+      "year": 2026,
+      "uf": "AM",
+      "unit": "municipality",
+      "sections": 8157,
+      "units": 62,
+      "strata_upper": 4,
+      "strata_lower": 11,
+      "penalty_scale": 0.017366975755811313,
+      "final_share_a": 0.3858298426025513,
+      "candidate_a": "22",
+      "candidate_b": "55",
+      "name_a": "PROFESSORA MARIA DO CARMO",
+      "name_b": "OMAR AZIZ",
+      "convergence": {
+        "poststrat": {
+          "1.0": 0.7100649748682114,
+          "0.5": 0.7901189162682358,
+          "0.25": 0.8102243471864656
+        },
+        "swing": {
+          "1.0": 0.4802010543091823,
+          "0.5": 0.6003432634547015,
+          "0.25": 0.750153242613706
+        },
+        "hierarchical": {
+          "1.0": 0.6003432634547015,
+          "0.5": 0.7401005271545912,
+          "0.25": 0.7901189162682358
+        }
+      },
+      "sections_sha256": "f0a1d7ddc6892a5771dd0f4f2b1455ff5d46ed4e80c65f9ea53026298c55e989",
+      "reference_sha256": "8c68880b08901ad929cc2126afeba9e3cec1da3b1d7501c5db19ac386ce34547",
+      "order_sha256": "99d7a20900082efe5de5f67517d9d46a4d42cf74a399c3624d31507197a9382b"
+    },
+    {
+      "year": 2026,
+      "uf": "DF",
+      "unit": "zone",
+      "sections": 6969,
+      "units": 19,
+      "strata_upper": 1,
+      "strata_lower": 1,
+      "penalty_scale": 0.013841663699926527,
+      "final_share_a": 0.571834566047529,
+      "candidate_a": "11",
+      "candidate_b": "13",
+      "name_a": "CELINA LEÃO",
+      "name_b": "LEANDRO GRASS",
+      "convergence": {
+        "poststrat": {
+          "1.0": 0.010331467929401636,
+          "0.5": 0.010331467929401636,
+          "0.25": 0.16085521595637825
+        },
+        "swing": {
+          "1.0": 0.010331467929401636,
+          "0.5": 0.020662935858803272,
+          "0.25": 0.12039029989955517
+        },
+        "hierarchical": {
+          "1.0": 0.010331467929401636,
+          "0.5": 0.020662935858803272,
+          "0.25": 0.12039029989955517
+        }
+      },
+      "sections_sha256": "3dc73185f392ec104e1b981c94c461b1757f92b56ce7bd9c49790933a74e24cf",
+      "reference_sha256": "8b3251ff4e0d5084edbe09ba30f1d7387faa1d252a5341c60126f2fc54145a62",
+      "order_sha256": "015ccbf4098c36688183f2cb10b524cf17ff0e93146fd5b05b5b53517bb8f525"
+    },
+    {
+      "year": 2026,
+      "uf": "ES",
+      "unit": "municipality",
+      "sections": 9844,
+      "units": 78,
+      "strata_upper": 4,
+      "strata_lower": 8,
+      "penalty_scale": 0.01770380700107758,
+      "final_share_a": 0.5216715875498259,
+      "candidate_a": "10",
+      "candidate_b": "15",
+      "name_a": "LORENZO PAZOLINI",
+      "name_b": "RICARDO FERRAÇO",
+      "convergence": {
+        "poststrat": {
+          "1.0": 0.03027224705404307,
+          "0.5": 0.04012596505485575,
+          "0.25": 0.7901259650548558
+        },
+        "swing": {
+          "1.0": 0.04012596505485575,
+          "0.5": 0.10016253555465258,
+          "0.25": 0.2508126777732629
+        },
+        "hierarchical": {
+          "1.0": 0.04012596505485575,
+          "0.5": 0.2508126777732629,
+          "0.25": 0.5208248679398618
+        }
+      },
+      "sections_sha256": "cd732f1ce2703ee3135d1db122d2e2db834f1a8b7dc61c6d4245ddd88b98af2d",
+      "reference_sha256": "8ec1a9ebfb040d7a464032ee8af1f02104f495e64ff1a358e53d891476ec47e1",
+      "order_sha256": "acd3b207c437eb6af0db302ed086604047f5f11c7f1ae54c2e587dbf082ca551"
+    },
+    {
+      "year": 2026,
+      "uf": "RN",
+      "unit": "municipality",
+      "sections": 8115,
+      "units": 167,
+      "strata_upper": 3,
+      "strata_lower": 11,
+      "penalty_scale": 0.016649962566017407,
+      "final_share_a": 0.5077185210911398,
+      "candidate_a": "13",
+      "candidate_b": "44",
+      "name_a": "CADU DE LULA",
+      "name_b": "ALLYSON",
+      "convergence": {
+        "poststrat": {
+          "1.0": 0.04004929143561306,
+          "0.5": 0.38016019716574245,
+          "0.25": 0.5403573629081947
+        },
+        "swing": {
+          "1.0": 0.04004929143561306,
+          "0.5": 0.7200246457178066,
+          "0.25": 0.7706715958102279
+        },
+        "hierarchical": {
+          "1.0": 0.04004929143561306,
+          "0.5": 0.04004929143561306,
+          "0.25": 0.7407270486752927
+        }
+      },
+      "sections_sha256": "a0987325a5a3d0eb6d81f56229d9774864313bc9cec92b1681d1d3e2249589b4",
+      "reference_sha256": "848ee50070b332ffbe213c055aa9cb1ea2d28b3dc07b18e87b9336c3207932f7",
+      "order_sha256": "2a71f0b45ddf0fd1100cce57e8b3c08769e163290bda60ed96909d5fca6b229a"
+    },
+    {
+      "year": 2026,
+      "uf": "TO",
+      "unit": "municipality",
+      "sections": 4384,
+      "units": 139,
+      "strata_upper": 3,
+      "strata_lower": 11,
+      "penalty_scale": 0.007113043419078032,
+      "final_share_a": 0.35478712841169063,
+      "candidate_a": "44",
+      "candidate_b": "45",
+      "name_a": "PROFESSORA DORINHA",
+      "name_b": "VICENTINHO JÚNIOR",
+      "convergence": {
+        "poststrat": {
+          "1.0": 0.270529197080292,
+          "0.5": 0.5515510948905109,
+          "0.25": 0.6304744525547445
+        },
+        "swing": {
+          "1.0": 0.02075729927007299,
+          "0.5": 0.08166058394160584,
+          "0.25": 0.47011861313868614
+        },
+        "hierarchical": {
+          "1.0": 0.02075729927007299,
+          "0.5": 0.11085766423357664,
+          "0.25": 0.6601277372262774
+        }
+      },
+      "sections_sha256": "36136399479b7db97ed28b67f43d1aec038408165f3cc84d0b98e6449a714379",
+      "reference_sha256": "7ba1bf1bbb33143ad2779eb91093a61b527c47437db4666682af4e195d5b6711",
+      "order_sha256": "930a36afaa29684c72d3f954238c19444c95603c15c2fbdd9e5ed159b1975173"
+    }
+  ],
+  "code_sha256": {
+    "__init__.py": "45d1862295277e4517026cff128a06ecf57e332191365b94f642285c99971b45",
+    "__main__.py": "79ee6f134c5c5193377cf9b189cbdcc3e2095e49ba9cec310114441c15a917c4",
+    "audit.py": "b72030fb9e0b3378438f2169ba1c1269589b3a8c11dab669153cb97eee190d75",
+    "cli.py": "c0d68d8f939dfd9159cc98b4fbac43fc2531b36519d5f396d79ea2cea0b17076",
+    "data.py": "e5bae04d964e50fc2d14a52824456fd61947cfcda5a5587ccf3e16ab77007db8",
+    "didactic.py": "2f1649ceffc90016b490a98b65e2ecce839fa253fddf5ca4d1d5c0c265bcc4da",
+    "download.py": "9a3d1cff9a8ca4634aa4c72f0e10f7702495710554edf7ee3e27aa8cfd3be9cc",
+    "experiment.py": "ea3532b7151e07f0ecd94cc66d85ee9498e1058ad79c98c04dfc51cd6b779af1",
+    "governor.py": "79bf459fafbbcb6e4c8bb3e74cea5a7151acae2ee110f896e2a2c65ea8428f7e",
+    "models.py": "669cb1e548e6970bd1a8b2b7cb788092b7d6f38e31d3524625a03ef05ec288e1",
+    "results.py": "919b5aa28acdcfd6e2babb816b37536e77a0338b56c8f4142d68ee4f1e33955c",
+    "state_experiment.py": "87caf32f7361e46008890761ee893d5c0bf8f113b28d48e8830f2ef3894bc0d5",
+    "study.py": "47739f6eed45fd12af2bcb1385246d7a4ded9841ad54e60c10939aa8d01e3c90",
+    "timing.py": "3885db5ce4c9d6487b3553af51deac14faf06b7fc548c724217cb191243d9706",
+    "totalization.py": "e68b8016d204a90708a53d7d24baef460d8d0a6ee55872ce9c53092412574261",
+    "uncertainty.py": "0b2b2897588190b122613af8d3d27484422ff1d5f018efe366aeeb1beae1c98f"
+  },
+  "geography_sha256": "2d2dd909ccfe6f6c94075093cdca46c01a00b2b6143483f99e188f24f9f1a76b",
+  "python": "3.12.3",
+  "packages": {
+    "torch": "2.12.0+cpu",
+    "numpy": "2.4.4",
+    "pandas": "3.0.3",
+    "pyarrow": "23.0.0"
+  },
+  "torch": "2.12.0+cpu"
+}
